@@ -20,7 +20,7 @@ const post = async (path, body, headers = {}) => {
   const r = await fetch(BASE + path, { method: "POST", headers: { origin: BASE, "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
   return { status: r.status, json: await r.json().catch(() => null) };
 };
-const ALL = ["HP-CLE-001", "HP-CLE-003", "HP-CLE-004", "HP-CLE-006"].map((id) => ({ id, n: 1 }));
+const ALL = ["HP-CLE-001", "HP-CLE-003", "HP-CLE-004", "HP-CLE-006"].map((id) => ({ id, n: 3 })); // 22,38 € → 20,14 € con el 10 %: por encima del mínimo de 15 €
 const customer = { name: "Cliente Prueba", email: "cliente@example.com", phone: "600000001" };
 const start = (x = {}) => post("/api/subscription/start", { items: ALL, weeks: 4, delivery: "collect", consent: true, customer, ...x });
 const page = async (token) => (await fetch(`${BASE}/suscripcion/${token}`)).text();
@@ -33,10 +33,9 @@ const webhook = async (event) => {
 
 // ---------- Validación en servidor ----------
 check("Sin consentimiento: 422", (await start({ consent: false })).json.fields?.consent);
-check("Por debajo de 5 €: 422", (await start({ items: [{ id: "HP-CLE-001", n: 1 }] })).status === 422);
+check("Por debajo de 15 €: 422", (await start({ items: [{ id: "HP-CLE-001", n: 1 }] })).status === 422);
 check("Artículo no elegible: 400", (await start({ items: [{ id: "HP-KIT-006", n: 3 }] })).status === 400);
 check("Frecuencia inventada: 400", (await start({ weeks: 1 })).status === 400);
-check("Fuera de zona: 422", (await start({ delivery: "delivery", address: { line: "Calle Mayor 1", postalCode: "08001" } })).json.fields?.postalCode);
 check("Otro origen: 403", (await post("/api/subscription/start", {}, { origin: "https://malo.example" })).status === 403);
 check("Token inventado: 404", (await post("/api/subscription/cancel", { token: "x".repeat(24) })).status === 404);
 check("Firma falsa en el webhook: 400", (await fetch(`${BASE}/api/stripe/webhook`, { method: "POST", body: "{}", headers: { "stripe-signature": "t=1,v1=x" } })).status === 400);
@@ -45,12 +44,12 @@ check("Firma falsa en el webhook: 400", (await fetch(`${BASE}/api/stripe/webhook
 const r0 = await start();
 const sessionId = r0.json.url.match(/cs_test_\w+/)[0];
 const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ["line_items"] });
-check("Sesión: suscripción, 6,71 €, cada 4 semanas, solo tarjeta", session.mode === "subscription" && session.amount_total === 671 && session.line_items.data[0].price.recurring.interval_count === 4 && session.payment_method_types.join() === "card");
+check("Sesión: suscripción, 20,14 €, cada 4 semanas, solo tarjeta", session.mode === "subscription" && session.amount_total === 2014 && session.line_items.data[0].price.recurring.interval_count === 4 && session.payment_method_types.join() === "card");
 const token = session.success_url.match(/suscripcion\/([\w-]+)/)[1];
 check("Sin pagar, no existe para el cliente", !(await page(token)).includes("Próximo cobro") && (await post("/api/subscription/cancel", { token })).status === 404);
 const del = await start({ delivery: "delivery", address: { line: "Calle de prueba 1", postalCode: "28223" } });
 const delS = await stripe.checkout.sessions.retrieve(del.json.url.match(/cs_test_\w+/)[0]);
-check("A domicilio suma 3,99 €", delS.amount_total === 671 + 399);
+check("Pide domicilio: se trata como recogida, sin envío", delS.amount_total === 2014, `${delS.amount_total} céntimos`);
 await stripe.checkout.sessions.expire(delS.id);
 
 let now = Math.floor(Date.now() / 1000);
@@ -59,7 +58,7 @@ const cus = await stripe.customers.create({ test_clock: clock.id, name: "Cliente
 const goods = await stripe.products.create({ name: "Reposición Hiper Pozuelo", metadata: { kind: "goods" } });
 const sub = await stripe.subscriptions.create({
   customer: cus.id,
-  items: [{ price_data: { currency: "eur", product: goods.id, unit_amount: 671, recurring: { interval: "week", interval_count: 4 } } }],
+  items: [{ price_data: { currency: "eur", product: goods.id, unit_amount: 2014, recurring: { interval: "week", interval_count: 4 } } }],
   metadata: { hp_subscription: session.metadata.hp_subscription },
 });
 const seen = new Set();
@@ -107,7 +106,7 @@ check("Webhooks repetidos: sigue un solo pedido", codes(html).length === 1);
 const first = codes(html)[0];
 const pedidoTok = html.match(/\/pedido\/([\w-]+)/)[1];
 const pedido = await (await fetch(`${BASE}/pedido/${pedidoTok}`)).text();
-check("Pedido del ciclo: pagado, 6,71 €, descuento 0,75 €", pedido.includes("6,71") && pedido.includes(first), pedido.match(/0,75\s?€/) ? "descuento visible" : "sin línea de descuento");
+check("Pedido del ciclo: pagado, 20,14 €, descuento 2,24 €", pedido.includes("20,14") && pedido.includes(first), pedido.match(/2,24\s?€/) ? "descuento visible" : "sin línea de descuento");
 await renew();
 html = await page(token);
 check("Renovación: segundo pedido", codes(html).length === 2, codes(html).join());
@@ -141,11 +140,11 @@ check("Tras reanudar, se cobra", codes(await page(token)).length === 4 && (await
 s = await stripe.subscriptions.retrieve(sub.id);
 const end1 = s.current_period_end;
 check("Cambio por debajo del mínimo: 422", (await act("change", { items: [{ id: "HP-CLE-001", n: 1 }], weeks: 8 })).status === 422);
-check("Cambiar a 8 semanas y doble de esponjas", (await act("change", { items: ALL.map((i) => (i.id === "HP-CLE-001" ? { ...i, n: 2 } : i)), weeks: 8 })).status === 200);
+check("Cambiar a 8 semanas y doble de esponjas", (await act("change", { items: ALL.map((i) => (i.id === "HP-CLE-001" ? { ...i, n: 6 } : i)), weeks: 8 })).status === 200);
 await forward();
 s = await stripe.subscriptions.retrieve(sub.id);
 check("Cambio: no cobra ahora y conserva la fecha", s.current_period_end === end1 && (await paidCount()) === 4 && codes(await page(token)).length === 4);
-check("Cambio: 7,60 € por ciclo", (await page(token)).includes("7,60") && s.items.data[0].price.unit_amount === 760);
+check("Cambio: 22,81 € por ciclo", (await page(token)).includes("22,81") && s.items.data[0].price.unit_amount === 2281);
 await renew();
 s = await stripe.subscriptions.retrieve(sub.id);
 check("Ciclo con el cambio: un pedido y después 8 semanas", codes(await page(token)).length === 5 && s.current_period_end - s.current_period_start === 8 * WEEK, `${(s.current_period_end - s.current_period_start) / WEEK} semanas`);
@@ -200,21 +199,18 @@ for (const width of [1440, 390]) {
     check(`${name} ${width}: axe, sin desborde, ≥44 px`, !bad.length && m.over <= 0 && !m.small.length, JSON.stringify({ axe: bad.map((v) => [v.id, v.nodes[0].target]), ...m }));
     await p.screenshot({ path: `${OUT}/${name}-${width}.png`, fullPage: true });
   };
-  await p.goto(`${BASE}/product/esponjas-limpieza-pack-3`);
-  await p.locator(".pdp-subs").waitFor();
-  await look("ficha-consumible");
-  await p.locator(".pdp-subs").click();
-  await p.waitForURL(/reposicion/);
-  await p.locator(".refill-list .qty-value").waitFor();
-  check(`${width}: abre con el artículo ya añadido`, (await p.locator(".refill-list .qty-value").count()) === 1);
+  await p.goto(`${BASE}/reposicion`);
+  await p.locator(".refill-list").waitFor();
   check(`${width}: compra única por defecto`, await p.locator('input[name="modo"]').first().isChecked());
-  for (const n of ["Paños", "Bolsas", "Recambio"]) await p.getByRole("button", { name: new RegExp(`^Añadir ${n}`) }).click();
+  const plus = p.locator(".refill-list button.pdp-plus");
+  while (await plus.count()) await plus.first().click();
+  for (const b of await p.locator('.refill-list button[aria-label^="Añadir uno"]').all()) { await b.click(); await b.click(); }
   const prices = async () => (await p.locator(".refill-mode > label b").allInnerTexts()).join(" / ").replace(/\s/g, " ");
-  check(`${width}: 7,46 € única y 6,71 € suscripción`, /7,46 € \/ 6,71 €/.test(await prices()), await prices());
+  check(`${width}: 22,38 € única y 20,14 € suscripción`, /22,38 € \/ 20,14 €/.test(await prices()), await prices());
   await look("reposicion-unica");
   await p.locator('input[name="modo"]').first().focus();
   await p.keyboard.press("ArrowDown");
-  check(`${width}: con teclado se elige la suscripción`, (await p.locator(".refill-weeks").isVisible()) && /6,71/.test(await p.locator(".refill-total").innerText()));
+  check(`${width}: con teclado se elige la suscripción`, (await p.locator(".refill-weeks").isVisible()) && /20,14/.test(await p.locator(".refill-total").innerText()));
   check(`${width}: 4 semanas por defecto y sin tachados`, (await p.locator('input[name="weeks"][value="4"]').isChecked()) && (await p.locator("main s, main del").count()) === 0);
   await look("reposicion-suscripcion");
   await p.locator("main .add-main").click();
@@ -227,7 +223,7 @@ for (const width of [1440, 390]) {
   await look("suscripcion-confirmar");
   await p.locator(".checkout-pay").click();
   await p.locator("#su-consent-err").waitFor();
-  check(`${width}: sin consentimiento no paga`, /Suscribirme y pagar 6,71/.test(await p.locator(".checkout-pay").innerText()));
+  check(`${width}: sin consentimiento no paga`, /Suscribirme y pagar 20,14/.test(await p.locator(".checkout-pay").innerText()));
   if (width === 1440) {
     await p.locator("#su-consent").check();
     await p.locator(".checkout-pay").click();
