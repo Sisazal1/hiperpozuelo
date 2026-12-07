@@ -1,5 +1,6 @@
 import { calculateOrderTotals, type DeliveryMethod } from "@/config/commerce";
 import { getProductById } from "@/lib/catalog/products";
+import { getAllBundles } from "@/lib/catalog/bundles";
 
 /** Suscripción de reposición: reglas del programa, en un solo sitio. */
 export const subscriptionConfig = {
@@ -24,7 +25,9 @@ export const subscriptionConfig = {
 } as const;
 
 export type SubItem = { id: string; n: number };
-export const isEligible = (id: string) => (subscriptionConfig.eligible as readonly string[]).includes(id);
+/** Suscribibles: los consumibles de /reposicion y cualquier artículo de un pack (cada pack se puede recibir cada N semanas). */
+const inPacks = new Set(getAllBundles().flatMap((b) => b.product_ids));
+export const isEligible = (id: string) => (subscriptionConfig.eligible as readonly string[]).includes(id) || inPacks.has(id);
 
 /** Entrada de cliente → artículos válidos, o null. */
 export function cleanItems(input: unknown): SubItem[] | null {

@@ -1,3 +1,4 @@
+import "@/components/subscription/subscription.css";
 import { notFound } from "next/navigation";
 import PackDetail from "@/components/packs/PackDetail";
 import { families } from "@/lib/catalog/families";

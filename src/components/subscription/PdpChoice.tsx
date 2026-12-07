@@ -27,9 +27,10 @@ export default function PdpChoice({
   quote: Quote;
   weeks: number;
   onWeeks: (w: number) => void;
-  productId: string;
-  extra: Record<string, number>;
-  onExtra: (q: Record<string, number>) => void;
+  /** Ficha de producto: lista de otros consumibles para llegar al mínimo. En un pack se suben sus cantidades. */
+  productId?: string;
+  extra?: Record<string, number>;
+  onExtra?: (q: Record<string, number>) => void;
 }) {
   const pct = subscriptionConfig.discountRate * 100;
   const subs = mode === "subs";
@@ -72,10 +73,10 @@ export default function PdpChoice({
             {quote.missing > 0 ? (
               <>
                 <p>
-                  <strong>Te faltan {cents(quote.missing)} para suscribirte.</strong> El mínimo es {min} por envío, ya con el descuento. Sube la cantidad o
-                  añade otro artículo de reposición.
+                  <strong>Te faltan {cents(quote.missing)} para suscribirte.</strong> El mínimo es {min} por envío, ya con el descuento.{" "}
+                  {onExtra ? "Sube la cantidad o añade otro artículo de reposición." : "Sube las cantidades del pack o añade artículos."}
                 </p>
-                <RefillList qty={extra} onChange={onExtra} subs only={subscriptionConfig.eligible.filter((id) => id !== productId)} />
+                {onExtra && <RefillList qty={extra ?? {}} onChange={onExtra} subs only={subscriptionConfig.eligible.filter((id) => id !== productId)} />}
               </>
             ) : (
               <p className="pdp-choice-ok">

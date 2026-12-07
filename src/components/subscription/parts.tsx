@@ -40,7 +40,7 @@ export function RefillList({ qty, onChange, subs, soldOut = [], only }: { qty: R
   );
 }
 
-export const toItems = (qty: Record<string, number>): SubItem[] => subscriptionConfig.eligible.map((id) => ({ id, n: qty[id] ?? 0 })).filter((i) => i.n > 0);
+export const toItems = (qty: Record<string, number>): SubItem[] => Object.entries(qty).map(([id, n]) => ({ id, n })).filter((i) => i.n > 0);
 export const toQty = (items: SubItem[]) => Object.fromEntries(items.map((i) => [i.id, i.n]));
 
 export function WeeksPicker({ value, onChange, name = "weeks", legend = "Frecuencia" }: { legend?: string; value: number; onChange: (w: number) => void; name?: string }) {

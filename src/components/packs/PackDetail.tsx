@@ -4,8 +4,12 @@ import Reviews, { RatingLink } from "@/components/reviews/Reviews";
 import type { ReviewData } from "@/config/reviews";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { Check, Plus, RotateCcw, ShoppingBag } from "lucide-react";
+import { Check, Plus, RefreshCw, RotateCcw, ShoppingBag } from "lucide-react";
+import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
+import PdpChoice, { type Mode } from "@/components/subscription/PdpChoice";
+import { saveDraft } from "@/lib/subscription-draft";
 import { getAllBundles, TIER_LABEL } from "@/lib/catalog/bundles";
 import { getProductById } from "@/lib/catalog/products";
 import { formatEuroPrice } from "@/lib/catalog/pricing";
@@ -15,7 +19,7 @@ import { useStore } from "@/state/store";
 import type { Bundle, BundleTier, Product } from "@/types/catalog";
 import ProductVisual from "@/components/catalog/ProductVisual";
 import Gallery from "@/components/pdp/Gallery";
-import { Accordion, BuyBar, CompletePacks, FactsBand, FamilyTiles, PayRow, PdpFaq, ReturnsAccordion, ShippingBox, Stepper, stickyColumn, useSoldOut } from "@/components/pdp/parts";
+import { Accordion, BuyBar, CompletePacks, FactsBand, FamilyTiles, PayRow, PdpFaq, ReturnsAccordion, ShippingBox, Stepper, stickyColumn, useAvailability } from "@/components/pdp/parts";
 import { useBuyBar } from "@/components/pdp/useBuyBar";
 import { useAddedFeedback, useTweenedNumber } from "@/components/motion/hooks";
 
@@ -26,7 +30,10 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
   const family = families.find((f) => f.id === familyId)!;
   const siblings = getAllBundles().filter((b) => b.category_id === familyId);
   const products = useMemo(() => bundle.product_ids.map(getProductById).filter(Boolean) as Product[], [bundle]);
-  const soldOut = useSoldOut();
+  const { soldOut, subscriptions } = useAvailability();
+  const router = useRouter();
+  const [mode, setMode] = useState<Mode>("once");
+  const [weeks, setWeeks] = useState<number>(subscriptionConfig.defaultWeeks);
   const [edits, setEdits] = useState<Record<string, number>>({});
   const qty = (id: string) => (soldOut.includes(id) ? 0 : (edits[id] ?? 1));
   const chosen = products.filter((p) => qty(p.id) > 0);
@@ -35,7 +42,12 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
   const total = untouched
     ? (lineUnitPrice({ type: "bundle", bundleId: bundle.id }) ?? 0)
     : (lineUnitPrice({ type: "custom_bundle", productIds: chosen.map((p) => p.id), quantities }) ?? 0);
-  const price = useTweenedNumber(total);
+  const subItems = chosen.map((p) => ({ id: p.id, n: qty(p.id) }));
+  const quote = subscriptionQuote(pricedItems(subItems), "collect");
+  const subs = subscriptions && mode === "subs";
+  const shown = subs ? quote.goods / 100 : total;
+  const price = useTweenedNumber(shown);
+  const every = `cada ${weeks} semanas`;
   const count = chosen.reduce((n, p) => n + qty(p.id), 0);
   const [added, flash] = useAddedFeedback(1800);
   const panel = useRef<HTMLDivElement>(null);
@@ -43,11 +55,18 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
   const showBar = useBuyBar(panel, cta);
 
   const add = () => {
+    if (subs) {
+      // La suscripción no entra en la cesta: va a su propio checkout con el desglose y el consentimiento.
+      if (quote.missing) return;
+      saveDraft({ items: subItems, weeks });
+      router.push("/reposicion/suscripcion");
+      return;
+    }
     if (untouched) addBundle(bundle.id, bundle.tier);
     else addCustomBundle(chosen.map((p) => p.id), quantities, familyId);
     flash();
   };
-  const reason = count === 0 ? "Elige al menos un artículo" : "";
+  const reason = count === 0 ? "Elige al menos un artículo" : subs && quote.missing ? `Te faltan ${formatEuroPrice(quote.missing / 100)}` : "";
 
   return (
     <div className="product-page">
@@ -127,20 +146,24 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
                 );
               })}
             </ul>
+            {subscriptions && count > 0 && <PdpChoice mode={mode} onMode={setMode} once={Math.round(total * 100)} quote={quote} weeks={weeks} onWeeks={setWeeks} />}
             <button ref={cta} type="button" className={`btn btn-primary btn-lg btn-block add-main ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason}>
               {reason || (
                 <>
                   <span className="add-main-label">
-                    {added ? <Check size={18} /> : <ShoppingBag size={18} />}
-                    {added ? "Añadido" : untouched ? "Añadir pack" : "Añadir mi pack"}
+                    {subs ? <RefreshCw size={18} /> : added ? <Check size={18} /> : <ShoppingBag size={18} />}
+                    {subs ? "Suscribirme" : added ? "Añadido" : untouched ? "Añadir pack" : "Añadir mi pack"}
                   </span>
-                  <span className="add-main-price">{formatEuroPrice(price)}</span>
+                  <span className="add-main-price">
+                    {formatEuroPrice(price)}
+                    {subs && <small> {every}</small>}
+                  </span>
                 </>
               )}
             </button>
-            <PayRow total={total} />
-            <ShippingBox />
-            <PointsNote goodsCents={Math.round(total * 100)} />
+            <PayRow total={shown} recurring={subs} />
+            {!subs && <ShippingBox />}
+            {!subs && <PointsNote goodsCents={Math.round(total * 100)} />}
             <div className="pdp-acc">
               <Accordion title="Qué incluye" id="detalles" open>
                 {chosen.length ? (
@@ -165,9 +188,9 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
       <FamilyTiles />
       <FactsBand />
       <PdpFaq />
-      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={bundle.image ?? family.image} alt="" width={48} height={48} />} name={bundle.name_es} price={total}>
+      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={bundle.image ?? family.image} alt="" width={48} height={48} />} name={bundle.name_es} price={shown} note={subs ? every : undefined}>
         <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason}>
-          {added ? <Check size={17} /> : <ShoppingBag size={17} />} {added ? "Añadido" : "Añadir"}
+          {subs ? <RefreshCw size={17} /> : added ? <Check size={17} /> : <ShoppingBag size={17} />} {subs ? "Suscribirme" : added ? "Añadido" : "Añadir"}
         </button>
       </BuyBar>
     </div>

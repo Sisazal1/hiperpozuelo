@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { minFor, pricedItems, subscriptionQuote, type SubItem } from "@/config/subscription";
+import { minFor, pricedItems, subscriptionConfig, subscriptionQuote, type SubItem } from "@/config/subscription";
 import type { DeliveryMethod } from "@/config/commerce";
 import { RefillList, WeeksPicker, cents, subscriptionPost, toItems, toQty } from "./parts";
 
@@ -10,6 +10,7 @@ export default function Manage({ token, status, items, weeks, delivery, legacy, 
   const [editing, setEditing] = useState(false);
   const [asking, setAsking] = useState(false);
   const [qty, setQty] = useState(toQty(items));
+  const [ids] = useState(() => [...new Set([...items.map((i) => i.id), ...subscriptionConfig.eligible])]);
   const [every, setEvery] = useState(weeks);
   const run = async (action: string, body: object = {}) => {
     if (busy) return;
@@ -46,7 +47,7 @@ export default function Manage({ token, status, items, weeks, delivery, legacy, 
       </div>
       {editing && (
         <div className="sub-edit">
-          <RefillList qty={qty} onChange={setQty} subs />
+          <RefillList qty={qty} onChange={setQty} subs only={ids} />
           <WeeksPicker value={every} onChange={setEvery} name="nueva-frecuencia" />
           <p className="refill-total" aria-live="polite">
             <span>Desde el próximo ciclo{quote.shipping ? ", envío incluido" : ""}</span>

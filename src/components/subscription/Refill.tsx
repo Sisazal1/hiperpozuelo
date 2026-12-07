@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, ShoppingBag } from "lucide-react";
-import { pricedItems, subscriptionConfig, subscriptionQuote, isEligible } from "@/config/subscription";
+import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
 import { useStore } from "@/state/store";
 import { readDraft, saveDraft } from "@/lib/subscription-draft";
 import { PayRow, ShippingBox, stickyColumn, useAvailability } from "@/components/pdp/parts";
@@ -21,8 +21,9 @@ export default function Refill() {
     const d = readDraft();
     const p = new URLSearchParams(location.search);
     const art = p.get("art") ?? "";
-    const start = toQty(d.items);
-    if (isEligible(art)) start[art] = Math.max(start[art] ?? 0, Math.min(subscriptionConfig.maxQuantity, Math.max(1, Math.floor(Number(p.get("n"))) || 1)));
+    const refill = subscriptionConfig.eligible as readonly string[];
+    const start = toQty(d.items.filter((i) => refill.includes(i.id)));
+    if (refill.includes(art)) start[art] = Math.max(start[art] ?? 0, Math.min(subscriptionConfig.maxQuantity, Math.max(1, Math.floor(Number(p.get("n"))) || 1)));
     setQty(start);
     setWeeks(d.weeks);
   }, []);

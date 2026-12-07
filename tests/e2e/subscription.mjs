@@ -34,7 +34,7 @@ const webhook = async (event) => {
 // ---------- Validación en servidor ----------
 check("Sin consentimiento: 422", (await start({ consent: false })).json.fields?.consent);
 check("Por debajo de 15 €: 422", (await start({ items: [{ id: "HP-CLE-001", n: 1 }] })).status === 422);
-check("Artículo no elegible: 400", (await start({ items: [{ id: "HP-KIT-006", n: 3 }] })).status === 400);
+check("Artículo no elegible: 400", (await start({ items: [{ id: "HP-DEC-001", n: 3 }] })).status === 400);
 check("Frecuencia inventada: 400", (await start({ weeks: 1 })).status === 400);
 check("Otro origen: 403", (await post("/api/subscription/start", {}, { origin: "https://malo.example" })).status === 403);
 check("Token inventado: 404", (await post("/api/subscription/cancel", { token: "x".repeat(24) })).status === 404);

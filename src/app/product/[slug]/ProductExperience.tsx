@@ -15,7 +15,7 @@ import { Accordion, BuyBar, CompleteProducts, FactsBand, FamilyTiles, PayRow, Pd
 import PointsNote from "@/components/points/PointsNote";
 import Reviews, { RatingLink } from "@/components/reviews/Reviews";
 import type { ReviewData } from "@/config/reviews";
-import { isEligible, pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
+import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
 import PdpChoice, { type Mode } from "@/components/subscription/PdpChoice";
 import { toItems } from "@/components/subscription/parts";
 import { saveDraft } from "@/lib/subscription-draft";
@@ -34,7 +34,8 @@ export default function ProductExperience({ product, reviews }: { product: Produ
   const { soldOut, subscriptions } = useAvailability();
   const out = soldOut.includes(product.id);
   const router = useRouter();
-  const canSubscribe = subscriptions && isEligible(product.id) && !out;
+  // En la ficha de producto, solo los consumibles de reposición; los packs tienen su propio selector.
+  const canSubscribe = subscriptions && (subscriptionConfig.eligible as readonly string[]).includes(product.id) && !out;
   const [mode, setMode] = useState<Mode>("once");
   const [weeks, setWeeks] = useState<number>(subscriptionConfig.defaultWeeks);
   const [extra, setExtra] = useState<Record<string, number>>({});
