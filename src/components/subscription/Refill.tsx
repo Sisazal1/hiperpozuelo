@@ -79,7 +79,7 @@ export default function Refill() {
               <div className="refill-more">
                 <ul>
                   <li>
-                    <Check size={18} aria-hidden="true" /> Recogida gratis en tienda, o a domicilio si lo prefieres
+                    <Check size={18} aria-hidden="true" /> Recógelo gratis en la tienda
                   </li>
                   <li>
                     <Check size={18} aria-hidden="true" /> Salta, pausa o cambia lo que lleva cuando quieras

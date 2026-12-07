@@ -25,7 +25,7 @@ export default function TermsPage() {
         </p>
 
         <h2>Precio</h2>
-        <p>Los precios incluyen IVA. Los gastos de envío y cualquier suplemento se muestran antes de confirmar. El precio de un pack es la suma de lo que incluye.</p>
+        <p>Los precios incluyen IVA. Los gastos de envío y el recargo del pago al recibir, si lo eliges, se muestran como líneas propias antes de confirmar. El precio de un pack es la suma de lo que incluye.</p>
 
         <h2>Pedido</h2>
         <p>
@@ -46,7 +46,7 @@ export default function TermsPage() {
             <h2 id="suscripcion">Suscripción de reposición</h2>
             <p>
               Eliges artículos de reposición, cantidades y una frecuencia de {subscriptionConfig.weeksText} semanas. Se aplica un {subscriptionConfig.discountRate * 100} % de descuento sobre los productos, con un mínimo de{" "}
-              {formatEuroPrice(subscriptionConfig.minAfterDiscount)} por ciclo después del descuento. No se acumula con el código de bienvenida ni con el canje de puntos.
+              {formatEuroPrice(subscriptionConfig.minAfterDiscount)} por ciclo después del descuento. Cada ciclo se recoge gratis en la tienda y no suma puntos. No se acumula con el código de bienvenida ni con el canje de puntos.
             </p>
             <p>
               El primer cobro se hace al suscribirte y los siguientes, en la misma tarjeta, al cumplirse la frecuencia elegida. Dura hasta que la canceles, sin permanencia ni penalización. Desde tu enlace de gestión o tu
@@ -67,7 +67,7 @@ export default function TermsPage() {
             <h2 id="puntos">Bases de {pointsConfig.name}</h2>
             <p>
               Programa gratuito y solo para quien tiene cuenta. Sumas {pointsLabel(pointsConfig.perEuro)} por cada euro pagado en productos, después de descuentos y sin contar el envío, redondeando hacia abajo en cada
-              pedido. También en cada ciclo de suscripción.
+              pedido. Los ciclos de suscripción no suman: ya llevan su descuento.
             </p>
             <p>
               Los puntos quedan pendientes al pagar y se pueden usar {pointsConfig.maturityDays} días después de la entrega o recogida. {pointsConfig.reward.points} puntos son {formatEuroPrice(pointsConfig.reward.euros)} de

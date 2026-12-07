@@ -32,7 +32,10 @@ export default function SafePaymentPage() {
               </div>
               <div>
                 <dt>Contra reembolso</dt>
-                <dd>Al repartidor, en pedidos de hasta {formatEuroPrice(paymentRules.codMax)}.</dd>
+                <dd>
+                  Al repartidor, en pedidos de hasta {formatEuroPrice(paymentRules.codMax)}.
+                  {paymentRules.codSurcharge > 0 ? ` Recargo de ${formatEuroPrice(paymentRules.codSurcharge)}, visible antes de confirmar.` : ""}
+                </dd>
               </div>
             </>
           )}
