@@ -44,7 +44,7 @@ export default function ShippingPage() {
                 <td>
                   {fee}; gratis desde {free}
                 </td>
-                <td>{ordersEnabled ? `Online, o contra reembolso hasta ${max}` : "Online"}</td>
+                <td>{ordersEnabled ? `Online, o contra reembolso hasta ${max}${paymentRules.codSurcharge > 0 ? ` (recargo de ${formatEuroPrice(paymentRules.codSurcharge)})` : ""}` : "Online"}</td>
               </tr>
             </tbody>
           </table>

@@ -16,7 +16,7 @@ import PointsNote from "@/components/points/PointsNote";
 import Reviews, { RatingLink } from "@/components/reviews/Reviews";
 import type { ReviewData } from "@/config/reviews";
 import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
-import PdpChoice, { type Mode } from "@/components/subscription/PdpChoice";
+import PdpChoice, { MIN_ID, type Mode } from "@/components/subscription/PdpChoice";
 import { toItems } from "@/components/subscription/parts";
 import { saveDraft } from "@/lib/subscription-draft";
 import { useBuyBar } from "@/components/pdp/useBuyBar";
@@ -71,7 +71,8 @@ export default function ProductExperience({ product, reviews }: { product: Produ
     for (let i = 0; i < quantity; i += 1) addProduct(product.id);
     flash();
   };
-  const ctaLabel = subs ? (quote.missing ? `Te faltan ${formatEuroPrice(quote.missing / 100)}` : "Suscribirme") : added ? "Añadido a la cesta" : "Añadir a la cesta";
+  const ctaLabel = subs ? "Suscribirme" : added ? "Añadido a la cesta" : "Añadir a la cesta";
+  const short = subs && quote.missing > 0; // motivo en el aviso de mínimo (aria-describedby) y en la barra fija
   const visual = (size: "sm" | "lg") => (
     <ProductVisual categoryId={product.category_id} subcategory={product.subcategory} image={product.image} name={product.name_es} size={size} priority={size === "lg"} />
   );
@@ -149,7 +150,8 @@ export default function ProductExperience({ product, reviews }: { product: Produ
               type="button"
               className={`btn btn-primary btn-lg btn-block add-main ${added ? "is-added" : ""}`}
               onClick={add}
-              disabled={out || (subs && quote.missing > 0)}
+              disabled={out || short}
+              aria-describedby={short ? MIN_ID : undefined}
             >
               {out ? (
                 "Agotado"
@@ -186,8 +188,8 @@ export default function ProductExperience({ product, reviews }: { product: Produ
       <FamilyTiles />
       <FactsBand />
       <PdpFaq />
-      <BuyBar show={showBar} visual={visual("sm")} name={product.name_es} price={total} note={subs ? every : undefined}>
-        <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={out || (subs && quote.missing > 0)}>
+      <BuyBar show={showBar} visual={visual("sm")} name={product.name_es} price={total} note={subs ? (short ? `${every} · te faltan ${formatEuroPrice(quote.missing / 100)}` : every) : undefined}>
+        <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={out || short}>
           {subs ? <RefreshCw size={17} /> : added ? <Check size={17} /> : <ShoppingBag size={17} />} {out ? "Agotado" : subs ? "Suscribirme" : added ? "Añadido" : "Añadir"}
         </button>
       </BuyBar>

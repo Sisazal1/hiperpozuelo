@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { Check, Plus, RefreshCw, RotateCcw, ShoppingBag } from "lucide-react";
 import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
-import PdpChoice, { type Mode } from "@/components/subscription/PdpChoice";
+import PdpChoice, { MIN_ID, type Mode } from "@/components/subscription/PdpChoice";
 import { saveDraft } from "@/lib/subscription-draft";
 import { getAllBundles, TIER_LABEL } from "@/lib/catalog/bundles";
 import { getProductById, photoFor } from "@/lib/catalog/products";
@@ -70,7 +70,9 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
     else addCustomBundle(chosen.map((p) => p.id), quantities, familyId);
     flash();
   };
-  const reason = count === 0 ? "Elige al menos un artículo" : subs && quote.missing ? `Te faltan ${formatEuroPrice(quote.missing / 100)}` : "";
+  const reason = count === 0 ? "Elige al menos un artículo" : "";
+  const short = subs && quote.missing > 0; // falta para el mínimo: botón desactivado, motivo en el aviso de arriba
+  const barNote = subs ? (short ? `${every} · te faltan ${formatEuroPrice(quote.missing / 100)}` : every) : undefined;
 
   return (
     <div className="product-page">
@@ -84,7 +86,12 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
       </nav>
       <div className="pdp">
         <div className="pdp-col" ref={stickyColumn}>
-          <Gallery images={[bundle.image, photoFor(`pack-${bundle.id}-plano`), ...family.images].filter((s): s is string => !!s)} alt={bundle.image ? bundle.name_es : `Caja de ${family.label.toLowerCase()}`} tile={null} />
+          <Gallery
+            images={[bundle.image, photoFor(`pack-${bundle.id}-plano`), family.image].filter((s): s is string => !!s)}
+            alt={`${bundle.name_es}: la caja abierta con lo que incluye`}
+            alts={[`${bundle.name_es}: la caja abierta con lo que incluye`, `Los ${products.length} artículos del pack, uno al lado de otro`, `Caja cerrada de ${family.label.toLowerCase()}`]}
+            tile={null}
+          />
         </div>
         <div className="pdp-col pdp-panel" ref={panel}>
           <div className="pdp-inner" ref={stickyColumn}>
@@ -151,7 +158,7 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
               })}
             </ul>
             {subscriptions && count > 0 && <PdpChoice mode={mode} onMode={setMode} once={Math.round(total * 100)} quote={quote} weeks={weeks} onWeeks={setWeeks} />}
-            <button ref={cta} type="button" className={`btn btn-primary btn-lg btn-block add-main ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason}>
+            <button ref={cta} type="button" className={`btn btn-primary btn-lg btn-block add-main ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason || short} aria-describedby={short ? MIN_ID : undefined}>
               {reason || (
                 <>
                   <span className="add-main-label">
@@ -205,8 +212,8 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
       <FamilyTiles />
       <FactsBand />
       <PdpFaq />
-      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={bundle.image ?? family.image} alt="" width={48} height={48} />} name={bundle.name_es} price={shown} note={subs ? every : undefined}>
-        <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason}>
+      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={bundle.image ?? family.image} alt="" width={48} height={48} />} name={bundle.name_es} price={shown} note={barNote}>
+        <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason || short}>
           {subs ? <RefreshCw size={17} /> : added ? <Check size={17} /> : <ShoppingBag size={17} />} {subs ? "Suscribirme" : added ? "Añadido" : "Añadir"}
         </button>
       </BuyBar>

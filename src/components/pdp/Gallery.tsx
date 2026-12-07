@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /** Principal deslizable + una ancha + dos en paralelo. Solo pinta las imágenes que existen. */
-export default function Gallery({ images, alt, tile }: { images: string[]; alt: string; tile: React.ReactNode }) {
+/** alts: texto alternativo de cada foto cuando aportan información distinta (si falta, solo la primera lo lleva). */
+export default function Gallery({ images, alt, alts, tile }: { images: string[]; alt: string; alts?: string[]; tile: React.ReactNode }) {
   const track = useRef<HTMLUListElement>(null);
   const [i, setI] = useState(0);
   if (!images.length) return <div className="pdp-gallery-tile">{tile}</div>;
@@ -27,7 +28,7 @@ export default function Gallery({ images, alt, tile }: { images: string[]; alt: 
         >
           {images.map((src, n) => (
             <li key={src}>
-              <Image src={src} alt={n ? "" : alt} fill sizes="(max-width: 900px) 100vw, 60vw" priority={n === 0} />
+              <Image src={src} alt={alts?.[n] ?? (n ? "" : alt)} fill sizes="(max-width: 900px) 100vw, 60vw" priority={n === 0} />
             </li>
           ))}
         </ul>

@@ -4,6 +4,8 @@ import { subscriptionConfig } from "@/config/subscription";
 import { RefillList, WeeksPicker, cents } from "./parts";
 
 export type Mode = "once" | "subs";
+/** id del aviso de mínimo: el CTA desactivado lo cita con aria-describedby. */
+export const MIN_ID = "pdp-choice-min";
 type Quote = { subtotal: number; discount: number; goods: number; missing: number };
 
 /**
@@ -39,14 +41,21 @@ export default function PdpChoice({
     <fieldset className="pdp-choice">
       <legend>Cómo quieres comprarlo</legend>
       <label className="pdp-choice-card">
-        <input type="radio" name="pdp-modo" value="once" checked={!subs} onChange={() => onMode("once")} />
+        <input type="radio" name="pdp-modo" value="once" checked={!subs} onChange={() => onMode("once")} aria-label={`Compra única: ${cents(once)}`} />
         <span className="pdp-choice-title">Compra única</span>
         <span className="pdp-choice-price">
           <b>{cents(once)}</b>
         </span>
       </label>
       <label className="pdp-choice-card">
-        <input type="radio" name="pdp-modo" value="subs" checked={subs} onChange={() => onMode("subs")} />
+        <input
+          type="radio"
+          name="pdp-modo"
+          value="subs"
+          checked={subs}
+          onChange={() => onMode("subs")}
+          aria-label={`Suscríbete y ahorra un ${pct} %: ${cents(quote.goods)} por envío en lugar de ${cents(quote.subtotal)}`}
+        />
         <span className="pdp-choice-title">
           Suscríbete y ahorra un {pct} %<small>Precio normal {cents(quote.subtotal)}</small>
         </span>
@@ -69,7 +78,7 @@ export default function PdpChoice({
             </li>
           </ul>
           <WeeksPicker value={weeks} onChange={onWeeks} name="pdp-frecuencia" legend="Recibir cada" />
-          <div className="pdp-choice-min" aria-live="polite">
+          <div className="pdp-choice-min" id={MIN_ID} aria-live="polite">
             {quote.missing > 0 ? (
               <>
                 <p>
