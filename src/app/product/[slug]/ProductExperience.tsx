@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, Heart, RefreshCw, ShoppingBag } from "lucide-react";
+import { Check, Heart, RefreshCw, ShoppingBag } from "lucide-react";
 import { useStore } from "@/state/store";
 import { formatEuroPrice } from "@/lib/catalog/pricing";
 import { getComplementaryProducts } from "@/lib/catalog/recommendations";
@@ -14,7 +15,10 @@ import { Accordion, BuyBar, CompleteProducts, FactsBand, FamilyTiles, PayRow, Pd
 import PointsNote from "@/components/points/PointsNote";
 import Reviews, { RatingLink } from "@/components/reviews/Reviews";
 import type { ReviewData } from "@/config/reviews";
-import { isEligible, subscriptionConfig } from "@/config/subscription";
+import { isEligible, pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
+import PdpChoice, { type Mode } from "@/components/subscription/PdpChoice";
+import { toItems } from "@/components/subscription/parts";
+import { saveDraft } from "@/lib/subscription-draft";
 import { useBuyBar } from "@/components/pdp/useBuyBar";
 import { track } from "@/lib/track";
 import { useAddedFeedback, useTweenedNumber } from "@/components/motion/hooks";
@@ -29,8 +33,18 @@ export default function ProductExperience({ product, reviews }: { product: Produ
   const showBar = useBuyBar(panel, cta);
   const { soldOut, subscriptions } = useAvailability();
   const out = soldOut.includes(product.id);
-  const total = product.proposed_price_eur * quantity;
+  const router = useRouter();
+  const canSubscribe = subscriptions && isEligible(product.id) && !out;
+  const [mode, setMode] = useState<Mode>("once");
+  const [weeks, setWeeks] = useState<number>(subscriptionConfig.defaultWeeks);
+  const [extra, setExtra] = useState<Record<string, number>>({});
+  const subs = canSubscribe && mode === "subs";
+  const subItems = [{ id: product.id, n: quantity }, ...toItems(extra).filter((i) => i.id !== product.id && !soldOut.includes(i.id))];
+  const quote = subscriptionQuote(pricedItems(subItems), "collect");
+  const once = product.proposed_price_eur * quantity;
+  const total = subs ? quote.goods / 100 : once;
   const price = useTweenedNumber(total);
+  const every = `cada ${weeks} semanas`;
   const category = getCategoryById(product.category_id);
   const units = unitsOf(product);
   const related = useMemo(
@@ -46,9 +60,17 @@ export default function ProductExperience({ product, reviews }: { product: Produ
     } catch {}
   }, [product.id]);
   const add = () => {
+    if (subs) {
+      // La suscripción no entra en la cesta: va a su propio checkout con el desglose y el consentimiento.
+      if (quote.missing) return;
+      saveDraft({ items: subItems, weeks });
+      router.push("/reposicion/suscripcion");
+      return;
+    }
     for (let i = 0; i < quantity; i += 1) addProduct(product.id);
     flash();
   };
+  const ctaLabel = subs ? (quote.missing ? `Te faltan ${formatEuroPrice(quote.missing / 100)}` : "Suscribirme") : added ? "Añadido a la cesta" : "Añadir a la cesta";
   const visual = (size: "sm" | "lg") => (
     <ProductVisual categoryId={product.category_id} subcategory={product.subcategory} image={product.image} name={product.name_es} size={size} priority={size === "lg"} />
   );
@@ -108,32 +130,44 @@ export default function ProductExperience({ product, reviews }: { product: Produ
               <span>Cantidad</span>
               <Stepper value={quantity} onChange={setQuantity} label={product.name_es} disabled={out} />
             </div>
-            <button ref={cta} type="button" className={`btn btn-primary btn-lg btn-block add-main ${added ? "is-added" : ""}`} onClick={add} disabled={out}>
+            {canSubscribe && (
+              <PdpChoice
+                mode={mode}
+                onMode={setMode}
+                once={Math.round(once * 100)}
+                quote={quote}
+                weeks={weeks}
+                onWeeks={setWeeks}
+                productId={product.id}
+                extra={extra}
+                onExtra={setExtra}
+              />
+            )}
+            <button
+              ref={cta}
+              type="button"
+              className={`btn btn-primary btn-lg btn-block add-main ${added ? "is-added" : ""}`}
+              onClick={add}
+              disabled={out || (subs && quote.missing > 0)}
+            >
               {out ? (
                 "Agotado"
               ) : (
                 <>
                   <span className="add-main-label">
-                    {added ? <Check size={18} /> : <ShoppingBag size={18} />}
-                    {added ? "Añadido a la cesta" : "Añadir a la cesta"}
+                    {subs ? <RefreshCw size={18} /> : added ? <Check size={18} /> : <ShoppingBag size={18} />}
+                    {ctaLabel}
                   </span>
-                  <span className="add-main-price">{formatEuroPrice(price)}</span>
+                  <span className="add-main-price">
+                    {formatEuroPrice(price)}
+                    {subs && <small> {every}</small>}
+                  </span>
                 </>
               )}
             </button>
-            {subscriptions && isEligible(product.id) && (
-              <Link className="pdp-subs" href={`/reposicion?art=${product.id}&n=${quantity}`}>
-                <RefreshCw size={20} aria-hidden="true" />
-                <span>
-                  <strong>Suscríbete y ahorra un {subscriptionConfig.discountRate * 100} %</strong>
-                  Recíbelo cada {subscriptionConfig.weeksText} semanas.
-                </span>
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            )}
-            <PayRow total={total} />
-            <ShippingBox />
-            <PointsNote goodsCents={Math.round(total * 100)} />
+            <PayRow total={total} recurring={subs} />
+            {!subs && <ShippingBox />}
+            {!subs && <PointsNote goodsCents={Math.round(total * 100)} />}
             <div className="pdp-acc">
               <Accordion title="Qué incluye" id="detalles" open>
                 <p>
@@ -151,9 +185,9 @@ export default function ProductExperience({ product, reviews }: { product: Produ
       <FamilyTiles />
       <FactsBand />
       <PdpFaq />
-      <BuyBar show={showBar} visual={visual("sm")} name={product.name_es} price={total}>
-        <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={out}>
-          {added ? <Check size={17} /> : <ShoppingBag size={17} />} {out ? "Agotado" : added ? "Añadido" : "Añadir"}
+      <BuyBar show={showBar} visual={visual("sm")} name={product.name_es} price={total} note={subs ? every : undefined}>
+        <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={out || (subs && quote.missing > 0)}>
+          {subs ? <RefreshCw size={17} /> : added ? <Check size={17} /> : <ShoppingBag size={17} />} {out ? "Agotado" : subs ? "Suscribirme" : added ? "Añadido" : "Añadir"}
         </button>
       </BuyBar>
     </>

@@ -2715,6 +2715,17 @@ html[data-intro="play"] .hp-hero-eyebrow {
 }
 
 /* ---------- Movimiento reducido: todo instantáneo, nada en bucle ---------- */
+/* Selector de suscripción de la ficha: el panel de ventajas entra con un desplazamiento corto. */
+.pdp-choice-more[data-open] {
+  animation: choice-open 260ms var(--ease-out-expo);
+}
+@keyframes choice-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

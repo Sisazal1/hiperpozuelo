@@ -629,9 +629,23 @@
   }
 }
 
-/* Acceso a la suscripción desde la ficha de un consumible */
-.pdp-subs {
-  display: flex;
+/* Selector de compra de la ficha: compra única o suscripción (estructura tipo Huel) */
+.pdp-choice {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pdp-choice > legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.pdp-choice-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   min-height: 64px;
@@ -639,19 +653,95 @@
   border: 1px solid #8b857b;
   border-radius: 12px;
   background: #fff;
-  color: var(--hp-ink);
-  line-height: 1.4;
-  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease;
 }
-.pdp-subs:hover {
+.pdp-choice-card:hover {
   border-color: var(--hp-ink);
 }
-.pdp-subs svg {
-  flex: none;
+.pdp-choice-card:has(input:checked) {
+  border-color: var(--hp-ink);
+  box-shadow: inset 0 0 0 1px var(--hp-ink);
 }
-.pdp-subs span {
-  flex: 1;
+.pdp-choice-card:has(input:focus-visible) {
+  outline: 2px solid var(--hp-ink);
+  outline-offset: 3px;
 }
-.pdp-subs strong {
+.pdp-choice-card input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--hp-ink);
+}
+.pdp-choice-title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pdp-choice-title small,
+.pdp-choice-price small {
   display: block;
+  margin-top: 2px;
+  color: var(--hp-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.pdp-choice-price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pdp-choice-price b {
+  font-size: 1.125rem;
+}
+.pdp-choice-more:not([data-open]) {
+  display: none;
+}
+.pdp-choice-inner {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--hp-sage);
+}
+.pdp-choice-perks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.45;
+}
+.pdp-choice-perks li,
+.pdp-choice-ok {
+  display: flex;
+  gap: 8px;
+}
+.pdp-choice-perks svg,
+.pdp-choice-min svg {
+  flex: none;
+  margin-top: 2px;
+}
+.pdp-choice-inner,
+.pdp-choice-min p {
+  margin: 0;
+  color: var(--hp-ink);
+  line-height: 1.5;
+}
+.pdp-choice-min .refill-list {
+  margin: 12px 0 0;
+}
+.pdp-choice-min .refill-list li {
+  background: #fff;
+}
+.add-main-price small {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+@media (max-width: 420px) {
+  .pdp-choice-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pdp-choice-price {
+    grid-column: 2;
+    text-align: left;
+  }
 }

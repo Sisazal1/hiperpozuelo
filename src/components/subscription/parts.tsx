@@ -10,10 +10,10 @@ import { Stepper } from "@/components/pdp/parts";
 export const cents = (c: number) => formatEuroPrice(c / 100);
 
 /** Los consumibles elegibles, con cantidades. */
-export function RefillList({ qty, onChange, subs, soldOut = [] }: { qty: Record<string, number>; onChange: (q: Record<string, number>) => void; subs: boolean; soldOut?: string[] }) {
+export function RefillList({ qty, onChange, subs, soldOut = [], only }: { qty: Record<string, number>; onChange: (q: Record<string, number>) => void; subs: boolean; soldOut?: string[]; only?: string[] }) {
   return (
     <ul className="pdp-contents refill-list">
-      {subscriptionConfig.eligible.map((id) => {
+      {(only ?? subscriptionConfig.eligible).map((id) => {
         const p = getProductById(id)!;
         const n = qty[id] ?? 0;
         const unit = Math.round(p.proposed_price_eur * 100);

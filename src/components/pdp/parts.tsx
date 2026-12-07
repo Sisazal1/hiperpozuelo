@@ -57,10 +57,12 @@ export function Stepper({ value, onChange, label, min = 1, disabled }: { value: 
   );
 }
 
-/** Solo métodos activos; Klarna desde su mínimo. */
-export function PayRow({ total }: { total: number }) {
+/** Solo métodos activos; Klarna desde su mínimo. Con cobro periódico, solo tarjeta y sus wallets: ni Bizum ni Klarna. */
+const RECURRING = ["visa", "mastercard", "amex", "apple_pay", "google_pay"];
+export function PayRow({ total, recurring = false }: { total: number; recurring?: boolean }) {
   const m = usePaymentMethods();
-  return <div className="pdp-pay">{m && <PaymentMarks keys={methodNames(m).filter((k) => k !== "klarna" || total >= paymentRules.klarnaMin)} />}</div>;
+  const keys = m ? methodNames(m).filter((k) => (recurring ? RECURRING.includes(k) : k !== "klarna" || total >= paymentRules.klarnaMin)) : [];
+  return <div className="pdp-pay">{m && <PaymentMarks keys={keys} />}</div>;
 }
 
 export function ShippingBox() {
@@ -121,14 +123,17 @@ export function ReturnsAccordion() {
 }
 
 /** Barra de compra fija: aparece cuando el panel (o el botón, en móvil) ya no se ve. */
-export function BuyBar({ show, visual, name, price, children }: { show: boolean; visual: React.ReactNode; name: string; price: number; children: React.ReactNode }) {
+export function BuyBar({ show, visual, name, price, note, children }: { show: boolean; visual: React.ReactNode; name: string; price: number; note?: string; children: React.ReactNode }) {
   return (
     <div className={`sticky-buy ${show ? "is-visible" : ""}`} aria-hidden={!show} inert={!show}>
       <div className="sticky-buy-inner">
         {visual}
         <div className="sticky-buy-copy">
           <strong>{name}</strong>
-          <span>{formatEuroPrice(price)}</span>
+          <span>
+            {formatEuroPrice(price)}
+            {note ? ` ${note}` : ""}
+          </span>
         </div>
         {children}
       </div>

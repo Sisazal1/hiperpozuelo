@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getProductBySlug } from "@/lib/catalog/products";
 import ProductExperience from "./ProductExperience";
+import "@/components/subscription/subscription.css";
 import { reviewData } from "@/lib/server/reviews";
 
 // Se genera al pedirla y se renueva al publicarse o retirarse una reseña.
