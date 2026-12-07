@@ -183,6 +183,78 @@
       }
     }
   },
+  "familia-bathroom": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/familia-bathroom-400.webp",
+        "avif": "/products/caja/familia-bathroom-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/familia-bathroom-800.webp",
+        "avif": "/products/caja/familia-bathroom-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/familia-bathroom-1600.webp",
+        "avif": "/products/caja/familia-bathroom-1600.avif"
+      }
+    }
+  },
+  "familia-cleaning": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/familia-cleaning-400.webp",
+        "avif": "/products/caja/familia-cleaning-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/familia-cleaning-800.webp",
+        "avif": "/products/caja/familia-cleaning-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/familia-cleaning-1600.webp",
+        "avif": "/products/caja/familia-cleaning-1600.avif"
+      }
+    }
+  },
+  "familia-kitchen": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/familia-kitchen-400.webp",
+        "avif": "/products/caja/familia-kitchen-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/familia-kitchen-800.webp",
+        "avif": "/products/caja/familia-kitchen-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/familia-kitchen-1600.webp",
+        "avif": "/products/caja/familia-kitchen-1600.avif"
+      }
+    }
+  },
+  "familia-stationery": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/familia-stationery-400.webp",
+        "avif": "/products/caja/familia-stationery-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/familia-stationery-800.webp",
+        "avif": "/products/caja/familia-stationery-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/familia-stationery-1600.webp",
+        "avif": "/products/caja/familia-stationery-1600.avif"
+      }
+    }
+  },
   "fiambrera-clip": {
     "source": "chatgpt",
     "widths": {
@@ -249,97 +321,421 @@
   },
   "pack-bath-large": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-bath-large.webp"
       }
     }
   },
+  "pack-bath-large-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-bath-large-400.webp",
+        "avif": "/products/caja/pack-bath-large-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-bath-large-800.webp",
+        "avif": "/products/caja/pack-bath-large-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-bath-large-1600.webp",
+        "avif": "/products/caja/pack-bath-large-1600.avif"
+      }
+    }
+  },
+  "pack-bath-large-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-bath-large-plano.webp"
+      }
+    }
+  },
   "pack-bath-medium": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-bath-medium.webp"
       }
     }
   },
+  "pack-bath-medium-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-bath-medium-400.webp",
+        "avif": "/products/caja/pack-bath-medium-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-bath-medium-800.webp",
+        "avif": "/products/caja/pack-bath-medium-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-bath-medium-1600.webp",
+        "avif": "/products/caja/pack-bath-medium-1600.avif"
+      }
+    }
+  },
+  "pack-bath-medium-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-bath-medium-plano.webp"
+      }
+    }
+  },
   "pack-bath-small": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-bath-small.webp"
       }
     }
   },
+  "pack-bath-small-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-bath-small-400.webp",
+        "avif": "/products/caja/pack-bath-small-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-bath-small-800.webp",
+        "avif": "/products/caja/pack-bath-small-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-bath-small-1600.webp",
+        "avif": "/products/caja/pack-bath-small-1600.avif"
+      }
+    }
+  },
+  "pack-bath-small-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-bath-small-plano.webp"
+      }
+    }
+  },
   "pack-cleaning-large": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-cleaning-large.webp"
       }
     }
   },
+  "pack-cleaning-large-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-cleaning-large-400.webp",
+        "avif": "/products/caja/pack-cleaning-large-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-cleaning-large-800.webp",
+        "avif": "/products/caja/pack-cleaning-large-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-cleaning-large-1600.webp",
+        "avif": "/products/caja/pack-cleaning-large-1600.avif"
+      }
+    }
+  },
+  "pack-cleaning-large-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-cleaning-large-plano.webp"
+      }
+    }
+  },
   "pack-cleaning-medium": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-cleaning-medium.webp"
       }
     }
   },
+  "pack-cleaning-medium-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-cleaning-medium-400.webp",
+        "avif": "/products/caja/pack-cleaning-medium-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-cleaning-medium-800.webp",
+        "avif": "/products/caja/pack-cleaning-medium-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-cleaning-medium-1600.webp",
+        "avif": "/products/caja/pack-cleaning-medium-1600.avif"
+      }
+    }
+  },
+  "pack-cleaning-medium-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-cleaning-medium-plano.webp"
+      }
+    }
+  },
   "pack-cleaning-small": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-cleaning-small.webp"
       }
     }
   },
+  "pack-cleaning-small-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-cleaning-small-400.webp",
+        "avif": "/products/caja/pack-cleaning-small-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-cleaning-small-800.webp",
+        "avif": "/products/caja/pack-cleaning-small-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-cleaning-small-1600.webp",
+        "avif": "/products/caja/pack-cleaning-small-1600.avif"
+      }
+    }
+  },
+  "pack-cleaning-small-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-cleaning-small-plano.webp"
+      }
+    }
+  },
   "pack-kitchen-large": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-kitchen-large.webp"
       }
     }
   },
+  "pack-kitchen-large-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-kitchen-large-400.webp",
+        "avif": "/products/caja/pack-kitchen-large-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-kitchen-large-800.webp",
+        "avif": "/products/caja/pack-kitchen-large-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-kitchen-large-1600.webp",
+        "avif": "/products/caja/pack-kitchen-large-1600.avif"
+      }
+    }
+  },
+  "pack-kitchen-large-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-kitchen-large-plano.webp"
+      }
+    }
+  },
   "pack-kitchen-medium": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-kitchen-medium.webp"
       }
     }
   },
+  "pack-kitchen-medium-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-kitchen-medium-400.webp",
+        "avif": "/products/caja/pack-kitchen-medium-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-kitchen-medium-800.webp",
+        "avif": "/products/caja/pack-kitchen-medium-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-kitchen-medium-1600.webp",
+        "avif": "/products/caja/pack-kitchen-medium-1600.avif"
+      }
+    }
+  },
+  "pack-kitchen-medium-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-kitchen-medium-plano.webp"
+      }
+    }
+  },
   "pack-kitchen-small": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-kitchen-small.webp"
       }
     }
   },
+  "pack-kitchen-small-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-kitchen-small-400.webp",
+        "avif": "/products/caja/pack-kitchen-small-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-kitchen-small-800.webp",
+        "avif": "/products/caja/pack-kitchen-small-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-kitchen-small-1600.webp",
+        "avif": "/products/caja/pack-kitchen-small-1600.avif"
+      }
+    }
+  },
+  "pack-kitchen-small-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-kitchen-small-plano.webp"
+      }
+    }
+  },
   "pack-study-large": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-study-large.webp"
       }
     }
   },
+  "pack-study-large-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-study-large-400.webp",
+        "avif": "/products/caja/pack-study-large-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-study-large-800.webp",
+        "avif": "/products/caja/pack-study-large-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-study-large-1600.webp",
+        "avif": "/products/caja/pack-study-large-1600.avif"
+      }
+    }
+  },
+  "pack-study-large-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-study-large-plano.webp"
+      }
+    }
+  },
   "pack-study-medium": {
     "source": "chatgpt",
+    "kind": "packaging",
     "widths": {
       "1024": {
         "webp": "/products/pack-study-medium.webp"
       }
     }
   },
-  "pack-study-small": {
+  "pack-study-medium-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-study-medium-400.webp",
+        "avif": "/products/caja/pack-study-medium-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-study-medium-800.webp",
+        "avif": "/products/caja/pack-study-medium-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-study-medium-1600.webp",
+        "avif": "/products/caja/pack-study-medium-1600.avif"
+      }
+    }
+  },
+  "pack-study-medium-plano": {
     "source": "chatgpt",
     "widths": {
       "1024": {
+        "webp": "/products/pack-study-medium-plano.webp"
+      }
+    }
+  },
+  "pack-study-small": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "1024": {
         "webp": "/products/pack-study-small.webp"
+      }
+    }
+  },
+  "pack-study-small-caja": {
+    "source": "chatgpt",
+    "kind": "packaging",
+    "widths": {
+      "400": {
+        "webp": "/products/caja/pack-study-small-400.webp",
+        "avif": "/products/caja/pack-study-small-400.avif"
+      },
+      "800": {
+        "webp": "/products/caja/pack-study-small-800.webp",
+        "avif": "/products/caja/pack-study-small-800.avif"
+      },
+      "1600": {
+        "webp": "/products/caja/pack-study-small-1600.webp",
+        "avif": "/products/caja/pack-study-small-1600.avif"
+      }
+    }
+  },
+  "pack-study-small-plano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-study-small-plano.webp"
       }
     }
   },
