@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, ChevronDown, Check, Minus, Plus, ShoppingBag, Store, Truck } from "lucide-react";
 import { commerceConfig, paymentRules } from "@/config/commerce";
 import { useStore } from "@/state/store";
@@ -123,8 +124,15 @@ export function ReturnsAccordion() {
 }
 
 /** Barra de compra fija: aparece cuando el panel (o el botón, en móvil) ya no se ve. */
+/**
+ * Barra de compra fija. Se pinta en <body> (portal): dentro de .page-transition, que lleva transform durante la
+ * entrada de página, position: fixed se anclaba al final del documento y la barra «saltaba» al viewport (CLS 0,08).
+ */
 export function BuyBar({ show, visual, name, price, note, children }: { show: boolean; visual: React.ReactNode; name: string; price: number; note?: string; children: React.ReactNode }) {
-  return (
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+  return createPortal(
     <div className={`sticky-buy ${show ? "is-visible" : ""}`} aria-hidden={!show} inert={!show}>
       <div className="sticky-buy-inner">
         {visual}
@@ -137,7 +145,8 @@ export function BuyBar({ show, visual, name, price, note, children }: { show: bo
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
