@@ -15,9 +15,12 @@
     "test:e2e": "playwright test --grep-invert captura",
     "test:a11y": "playwright test a11y",
     "test:shots": "playwright test visual",
+    "cutouts": "node scripts/cutouts.mjs",
     "audit:lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "lucide-react": "^0.468.0",
     "motion": "^11.15.0",
     "next": "^15.1.0",
@@ -25,7 +28,8 @@
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "stripe": "^17.5.0"
+    "stripe": "^17.5.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -37,6 +41,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
     "chrome-launcher": "^1.2.3",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.0",

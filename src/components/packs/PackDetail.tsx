@@ -11,7 +11,7 @@ import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/sub
 import PdpChoice, { type Mode } from "@/components/subscription/PdpChoice";
 import { saveDraft } from "@/lib/subscription-draft";
 import { getAllBundles, TIER_LABEL } from "@/lib/catalog/bundles";
-import { getProductById } from "@/lib/catalog/products";
+import { getProductById, photoFor } from "@/lib/catalog/products";
 import { formatEuroPrice } from "@/lib/catalog/pricing";
 import { families } from "@/lib/catalog/families";
 import { lineUnitPrice } from "@/lib/cart/totals";
@@ -22,6 +22,10 @@ import Gallery from "@/components/pdp/Gallery";
 import { Accordion, BuyBar, CompletePacks, FactsBand, FamilyTiles, PayRow, PdpFaq, ReturnsAccordion, ShippingBox, Stepper, stickyColumn, useAvailability } from "@/components/pdp/parts";
 import { useBuyBar } from "@/components/pdp/useBuyBar";
 import { useAddedFeedback, useTweenedNumber } from "@/components/motion/hooks";
+import Unboxing from "@/components/motion/unboxing/Unboxing";
+
+// Piezas grandes: en la caja van en la base, no en una bandeja.
+const BIG = new Set(["HP-BTH-007", "HP-BTH-008", "HP-CLE-005", "HP-CLE-007", "HP-CLE-008", "HP-ORG-002", "HP-ORG-007"]);
 
 const tiers: BundleTier[] = ["small", "medium", "large"];
 
@@ -80,7 +84,7 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
       </nav>
       <div className="pdp">
         <div className="pdp-col" ref={stickyColumn}>
-          <Gallery images={bundle.image ? [bundle.image, ...family.images] : [...family.images]} alt={bundle.image ? bundle.name_es : `Ambiente de ${family.label.toLowerCase()}`} tile={null} />
+          <Gallery images={[bundle.image, photoFor(`pack-${bundle.id}-plano`), ...family.images].filter((s): s is string => !!s)} alt={bundle.image ? bundle.name_es : `Caja de ${family.label.toLowerCase()}`} tile={null} />
         </div>
         <div className="pdp-col pdp-panel" ref={panel}>
           <div className="pdp-inner" ref={stickyColumn}>
@@ -183,6 +187,19 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
           </div>
         </div>
       </div>
+      <Unboxing
+        items={products.map((p) => ({ id: p.id, name: p.name_es, price: formatEuroPrice(p.proposed_price_eur), img: `/products/cutout/${p.slug}.webp`, big: BIG.has(p.id) }))}
+        floors={tiers.indexOf(bundle.tier) + 1}
+        word={family.label.toUpperCase()}
+        title="Ábrelo y mira qué lleva"
+        total={formatEuroPrice(lineUnitPrice({ type: "bundle", bundleId: bundle.id }) ?? 0)}
+        tagline={family.tagline}
+        photo={photoFor(`pack-${bundle.id}-caja`) ? `/products/caja/pack-${bundle.id}-1600.webp` : null}
+        onAdd={() => {
+          addBundle(bundle.id, bundle.tier);
+          flash();
+        }}
+      />
       <CompletePacks familyId={familyId} soldOut={soldOut} />
       <Reviews type="bundle" id={bundle.id} data={reviews} />
       <FamilyTiles />

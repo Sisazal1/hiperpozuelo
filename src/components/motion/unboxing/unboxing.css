@@ -1,0 +1,164 @@
+/* Unboxing 3D de la página de pack. Solo transform/opacity; la escena la mueve el scroll. */
+.unbox {
+  position: relative;
+  margin: clamp(48px, 8vw, 96px) 0 0;
+  background: var(--hp-bg);
+}
+.unbox[data-mode="anim"] {
+  height: 250vh;
+  height: 250svh;
+}
+.unbox-stage {
+  position: relative;
+  overflow: hidden;
+}
+.unbox[data-mode="anim"] .unbox-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.unbox-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  padding: clamp(20px, 4vh, 40px) var(--gutter) 0;
+  max-width: var(--page-max);
+  font: 700 clamp(28px, 4vw, 44px) / 1.05 var(--font-display), sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--hp-ink);
+}
+.unbox-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+/* Etiquetas (nombre y precio): en modo animado las coloca la escena bajo cada producto. */
+.unbox-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.unbox[data-mode="anim"] .unbox-list li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: min(24vw, 150px);
+  opacity: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--hp-ink);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgb(250 247 242 / 0.92);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.unbox-list li span {
+  display: block;
+}
+.unbox-list li b {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Final: total, frase y CTA del pack (aparece al 85 %+ del scroll). */
+.unbox-end {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: clamp(76px, 12vh, 120px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(92vw, 520px);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity var(--t-slow) var(--ease-out-expo),
+    transform var(--t-slow) var(--ease-out-expo);
+}
+.unbox-end[data-show] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.unbox-end p {
+  margin: 0;
+}
+.unbox-total {
+  font: 700 clamp(22px, 2.6vw, 30px) / 1.1 var(--font-display), sans-serif;
+}
+.unbox-total span {
+  font: 500 15px / 1 var(--font-sans), sans-serif;
+  color: var(--hp-muted);
+  margin-right: 6px;
+}
+.unbox-tagline {
+  color: var(--hp-muted);
+  margin-bottom: 6px !important;
+}
+.unbox-end .btn {
+  min-height: 48px;
+}
+
+/* Alternativa estática: foto de la caja abierta + lista. */
+.unbox[data-mode="static"] .unbox-stage {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(32px, 6vw, 64px);
+}
+.unbox[data-mode="static"] .unbox-title {
+  padding-left: 0;
+  padding-right: 0;
+  margin-bottom: 20px;
+}
+.unbox-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: min(100%, 560px);
+  margin: 0 auto 24px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.unbox-photo img {
+  object-fit: cover;
+}
+.unbox[data-mode="static"] .unbox-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px 20px;
+  margin-bottom: 24px;
+}
+.unbox[data-mode="static"] .unbox-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hp-line);
+  font-size: 15px;
+}
+.unbox[data-mode="static"] .unbox-end {
+  position: static;
+  transform: none;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .unbox[data-mode="anim"] .unbox-list li {
+    font-size: 11.5px;
+    max-width: 30vw;
+  }
+}
+/* Sin animación (antes de hidratar también): la sección no se alarga. */
+@media (prefers-reduced-motion: reduce) {
+  .unbox[data-mode="anim"] {
+    height: auto;
+  }
+  .unbox-end {
+    transition: none;
+  }
+}
