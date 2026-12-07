@@ -178,7 +178,7 @@ function CartLineView({
   const categoryId = product?.category_id ?? bundle?.category_id ?? (line.type === "custom_bundle" ? line.categoryId : undefined) ?? "kitchen";
   return (
     <li className={`cart-item ${leaving ? "is-removing" : ""}`} data-reveal>
-      <ProductVisual categoryId={categoryId} subcategory={product?.subcategory} image={product?.image} name={name} size="md" className="cart-thumb" />
+      <ProductVisual categoryId={categoryId} subcategory={product?.subcategory} image={product?.image ?? bundle?.image} name={name} size="md" className="cart-thumb" />
       <div className="cart-item-main">
         <span className="product-category">
           {line.type === "bundle"

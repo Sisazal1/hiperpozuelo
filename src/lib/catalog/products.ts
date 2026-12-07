@@ -2,14 +2,15 @@ import { catalog } from "./index";
 import imageManifest from "@/data/product-images.json";
 import type { Product } from "@/types/catalog";
 
-// Solo fotos reales del producto (registradas en product-images.json). Las imágenes de
-// ambiente generadas con IA NUNCA se usan como foto de un producto concreto: sin foto, la UI
-// muestra el visual de categoría (ProductVisual).
+// Fotos de producto y de pack registradas en product-images.json (clave: slug del producto o
+// «pack-<id>»), generadas con ChatGPT por decisión de Simón (2026-12-06). Sin foto, la UI muestra
+// el visual de categoría (ProductVisual).
 const manifest = imageManifest as Record<string, { widths?: Record<string, { webp: string }> }>;
+export const photoFor = (key: string) => Object.values(manifest[key]?.widths ?? {})[0]?.webp;
 
 const ALL: Product[] = catalog.products.map((product) => ({
   ...product,
-  image: manifest[product.slug]?.widths?.["800"]?.webp ?? product.image,
+  image: photoFor(product.slug) ?? product.image,
 }));
 const BY_ID = new Map(ALL.map((p) => [p.id, p]));
 const BY_SLUG = new Map(ALL.map((p) => [p.slug, p]));

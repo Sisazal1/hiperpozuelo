@@ -485,7 +485,7 @@ function CheckoutLine({ line }: { line: CartLine }) {
   const categoryId = p?.category_id ?? b?.category_id ?? (line.type === "custom_bundle" ? line.categoryId : undefined) ?? "kitchen";
   return (
     <article className="checkout-review-line">
-      <ProductVisual categoryId={categoryId} subcategory={p?.subcategory} image={p?.image} name={name} size="sm" />
+      <ProductVisual categoryId={categoryId} subcategory={p?.subcategory} image={p?.image ?? b?.image} name={name} size="sm" />
       <div>
         <strong>{name}</strong>
         <small>

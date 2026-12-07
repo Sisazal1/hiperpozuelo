@@ -17,9 +17,11 @@ Vercel esas funciones se apagan solas. Ver `DEPLOY.md`.
 - Los datos desconocidos van como `null` en `src/config/site.ts` y la UI los oculta.
   PROHIBIDO mostrar «IMAGEN PENDIENTE», «[Pendiente de confirmación comercial]», «demo» u
   «orientativo» en la interfaz. Lo que falte lo lista `pnpm check:launch`.
-- Productos sin foto: tile de categoría limpio, sin texto. Las imágenes generadas con IA solo
-  se usan como ambiente (hero, banners, estados vacíos), registradas en
-  `src/data/image-manifest.json` con `kind: "ambient"`. Nunca como foto de un producto concreto.
+- Fotos de producto y de pack: generadas con ChatGPT por decisión de Simón (2026-12-06), mismo
+  estilo (fondo #FAF7F2, luz suave, sin marcas ni texto), en `public/products/` y registradas en
+  `src/data/product-images.json` (clave: slug o `pack-<id>`). Un pack muestra exactamente sus
+  productos. Sin foto: tile de categoría limpio, sin texto. Las de ambiente siguen en
+  `src/data/image-manifest.json` con `kind: "ambient"`.
 - Las páginas legales llevan texto real conforme a la ley española con los datos de `site.ts`,
   sin etiquetas de pendiente.
 

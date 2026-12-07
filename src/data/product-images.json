@@ -1,1 +1,482 @@
-{}
+{
+  "bayetas-microfibra-pack-4": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/bayetas-microfibra-pack-4.webp"
+      }
+    }
+  },
+  "bloc-dibujo-a4": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/bloc-dibujo-a4.webp"
+      }
+    }
+  },
+  "boligrafos-pack-6": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/boligrafos-pack-6.webp"
+      }
+    }
+  },
+  "bolsa-almacenaje-bajo-cama": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/bolsa-almacenaje-bajo-cama.webp"
+      }
+    }
+  },
+  "bolsa-regalo": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/bolsa-regalo.webp"
+      }
+    }
+  },
+  "bolsas-basura-pack": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/bolsas-basura-pack.webp"
+      }
+    }
+  },
+  "bote-almacenaje-bano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/bote-almacenaje-bano.webp"
+      }
+    }
+  },
+  "botella-reutilizable-750ml": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/botella-reutilizable-750ml.webp"
+      }
+    }
+  },
+  "caja-almacenaje-tapa": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/caja-almacenaje-tapa.webp"
+      }
+    }
+  },
+  "cepillo-lavaplatos": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cepillo-lavaplatos.webp"
+      }
+    }
+  },
+  "cesta-almacenaje-mediana": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cesta-almacenaje-mediana.webp"
+      }
+    }
+  },
+  "cesta-almacenaje-pequena": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cesta-almacenaje-pequena.webp"
+      }
+    }
+  },
+  "cesta-colada-compacta": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cesta-colada-compacta.webp"
+      }
+    }
+  },
+  "cinta-adhesiva-transparente-2": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cinta-adhesiva-transparente-2.webp"
+      }
+    }
+  },
+  "cola-blanca-250ml": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cola-blanca-250ml.webp"
+      }
+    }
+  },
+  "cortina-ducha": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cortina-ducha.webp"
+      }
+    }
+  },
+  "cubo-limpieza": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cubo-limpieza.webp"
+      }
+    }
+  },
+  "cucharas-medidoras-set-4": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/cucharas-medidoras-set-4.webp"
+      }
+    }
+  },
+  "dispensador-jabon": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/dispensador-jabon.webp"
+      }
+    }
+  },
+  "escobilla-bano": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/escobilla-bano.webp"
+      }
+    }
+  },
+  "espatula-silicona": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/espatula-silicona.webp"
+      }
+    }
+  },
+  "esponjas-limpieza-pack-3": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/esponjas-limpieza-pack-3.webp"
+      }
+    }
+  },
+  "estuche-tela": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/estuche-tela.webp"
+      }
+    }
+  },
+  "fiambrera-clip": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/fiambrera-clip.webp"
+      }
+    }
+  },
+  "jabonera": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/jabonera.webp"
+      }
+    }
+  },
+  "jarra-medidora-1l": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/jarra-medidora-1l.webp"
+      }
+    }
+  },
+  "lapices-pack": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/lapices-pack.webp"
+      }
+    }
+  },
+  "libreta-a5": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/libreta-a5.webp"
+      }
+    }
+  },
+  "notas-adhesivas": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/notas-adhesivas.webp"
+      }
+    }
+  },
+  "organizador-cajon": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/organizador-cajon.webp"
+      }
+    }
+  },
+  "organizador-colgante-armario": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/organizador-colgante-armario.webp"
+      }
+    }
+  },
+  "pack-bath-large": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-bath-large.webp"
+      }
+    }
+  },
+  "pack-bath-medium": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-bath-medium.webp"
+      }
+    }
+  },
+  "pack-bath-small": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-bath-small.webp"
+      }
+    }
+  },
+  "pack-cleaning-large": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-cleaning-large.webp"
+      }
+    }
+  },
+  "pack-cleaning-medium": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-cleaning-medium.webp"
+      }
+    }
+  },
+  "pack-cleaning-small": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-cleaning-small.webp"
+      }
+    }
+  },
+  "pack-kitchen-large": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-kitchen-large.webp"
+      }
+    }
+  },
+  "pack-kitchen-medium": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-kitchen-medium.webp"
+      }
+    }
+  },
+  "pack-kitchen-small": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-kitchen-small.webp"
+      }
+    }
+  },
+  "pack-study-large": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-study-large.webp"
+      }
+    }
+  },
+  "pack-study-medium": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-study-medium.webp"
+      }
+    }
+  },
+  "pack-study-small": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pack-study-small.webp"
+      }
+    }
+  },
+  "pano-cocina": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pano-cocina.webp"
+      }
+    }
+  },
+  "papelera-compacta": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/papelera-compacta.webp"
+      }
+    }
+  },
+  "perchas-pack-10": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/perchas-pack-10.webp"
+      }
+    }
+  },
+  "pincel-silicona": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pincel-silicona.webp"
+      }
+    }
+  },
+  "pinzas-cocina": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/pinzas-cocina.webp"
+      }
+    }
+  },
+  "portacepillos-dientes": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/portacepillos-dientes.webp"
+      }
+    }
+  },
+  "recambio-fregona": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/recambio-fregona.webp"
+      }
+    }
+  },
+  "repisa-ducha": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/repisa-ducha.webp"
+      }
+    }
+  },
+  "rotuladores-pack-12": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/rotuladores-pack-12.webp"
+      }
+    }
+  },
+  "set-globos-fiesta": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/set-globos-fiesta.webp"
+      }
+    }
+  },
+  "set-mopa-basico": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/set-mopa-basico.webp"
+      }
+    }
+  },
+  "set-recipientes-almacenaje": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/set-recipientes-almacenaje.webp"
+      }
+    }
+  },
+  "set-tarros-especias-2": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/set-tarros-especias-2.webp"
+      }
+    }
+  },
+  "set-utensilios-cocina-3": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/set-utensilios-cocina-3.webp"
+      }
+    }
+  },
+  "tabla-cortar": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/tabla-cortar.webp"
+      }
+    }
+  },
+  "tijeras-escolares": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/tijeras-escolares.webp"
+      }
+    }
+  },
+  "vela-decorativa": {
+    "source": "chatgpt",
+    "widths": {
+      "1024": {
+        "webp": "/products/vela-decorativa.webp"
+      }
+    }
+  }
+}

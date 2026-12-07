@@ -193,7 +193,7 @@ function lineInfo(line: CartLine) {
       title: b?.name_es ?? "Pack",
       categoryId: b?.category_id ?? "kitchen",
       subcategory: undefined,
-      image: undefined,
+      image: b?.image,
       ids: b?.product_ids ?? [],
       meta: `${TIER_LABEL[line.tier as keyof typeof TIER_LABEL] ?? line.tier} · ${b?.product_ids.length ?? 0} artículos`,
     };

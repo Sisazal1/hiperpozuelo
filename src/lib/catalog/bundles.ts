@@ -1,10 +1,11 @@
 import { catalog } from "./index";
-import { getProductById } from "./products";
+import { getProductById, photoFor } from "./products";
 import type { Bundle } from "@/types/catalog";
-export const getAllBundles = () => catalog.bundles;
-export const getBundleById = (id: string) => catalog.bundles.find((b) => b.id === id);
+const BUNDLES: Bundle[] = catalog.bundles.map((b) => ({ ...b, image: photoFor(`pack-${b.id}`) }));
+export const getAllBundles = () => BUNDLES;
+export const getBundleById = (id: string) => BUNDLES.find((b) => b.id === id);
 export const getBundlesByCategory = (categoryId: string) =>
-  catalog.bundles.filter((b) => b.category_id === categoryId);
+  BUNDLES.filter((b) => b.category_id === categoryId);
 export const calculateBundleTotal = (bundle: Bundle | string) => {
   const item = typeof bundle === "string" ? getBundleById(bundle) : bundle;
   if (!item) return 0;

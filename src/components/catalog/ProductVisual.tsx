@@ -32,7 +32,7 @@ import {
 } from "lucide-react";
 
 // Visual honesto para productos sin foto real: icono de línea de la subcategoría sobre el
-// tono de su categoría. NUNCA una foto de ambiente ni generada con IA en lugar del producto.
+// tono de su categoría. Nunca una foto de ambiente en lugar del producto.
 const BY_SUBCATEGORY: Record<string, LucideIcon> = {
   Utensilios: Utensils,
   Conservación: Box,

@@ -61,7 +61,7 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
       </nav>
       <div className="pdp">
         <div className="pdp-col" ref={stickyColumn}>
-          <Gallery images={[...family.images]} alt={`Ambiente de ${family.label.toLowerCase()}`} tile={null} />
+          <Gallery images={bundle.image ? [bundle.image, ...family.images] : [...family.images]} alt={bundle.image ? bundle.name_es : `Ambiente de ${family.label.toLowerCase()}`} tile={null} />
         </div>
         <div className="pdp-col pdp-panel" ref={panel}>
           <div className="pdp-inner" ref={stickyColumn}>
@@ -165,7 +165,7 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
       <FamilyTiles />
       <FactsBand />
       <PdpFaq />
-      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={family.image} alt="" width={48} height={48} />} name={bundle.name_es} price={total}>
+      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={bundle.image ?? family.image} alt="" width={48} height={48} />} name={bundle.name_es} price={total}>
         <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason}>
           {added ? <Check size={17} /> : <ShoppingBag size={17} />} {added ? "Añadido" : "Añadir"}
         </button>

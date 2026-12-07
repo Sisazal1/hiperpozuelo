@@ -44,6 +44,7 @@ export type Bundle = {
   price_status: "estimated_sum_no_discount";
   orderable: false;
   catalog_status: CatalogStatus;
+  image?: string;
 };
 export type CatalogMetadata = {
   schema_version: string;
