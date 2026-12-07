@@ -1,7 +1,7 @@
 import "server-only";
 import { randomBytes, randomUUID } from "node:crypto";
 import type Stripe from "stripe";
-import { cleanItems, cleanWeeks, pricedItems, subscriptionConfig, subscriptionQuote, weeksLabel, type Priced } from "@/config/subscription";
+import { cleanItems, cleanWeeks, isLegacy, minFor, pricedItems, subscriptionConfig, subscriptionQuote, weeksLabel, type Priced } from "@/config/subscription";
 import { normalizePostalCode, zoneFor, type DeliveryMethod } from "@/config/commerce";
 import { getProductById } from "@/lib/catalog/products";
 import { dbAvailable, query, tx, type Exec, type Row } from "./db";
@@ -41,7 +41,7 @@ export async function startSubscription(b: Record<string, any>, customerId: stri
   if (!items?.length || !weeks) throw new SubscriptionError("Elige al menos un artículo y la frecuencia.");
   const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
   const c = { name: text(b.customer?.name, 80), email: text(b.customer?.email, 120).toLowerCase(), phone: normalizePhone(b.customer?.phone) };
-  const delivery: DeliveryMethod = b.delivery === "delivery" ? "delivery" : "collect";
+  const delivery: DeliveryMethod = subscriptionConfig.deliveryMethods.includes(b.delivery) ? b.delivery : "collect";
   const a = { line: text(b.address?.line, 120), postalCode: normalizePostalCode(b.address?.postalCode), city: "", note: text(b.address?.note, 160) };
   const fields: Record<string, string> = {};
   if (c.name.length < 2) fields.name = "Escribe tu nombre.";
@@ -158,7 +158,7 @@ export async function syncInvoice(invoiceId: string) {
     if (!sub) return null;
     const rows = await q("select product_id,quantity,unit from subscription_items where subscription_id=$1 order by product_id", [sub.id]);
     const items: Priced[] = rows.map((r) => ({ id: r.product_id, n: r.quantity, unit: r.unit, name: getProductById(r.product_id)?.name_es ?? r.product_id }));
-    const quote = subscriptionQuote(items, sub.delivery);
+    const quote = subscriptionQuote(items, sub.delivery, isLegacy(sub.created_at));
     const lines = linesOf(items);
     const lack = await shortages(lines, q);
     const review = [
@@ -257,8 +257,9 @@ export async function change(token: unknown, b: Record<string, unknown>, actor: 
   const weeks = cleanWeeks(b.weeks);
   if (!items?.length || !weeks) throw new SubscriptionError("Elige al menos un artículo y la frecuencia.", 422);
   const priced = pricedItems(items);
-  const quote = subscriptionQuote(priced, row.delivery);
-  if (quote.missing) throw new SubscriptionError(`El mínimo por ciclo es ${subscriptionConfig.minAfterDiscount} €.`, 422);
+  const legacy = isLegacy(row.created_at);
+  const quote = subscriptionQuote(priced, row.delivery, legacy);
+  if (quote.missing) throw new SubscriptionError(`El mínimo por ciclo es ${minFor(legacy)} €.`, 422);
   const st = stripe();
   const s = await st.subscriptions.retrieve(row.stripe_subscription_id, { expand: ["items.data.price.product"] });
   const kindOf = (i: Stripe.SubscriptionItem) => (i.price.product as Stripe.Product).metadata?.kind;

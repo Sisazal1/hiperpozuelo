@@ -5,7 +5,7 @@ import { query } from "@/lib/server/db";
 import { currentCustomer } from "@/lib/server/customers";
 import { SUB_LABEL, getSubscription, subItems, subscriptionOrders, subscriptionsEnabled, syncSession } from "@/lib/server/subscriptions";
 import { stripeClient } from "@/lib/server/stripe";
-import { subscriptionQuote, weeksLabel } from "@/config/subscription";
+import { isLegacy, subscriptionQuote, weeksLabel } from "@/config/subscription";
 import { STATUS_LABEL, euros, type OrderStatus } from "@/lib/orders/status";
 import Manage from "@/components/subscription/Manage";
 import "@/components/subscription/subscription.css";
@@ -39,7 +39,7 @@ export default async function SubscriptionPage({ params, searchParams }: { param
   const s = await getSubscription(token);
   if (!s) notFound();
   const [items, orders, customer] = await Promise.all([subItems(s.id), subscriptionOrders(s.id), currentCustomer()]);
-  const quote = subscriptionQuote(items, s.delivery);
+  const quote = subscriptionQuote(items, s.delivery, isLegacy(s.created_at));
   return (
     <div className="acc sub-page">
       <header className="acc-head">
@@ -104,7 +104,7 @@ export default async function SubscriptionPage({ params, searchParams }: { param
             )}
           </ul>
         </section>
-        <Manage token={token} status={s.status} items={items.map(({ id, n }) => ({ id, n }))} weeks={s.weeks} delivery={s.delivery} canLink={Boolean(customer && !s.customer_id)} />
+        <Manage token={token} status={s.status} items={items.map(({ id, n }) => ({ id, n }))} weeks={s.weeks} delivery={s.delivery} legacy={isLegacy(s.created_at)} canLink={Boolean(customer && !s.customer_id)} />
       </div>
       <section className="acc-block" aria-labelledby="s-ped">
         <h2 id="s-ped">Pedidos de esta suscripción</h2>

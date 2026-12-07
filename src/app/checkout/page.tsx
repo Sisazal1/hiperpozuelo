@@ -416,7 +416,7 @@ export default function CheckoutPage() {
             </div>
             {surcharge > 0 && (
               <div>
-                <span>Contra reembolso</span>
+                <span>Pago al recibir</span>
                 <strong>{formatEuroPrice(surcharge)}</strong>
               </div>
             )}

@@ -112,6 +112,7 @@ export default function SubscribeForm() {
               </span>
               <b>Gratis</b>
             </label>
+            {subscriptionConfig.deliveryMethods.includes("delivery") && (
             <label className="co-option">
               <input type="radio" name="delivery" value="delivery" checked={delivery === "delivery"} onChange={() => setDelivery("delivery")} />
               <span className="co-option-body">
@@ -122,6 +123,7 @@ export default function SubscribeForm() {
               </span>
               <b>{cents(subscriptionQuote(priced, "delivery").shipping).replace(/^0,00 €$/, "Gratis")}</b>
             </label>
+            )}
           </div>
           {delivery === "delivery" && (
             <div className="co-grid co-address">

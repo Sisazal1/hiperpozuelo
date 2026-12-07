@@ -87,7 +87,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                 ))}
                 {o.discount > 0 && <tr><td>Descuento {o.discount_code}</td><td className="num">−{euros(o.discount)}</td></tr>}
                 {delivery !== "counter" && <tr><td>{DELIVERY_LABEL[delivery]}</td><td className="num">{o.shipping ? euros(o.shipping) : "Gratis"}</td></tr>}
-                {o.surcharge > 0 && <tr><td>Contra reembolso</td><td className="num">{euros(o.surcharge)}</td></tr>}
+                {o.surcharge > 0 && <tr><td>Pago al recibir</td><td className="num">{euros(o.surcharge)}</td></tr>}
                 <tr className="bo-total"><td>Total</td><td className="num">{euros(o.total)}</td></tr>
               </tbody>
             </table>

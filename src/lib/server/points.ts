@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { pointsConfig, pointsFor } from "@/config/points";
 import { stripeIsTest } from "./stripe";
+import { isLegacy, subscriptionConfig } from "@/config/subscription";
 import { query, tx, type Exec, type Row } from "./db";
 
 // Libro de movimientos: solo se añaden filas. El saldo se calcula sumándolas, nunca se edita.
@@ -106,7 +107,13 @@ export async function settlePoints(q: Exec, orderId: string) {
   const inTime = !o.linked_at || new Date(o.linked_at).getTime() <= new Date(o.created_at).getTime() + pointsConfig.linkDays * 86400_000;
   const gross = pointsFor(o.subtotal - o.discount);
   let want = 0;
-  if (paid && inTime && !["cancelled", "returned", "abandoned"].includes(o.status)) {
+  // Ciclos de suscripción: el 10 % ya es la ventaja. Solo las altas anteriores a las reglas nuevas siguen sumando.
+  let cycleEarns = true;
+  if (o.subscription_id && !subscriptionConfig.cyclesEarnPoints) {
+    const [s] = await q("select created_at from subscriptions where id=$1", [o.subscription_id]);
+    cycleEarns = Boolean(s && isLegacy(s.created_at));
+  }
+  if (paid && inTime && cycleEarns && !["cancelled", "returned", "abandoned"].includes(o.status)) {
     const [{ back }] = await q("select coalesce(sum(amount),0)::int as back from payments where order_id=$1 and kind='refund'", [orderId]);
     want = gross - Math.round(gross * (o.total > 0 ? Math.min(1, back / o.total) : 0));
   }

@@ -10,7 +10,14 @@ export const subscriptionConfig = {
   weeksText: "4, 6 u 8",
   defaultWeeks: 4,
   /** Mínimo por ciclo, en euros y después del descuento. */
-  minAfterDiscount: 5,
+  minAfterDiscount: 15,
+  /** Entregas que admite un alta nueva: solo recogida, gratis, hasta tener tarifa de mensajería firmada. */
+  deliveryMethods: ["collect"] as DeliveryMethod[],
+  /** Los ciclos de suscripción no suman puntos: el 10 % ya es la ventaja. */
+  cyclesEarnPoints: false,
+  /** Altas anteriores a esta fecha conservan sus condiciones: mínimo 5 €, envío 3,99 € (gratis desde 30 €) y puntos en cada ciclo. */
+  rulesSince: "2026-12-07",
+  legacy: { min: 5, fee: 3.99, freeFrom: 30 },
   /** Antelación del aviso previo a cada cobro. */
   noticeDays: 15,
   maxQuantity: 20,
@@ -41,13 +48,21 @@ export const pricedItems = (items: SubItem[]): Priced[] =>
   });
 
 /** Importes en céntimos. El descuento se calcula sobre el total, no artículo a artículo. */
-export function subscriptionQuote(items: Priced[], delivery: DeliveryMethod) {
+export function subscriptionQuote(items: Priced[], delivery: DeliveryMethod, legacy = false) {
   const subtotal = items.reduce((s, i) => s + i.unit * i.n, 0);
   const discount = Math.round(subtotal * subscriptionConfig.discountRate);
   const goods = subtotal - discount;
-  const shipping = goods ? Math.round(calculateOrderTotals(subtotal / 100, delivery, discount / 100).shippingCost * 100) : 0;
-  const min = subscriptionConfig.minAfterDiscount * 100;
+  const old = subscriptionConfig.legacy;
+  const shipping = !goods
+    ? 0
+    : legacy
+      ? delivery === "delivery" && goods < old.freeFrom * 100 ? Math.round(old.fee * 100) : 0
+      : Math.round(calculateOrderTotals(subtotal / 100, delivery, discount / 100).shippingCost * 100);
+  const min = (legacy ? old.min : subscriptionConfig.minAfterDiscount) * 100;
   return { subtotal, discount, goods, shipping, total: goods + shipping, missing: Math.max(0, min - goods) };
 }
+/** Condiciones de una suscripción según cuándo se dio de alta. */
+export const isLegacy = (createdAt: string | Date) => new Date(createdAt).getTime() < new Date(subscriptionConfig.rulesSince).getTime();
+export const minFor = (legacy: boolean) => (legacy ? subscriptionConfig.legacy.min : subscriptionConfig.minAfterDiscount);
 export const discountedUnit = (cents: number) => Math.round(cents * (1 - subscriptionConfig.discountRate));
 export const weeksLabel = (w: number) => `Cada ${w} semanas`;

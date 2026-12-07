@@ -111,7 +111,7 @@ export default async function OrderPage({
               </li>
               {o.surcharge > 0 && (
                 <li>
-                  <span>Contra reembolso</span>
+                  <span>Pago al recibir</span>
                   <strong>{euros(o.surcharge)}</strong>
                 </li>
               )}

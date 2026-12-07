@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
-import { pricedItems, subscriptionConfig, subscriptionQuote, type SubItem } from "@/config/subscription";
+import { minFor, pricedItems, subscriptionQuote, type SubItem } from "@/config/subscription";
 import type { DeliveryMethod } from "@/config/commerce";
 import { RefillList, WeeksPicker, cents, subscriptionPost, toItems, toQty } from "./parts";
 
-export default function Manage({ token, status, items, weeks, delivery, canLink }: { token: string; status: string; items: SubItem[]; weeks: number; delivery: DeliveryMethod; canLink: boolean }) {
+export default function Manage({ token, status, items, weeks, delivery, legacy, canLink }: { token: string; status: string; items: SubItem[]; weeks: number; delivery: DeliveryMethod; legacy: boolean; canLink: boolean }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(false);
@@ -27,7 +27,7 @@ export default function Manage({ token, status, items, weeks, delivery, canLink 
       {busy === action ? "Un momento…" : label}
     </button>
   );
-  const quote = subscriptionQuote(pricedItems(toItems(qty)), delivery);
+  const quote = subscriptionQuote(pricedItems(toItems(qty)), delivery, legacy);
   if (status === "cancelled") return null;
   return (
     <section className="sub-manage" aria-labelledby="gestion">
@@ -53,7 +53,7 @@ export default function Manage({ token, status, items, weeks, delivery, canLink 
             <strong>{cents(quote.total)}</strong>
           </p>
           <button type="button" className="btn btn-ink" disabled={Boolean(busy) || quote.missing > 0} onClick={() => run("change", { items: toItems(qty), weeks: every })}>
-            {quote.missing ? `Faltan ${cents(quote.missing)} para el mínimo de ${cents(subscriptionConfig.minAfterDiscount * 100)}` : busy === "change" ? "Un momento…" : `Aceptar ${cents(quote.total)} por ciclo`}
+            {quote.missing ? `Faltan ${cents(quote.missing)} para el mínimo de ${cents(minFor(legacy) * 100)}` : busy === "change" ? "Un momento…" : `Aceptar ${cents(quote.total)} por ciclo`}
           </button>
         </div>
       )}

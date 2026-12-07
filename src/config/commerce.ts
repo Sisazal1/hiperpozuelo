@@ -5,8 +5,8 @@ export const ordersEnabled = process.env.NEXT_PUBLIC_ORDERS === "1";
 
 export const commerceConfig = {
   collectionFee: 0,
-  standardShippingFee: 3.99,
-  freeShippingThreshold: 30,
+  standardShippingFee: 4.99,
+  freeShippingThreshold: 40,
   currency: "EUR" as const,
   welcomeDiscountCode: "BIENVENIDA10",
   welcomeDiscountRate: 0.1,
@@ -23,12 +23,12 @@ export const zoneFor = (cp: unknown): string | null => deliveryZones[normalizePo
 
 export const paymentRules = {
   maxLineQuantity: 99,
-  /** Importe desde el que se ofrece pago aplazado: por debajo no aporta y encarece. */
-  klarnaMin: 35,
+  /** Importe desde el que se ofrece pago aplazado: por debajo la comisión se come el margen (encargo 2026-12-07). */
+  klarnaMin: 50,
   /** Contra reembolso: tope para limitar pedidos falsos y efectivo en ruta. */
   codMax: 100,
-  /** Suplemento por contra reembolso, en euros. 0 hasta cerrar tarifa con el courier. */
-  codSurcharge: 0,
+  /** Recargo por pago al recibir (solo a domicilio), en euros. No supera nuestro coste (art. 60 ter RDL 1/2007). */
+  codSurcharge: 2.5,
   /** Pedidos sin pagar que un mismo teléfono puede tener abiertos a la vez. */
   maxOpenUnpaid: 2,
   /** Desde aquí se pide 3-D Secure siempre, no solo cuando el banco lo exige. */
