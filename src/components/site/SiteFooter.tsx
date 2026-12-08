@@ -1,32 +1,37 @@
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { ordersEnabled } from "@/config/commerce";
 import { siteConfig } from "@/config/site";
+import { useTranslations } from "next-intl";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+
 export default function SiteFooter() {
+  const t = useTranslations("footer");
   return (
     <footer className="site-footer">
       <div>
         <strong>Hiper Pozuelo</strong>
-        <span>Todo lo que necesitas para tu hogar.</span>
+        <span>{t("tagline")}</span>
         {siteConfig.contact && <a href={`mailto:${siteConfig.contact}`}>{siteConfig.contact}</a>}
+        <LanguageSwitcher variant="footer" />
       </div>
       <div>
-        <strong>Ayuda</strong>
-        <Link href="/shop">Explorar productos</Link>
-        <Link href="/packs">Packs prediseñados</Link>
-        <Link href="/build-pack">Crear un pack</Link>
-        <Link href="/reposicion">Reposición</Link>
-        {ordersEnabled && <Link href="/pedido">Seguir mi pedido</Link>}
-        <Link href="/faq">Preguntas frecuentes</Link>
-        <Link href="/contacto">Contacto</Link>
-        <Link href="/envios-y-devoluciones">Envíos y devoluciones</Link>
-        <Link href="/pago-seguro">Pago seguro</Link>
+        <strong>{t("help")}</strong>
+        <Link href="/shop">{t("explore")}</Link>
+        <Link href="/packs">{t("packs")}</Link>
+        <Link href="/build-pack">{t("build")}</Link>
+        <Link href="/reposicion">{t("refill")}</Link>
+        {ordersEnabled && <Link href="/pedido">{t("track")}</Link>}
+        <Link href="/faq">{t("faq")}</Link>
+        <Link href="/contacto">{t("contact")}</Link>
+        <Link href="/envios-y-devoluciones">{t("shipping")}</Link>
+        <Link href="/pago-seguro">{t("secure")}</Link>
       </div>
       <div>
-        <strong>Información legal</strong>
-        <Link href="/aviso-legal">Aviso legal</Link>
-        <Link href="/privacidad">Privacidad</Link>
-        <Link href="/cookies">Cookies</Link>
-        <Link href="/condiciones">Condiciones</Link>
+        <strong>{t("legal")}</strong>
+        <Link href="/aviso-legal">{t("notice")}</Link>
+        <Link href="/privacidad">{t("privacy")}</Link>
+        <Link href="/cookies">{t("cookies")}</Link>
+        <Link href="/condiciones">{t("terms")}</Link>
       </div>
     </footer>
   );

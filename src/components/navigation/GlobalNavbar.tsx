@@ -1,20 +1,26 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link } from "@/i18n/routing";
+import { usePathname, useRouter } from "@/i18n/routing";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { getAllCategories } from "@/lib/catalog/categories";
 import { searchProducts } from "@/lib/catalog/products";
-import { formatEuroPrice } from "@/lib/catalog/pricing";
 import { useStore } from "@/state/store";
 import ProductVisual, { categoryIcon } from "@/components/catalog/ProductVisual";
 import { useFocusTrap } from "@/components/motion/hooks";
+import { useTranslations } from "next-intl";
+import { useCatalogT } from "@/i18n/catalog";
+import { usePrice } from "@/i18n/format";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 
 const categories = getAllCategories();
 
 export default function GlobalNavbar() {
   const router = useRouter();
+  const t = useTranslations("nav");
+  const ct = useCatalogT();
+  const price = usePrice();
   const pathname = usePathname();
   const [mobileMenu, setMobileMenu] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
@@ -29,7 +35,7 @@ export default function GlobalNavbar() {
   const header = useRef<HTMLElement>(null);
   const listId = useId();
   const { cartCount, favorites, openCartDrawer } = useStore();
-  const results = useMemo(() => (query.trim() ? searchProducts(query).slice(0, 6) : []), [query]);
+  const results = useMemo(() => (query.trim() ? searchProducts(query, ct.name).slice(0, 6) : []), [query, ct.name]);
 
   // Cierra todo al cambiar de ruta.
   useEffect(() => {
@@ -118,10 +124,10 @@ export default function GlobalNavbar() {
     <>
       <header className="nav-shell" ref={header} data-hidden="false">
         <div className="main-nav">
-          <button className="mobile-icon" aria-label="Abrir menú" aria-expanded={mobileMenu} onClick={() => setMobileMenu(true)}>
+          <button className="mobile-icon" aria-label={t("openMenu")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(true)}>
             <Menu />
           </button>
-          <Link className="logo-wrap" href="/" aria-label="Hiper Pozuelo, inicio">
+          <Link className="logo-wrap" href="/" aria-label={t("homeLogo")}>
             <Image src="/brand/hiper-pozuelo-logo-transparent.png" alt="Hiper Pozuelo" width={190} height={41} priority />
           </Link>
           <div className={`nav-search-wrap ${mobileSearch ? "mobile-search-open" : ""}`}>
@@ -154,53 +160,56 @@ export default function GlobalNavbar() {
                 aria-controls={listId}
                 aria-autocomplete="list"
                 aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-                aria-label="Buscar productos"
-                placeholder="¿Qué estás buscando?"
+                aria-label={t("searchLabel")}
+                placeholder={t("searchPlaceholder")}
                 autoComplete="off"
                 enterKeyHint="search"
               />
               {query && (
-                <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label="Borrar búsqueda">
+                <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label={t("clearSearch")}>
                   <X size={16} />
                 </button>
               )}
             </form>
             {query && (
               <div className="search-results">
-                <ul id={listId} role="listbox" aria-label="Sugerencias">
+                <ul id={listId} role="listbox" aria-label={t("suggestions")}>
                   {results.map((p, i) => (
                     <li key={p.id} id={`${listId}-${i}`} role="option" aria-selected={active === i}>
                       <Link href={`/product/${p.slug}`} className={active === i ? "is-active" : ""} onClick={() => setQuery("")}>
                         <ProductVisual categoryId={p.category_id} subcategory={p.subcategory} image={p.image} size="sm" />
                         <span>
-                          {p.name_es}
-                          <small>{p.subcategory}</small>
+                          {ct.name(p)}
+                          <small>{ct.sub(p.subcategory)}</small>
                         </span>
-                        <b>{formatEuroPrice(p.proposed_price_eur)}</b>
+                        <b>{price(p.proposed_price_eur)}</b>
                       </Link>
                     </li>
                   ))}
                 </ul>
-                {!results.length && <p className="search-empty">Nada con «{query}». Prueba con otra palabra.</p>}
+                {!results.length && <p className="search-empty">{t("noResults", { query })}</p>}
                 <Link className="search-all" href={`/shop?q=${encodeURIComponent(query)}`} onClick={() => setQuery("")}>
-                  Ver todos los resultados <ArrowRight size={15} />
+                  {t("allResults")} <ArrowRight size={15} className="flip-rtl" />
                 </Link>
               </div>
             )}
           </div>
           <div className="nav-actions">
+            <div className="desktop-only">
+              <LanguageSwitcher />
+            </div>
             <Link className="nav-action desktop-only" href="/account">
               <UserRound aria-hidden="true" />
-              <span>Cuenta</span>
+              <span>{t("account")}</span>
             </Link>
-            <Link className="nav-action desktop-only" href="/favorites" aria-label={`Favoritos${favorites.length ? `, ${favorites.length} guardados` : ""}`}>
+            <Link className="nav-action desktop-only" href="/favorites" aria-label={t("favoritesLabel", { count: favorites.length })}>
               <Heart aria-hidden="true" />
-              <span>Favoritos</span>
+              <span>{t("favorites")}</span>
               {favorites.length > 0 && <b className="nav-count">{favorites.length}</b>}
             </Link>
             <button
               className="mobile-icon"
-              aria-label={mobileSearch ? "Cerrar búsqueda" : "Abrir búsqueda"}
+              aria-label={mobileSearch ? t("closeSearch") : t("openSearch")}
               aria-expanded={mobileSearch}
               onClick={() => setMobileSearch((v) => !v)}
             >
@@ -210,10 +219,10 @@ export default function GlobalNavbar() {
               className="nav-action cart-action"
               onClick={openCartDrawer}
             >
-              <span className="sr-only">{cartCount ? `Cesta, ${cartCount} ${cartCount === 1 ? "artículo" : "artículos"}` : "Cesta vacía"}</span>
+              <span className="sr-only">{t("cartLabel", { count: cartCount })}</span>
               <ShoppingBag aria-hidden="true" />
               <span className="desktop-only" aria-hidden="true">
-                Cesta
+                {t("cart")}
               </span>
               {cartCount > 0 && (
                 <b className={`nav-count ${cartPulse ? "is-pulsing" : ""}`} key={cartCount} aria-hidden="true">
@@ -223,15 +232,15 @@ export default function GlobalNavbar() {
             </button>
           </div>
         </div>
-        <nav className="category-nav" aria-label="Principal" onMouseLeave={() => setCategoryMenu(false)}>
+        <nav className="category-nav" aria-label={t("mainNav")} onMouseLeave={() => setCategoryMenu(false)}>
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>
-            Inicio
+            {t("home")}
           </Link>
           <Link href="/packs" aria-current={pathname.startsWith("/packs") ? "page" : undefined}>
-            Packs
+            {t("packs")}
           </Link>
           <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined}>
-            Tienda
+            {t("shop")}
           </Link>
           <button
             ref={categoryButton}
@@ -241,7 +250,7 @@ export default function GlobalNavbar() {
             onMouseEnter={() => setCategoryMenu(true)}
             onClick={() => setCategoryMenu((v) => !v)}
           >
-            Categorías <ChevronDown size={15} className="chev" aria-hidden="true" />
+            {t("categories")} <ChevronDown size={15} className="chev" aria-hidden="true" />
           </button>
           {categoryMenu && (
             <div id="category-menu" ref={categoryPanel} className="category-mega" onMouseEnter={() => setCategoryMenu(true)}>
@@ -254,7 +263,7 @@ export default function GlobalNavbar() {
                         <span className={`mega-icon pv-cat-${c.id}`} aria-hidden="true">
                           <Icon size={18} strokeWidth={1.5} />
                         </span>
-                        {c.name_es}
+                        {ct.cat(c)}
                       </Link>
                     </li>
                   );
@@ -263,28 +272,29 @@ export default function GlobalNavbar() {
             </div>
           )}
           <Link href="/build-pack" aria-current={pathname.startsWith("/build-pack") ? "page" : undefined}>
-            Crea tu pack
+            {t("buildPack")}
           </Link>
         </nav>
       </header>
       {mobileMenu && (
         <div className={`drawer-backdrop ${menuClosing ? "is-closing" : ""}`} onClick={closeMobileMenu}>
-          <div ref={drawer} className="drawer" role="dialog" aria-modal="true" aria-label="Menú" onClick={(e) => e.stopPropagation()}>
+          <div ref={drawer} className="drawer" role="dialog" aria-modal="true" aria-label={t("menu")} onClick={(e) => e.stopPropagation()}>
             <div className="drawer-head">
-              <strong>Menú</strong>
-              <button className="mobile-icon" onClick={closeMobileMenu} aria-label="Cerrar menú">
+              <strong>{t("menu")}</strong>
+              <button className="mobile-icon" onClick={closeMobileMenu} aria-label={t("closeMenu")}>
                 <X />
               </button>
             </div>
-            <nav aria-label="Menú móvil">
+            <nav aria-label={t("mobileNav")}>
+              <LanguageSwitcher variant="drawer" />
               <ul className="drawer-links">
                 {[
-                  ["/", "Inicio"],
-                  ["/packs", "Packs"],
-                  ["/shop", "Tienda"],
-                  ["/build-pack", "Crea tu pack"],
-                  ["/favorites", `Favoritos${favorites.length ? ` (${favorites.length})` : ""}`],
-                  ["/account", "Cuenta"],
+                  ["/", t("home")],
+                  ["/packs", t("packs")],
+                  ["/shop", t("shop")],
+                  ["/build-pack", t("buildPack")],
+                  ["/favorites", `${t("favorites")}${favorites.length ? ` (${favorites.length})` : ""}`],
+                  ["/account", t("account")],
                 ].map(([href, label], i) => (
                   <li key={href} style={{ ["--i" as string]: i }}>
                     <Link href={href} onClick={closeMobileMenu}>
@@ -293,7 +303,7 @@ export default function GlobalNavbar() {
                   </li>
                 ))}
               </ul>
-              <strong className="drawer-subtitle">Categorías</strong>
+              <strong className="drawer-subtitle">{t("categories")}</strong>
               <ul className="drawer-cats">
                 {categories.map((c, i) => {
                   const Icon = categoryIcon(c.id);
@@ -303,7 +313,7 @@ export default function GlobalNavbar() {
                         <span className={`mega-icon pv-cat-${c.id}`} aria-hidden="true">
                           <Icon size={18} strokeWidth={1.5} />
                         </span>
-                        {c.name_es}
+                        {ct.cat(c)}
                       </Link>
                     </li>
                   );
