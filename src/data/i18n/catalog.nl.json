@@ -1,0 +1,337 @@
+{
+ "c": {
+  "kitchen": {
+   "name": "Keuken & kookgerei",
+   "desc": "Keukengerei, bakjes, bereiden en opbergen in de keuken."
+  },
+  "bathroom": {
+   "name": "Badkamer",
+   "desc": "Accessoires, opbergen en basics voor de badkamer."
+  },
+  "cleaning": {
+   "name": "Schoonmaak",
+   "desc": "Herbruikbare accessoires, hulpmiddelen en opbergen voor schoonmaak."
+  },
+  "organization": {
+   "name": "Opbergen & ordenen",
+   "desc": "Manden, dozen, kledinghangers en organizers."
+  },
+  "stationery": {
+   "name": "Kantoor & studie",
+   "desc": "Schriften, schrijfwaren en bureau-accessoires."
+  },
+  "decoration_party": {
+   "name": "Decoratie & seizoen",
+   "desc": "Decoratie, cadeauverpakking en feest- of seizoensartikelen."
+  },
+  "diy": {
+   "name": "Klussen & kleine reparaties",
+   "desc": "Verbruiksartikelen en kleine accessoires voor onderhoud in huis."
+  },
+  "textiles": {
+   "name": "Woontextiel",
+   "desc": "Doeken, handdoeken en klein textiel voor elke dag."
+  },
+  "garden": {
+   "name": "Tuin & buiten",
+   "desc": "Basisaccessoires voor planten, balkon en buiten."
+  }
+ },
+ "sub": {
+  "accesorios": "Accessoires",
+  "accesorios-de-bano": "Badkameraccessoires",
+  "adhesivos": "Plakmiddelen",
+  "adhesivos-y-manualidades": "Plakken & knutselen",
+  "almacenaje-de-cocina": "Keukenopslag",
+  "almacenaje-textil": "Textielopslag",
+  "armario": "Kledingkast",
+  "botellas-y-vasos": "Flessen & glazen",
+  "cajas": "Dozen",
+  "cestas": "Manden",
+  "conservacion": "Bewaren",
+  "cuadernos": "Schriften",
+  "decoracion": "Decoratie",
+  "dibujo-y-color": "Tekenen & kleuren",
+  "escritura": "Schrijven",
+  "fiesta": "Feest",
+  "fregado": "Afwas",
+  "lavanderia": "Was",
+  "organizacion": "Ordenen",
+  "organizacion-de-bano": "Ordenen in de badkamer",
+  "organizadores": "Organizers",
+  "panos-y-bayetas": "Doeken",
+  "preparacion": "Bereiden",
+  "regalo-y-envoltorio": "Cadeau & inpakken",
+  "residuos": "Afval",
+  "textil-bano": "Badtextiel",
+  "textil-cocina": "Keukentextiel",
+  "utensilios": "Keukengerei",
+  "utiles-de-limpieza": "Schoonmaakhulpmiddelen"
+ },
+ "p": {
+  "HP-KIT-001": {
+   "name": "Siliconen spatel",
+   "desc": "Veelzijdige spatel om te koken en te mengen."
+  },
+  "HP-KIT-002": {
+   "name": "Maatbeker 1 L",
+   "desc": "Lichte maatbeker voor recepten."
+  },
+  "HP-KIT-003": {
+   "name": "Maatlepelset (4 delen)",
+   "desc": "Basisset om ingrediënten af te meten."
+  },
+  "HP-KIT-004": {
+   "name": "Keukentang",
+   "desc": "Veelzijdige tang om te koken en op te dienen."
+  },
+  "HP-KIT-005": {
+   "name": "Lunchbox met klemsluiting",
+   "desc": "Herbruikbaar bakje om eten te bewaren of mee te nemen."
+  },
+  "HP-KIT-006": {
+   "name": "Keukengereiset (3 delen)",
+   "desc": "Basisset met keukengerei."
+  },
+  "HP-KIT-007": {
+   "name": "Snijplank",
+   "desc": "Compacte plank om eten te bereiden."
+  },
+  "HP-KIT-008": {
+   "name": "Kruidenpotjesset (2 delen)",
+   "desc": "Twee kleine potjes voor kruiden."
+  },
+  "HP-KIT-009": {
+   "name": "Siliconen kwast",
+   "desc": "Siliconen kwast om te koken en te bakken."
+  },
+  "HP-KIT-010": {
+   "name": "Set voorraadbakjes",
+   "desc": "Set bakjes om eten te ordenen."
+  },
+  "HP-KIT-011": {
+   "name": "Herbruikbare fles 750 ml",
+   "desc": "Lichte fles voor elke dag."
+  },
+  "HP-KIT-012": {
+   "name": "Theedoek",
+   "desc": "Veelzijdige keukendoek."
+  },
+  "HP-BTH-001": {
+   "name": "Zeepdispenser",
+   "desc": "Dispenser voor vloeibare zeep."
+  },
+  "HP-BTH-002": {
+   "name": "Tandenborstelhouder",
+   "desc": "Beker voor tandenborstels."
+  },
+  "HP-BTH-003": {
+   "name": "Toiletborstel met houder",
+   "desc": "Eenvoudige borstel met houder."
+  },
+  "HP-BTH-004": {
+   "name": "Zeepbakje",
+   "desc": "Compact zeepbakje voor wastafel of douche."
+  },
+  "HP-BTH-005": {
+   "name": "Opbergpot voor de badkamer",
+   "desc": "Pot voor kleine badkamerspullen."
+  },
+  "HP-BTH-006": {
+   "name": "Doucherek",
+   "desc": "Compact rek voor doucheproducten."
+  },
+  "HP-BTH-007": {
+   "name": "Douchegordijn",
+   "desc": "Douchegordijn in standaardmaat; afmetingen nog te bevestigen."
+  },
+  "HP-BTH-008": {
+   "name": "Compacte wasmand",
+   "desc": "Compacte wasmand; exacte inhoud nog te bevestigen."
+  },
+  "HP-CLE-001": {
+   "name": "Schoonmaaksponzen (3 stuks)",
+   "desc": "Set veelzijdige sponzen."
+  },
+  "HP-CLE-002": {
+   "name": "Afwasborstel",
+   "desc": "Handborstel voor de afwas."
+  },
+  "HP-CLE-003": {
+   "name": "Microvezeldoeken (4 stuks)",
+   "desc": "Vier microvezeldoeken voor oppervlakken."
+  },
+  "HP-CLE-004": {
+   "name": "Vuilniszakken (rol)",
+   "desc": "Rol zakken."
+  },
+  "HP-CLE-005": {
+   "name": "Schoonmaakemmer",
+   "desc": "Veelzijdige huishoudemmer; inhoud nog te bevestigen."
+  },
+  "HP-CLE-006": {
+   "name": "Navulling dweil",
+   "desc": "Universele navulling."
+  },
+  "HP-CLE-007": {
+   "name": "Eenvoudige vloerwisserset",
+   "desc": "Basisset om vloeren te reinigen; onderdelen nog te bevestigen."
+  },
+  "HP-CLE-008": {
+   "name": "Kleine afvalbak",
+   "desc": "Kleine afvalbak; inhoud en materiaal nog te bevestigen."
+  },
+  "HP-ORG-001": {
+   "name": "Kleine opbergmand",
+   "desc": "Compacte mand voor badkamer, kast of bureau."
+  },
+  "HP-ORG-002": {
+   "name": "Middelgrote opbergmand",
+   "desc": "Veelzijdige mand voor kasten en planken."
+  },
+  "HP-ORG-003": {
+   "name": "Ladeorganizer",
+   "desc": "Compacte organizer voor lades."
+  },
+  "HP-ORG-004": {
+   "name": "Opbergdoos met deksel",
+   "desc": "Stapelbare doos met deksel."
+  },
+  "HP-ORG-005": {
+   "name": "Kledinghangers (10 stuks)",
+   "desc": "Tien kledinghangers; materiaal en afwerking nog te bevestigen."
+  },
+  "HP-ORG-006": {
+   "name": "Hangende kastorganizer",
+   "desc": "Hangende stoffen organizer; aantal vakken nog te bevestigen."
+  },
+  "HP-ORG-007": {
+   "name": "Opbergtas voor onder het bed",
+   "desc": "Stoffen tas met rits voor kleding of spullen."
+  },
+  "HP-STU-001": {
+   "name": "Notitieboek A5",
+   "desc": "Eenvoudig notitieboek voor aantekeningen en lijstjes."
+  },
+  "HP-STU-002": {
+   "name": "Balpennen (6 stuks)",
+   "desc": "Pennen voor elke dag."
+  },
+  "HP-STU-003": {
+   "name": "Potloodset",
+   "desc": "Eenvoudige potloodset."
+  },
+  "HP-STU-004": {
+   "name": "Plakbriefjes",
+   "desc": "Blok plakbriefjes voor herinneringen."
+  },
+  "HP-STU-005": {
+   "name": "Stiften (12 stuks)",
+   "desc": "Gekleurde stiften."
+  },
+  "HP-STU-006": {
+   "name": "Stoffen etui",
+   "desc": "Eenvoudig etui voor schrijfspullen."
+  },
+  "HP-STU-007": {
+   "name": "Tekenblok A4",
+   "desc": "Tekenblok A4; aantal vellen nog te bevestigen."
+  },
+  "HP-STU-008": {
+   "name": "Kleine universele schaar",
+   "desc": "Schaar voor school of thuis; maat en veiligheid nog te bevestigen."
+  },
+  "HP-DEC-001": {
+   "name": "Decoratieve kaars",
+   "desc": "Decoratieve kaars; maat, geur en samenstelling nog te bevestigen."
+  },
+  "HP-DEC-002": {
+   "name": "Cadeautasje",
+   "desc": "Tasje om cadeaus in te geven; maat nog te bevestigen."
+  },
+  "HP-DEC-003": {
+   "name": "Feestballonnenset",
+   "desc": "Decoratieve set ballonnen; aantal en materiaal nog te bevestigen."
+  },
+  "HP-DIY-001": {
+   "name": "Transparant plakband (2 rollen)",
+   "desc": "Plakband voor in huis."
+  },
+  "HP-DIY-003": {
+   "name": "Witte lijm 250 ml",
+   "desc": "Lijm voor school en knutselen; samenstelling en etiket nog te bevestigen."
+  }
+ },
+ "b": {
+  "kitchen-small": {
+   "name": "Pakket Keuken · Klein",
+   "desc": "Een compacte selectie van het belangrijkste keukengerei."
+  },
+  "kitchen-medium": {
+   "name": "Pakket Keuken · Middel",
+   "desc": "Meer keukengerei en bereiden voor elke dag."
+  },
+  "kitchen-large": {
+   "name": "Pakket Keuken · Groot",
+   "desc": "Een completere oplossing met opbergen en extra accessoires."
+  },
+  "bath-small": {
+   "name": "Pakket Badkamer · Klein",
+   "desc": "De basis om de badkamer in te richten."
+  },
+  "bath-medium": {
+   "name": "Pakket Badkamer · Middel",
+   "desc": "Met opbergruimte om de badkamer netjes te houden."
+  },
+  "bath-large": {
+   "name": "Pakket Badkamer · Groot",
+   "desc": "Een ruimere selectie met douche, was en ordenen."
+  },
+  "cleaning-small": {
+   "name": "Pakket Schoonmaak · Klein",
+   "desc": "Basics om te beginnen met schoonmaken."
+  },
+  "cleaning-medium": {
+   "name": "Pakket Schoonmaak · Middel",
+   "desc": "Meer hulpmiddelen voor oppervlakken en vloeren."
+  },
+  "cleaning-large": {
+   "name": "Pakket Schoonmaak · Groot",
+   "desc": "Een completere selectie schoonmaakspullen en afvalbakken."
+  },
+  "study-small": {
+   "name": "Pakket Studie · Klein",
+   "desc": "De basis voor aantekeningen en taken."
+  },
+  "study-medium": {
+   "name": "Pakket Studie · Middel",
+   "desc": "Meer schrijfwaren en spullen om te ordenen."
+  },
+  "study-large": {
+   "name": "Pakket Studie · Groot",
+   "desc": "Een ruimere selectie om te studeren, tekenen en je bureau te ordenen."
+  }
+ },
+ "fam": {
+  "kitchen": {
+   "label": "Keuken",
+   "intro": "Keukengerei en accessoires om vanaf dag één te koken.",
+   "tagline": "Keuken op orde. Zonder gedoe."
+  },
+  "bathroom": {
+   "label": "Badkamer",
+   "intro": "Het praktische voor een ingerichte, nette badkamer.",
+   "tagline": "Badkamer klaar met één klik."
+  },
+  "cleaning": {
+   "label": "Schoonmaak",
+   "intro": "De basics voor vloeren, oppervlakken en keuken.",
+   "tagline": "Alles om schoon te maken. Niets wat je niet gebruikt."
+  },
+  "stationery": {
+   "label": "Studie",
+   "intro": "Spullen om te studeren, te ordenen en thuis te werken.",
+   "tagline": "Je bureau klaar om te werken."
+  }
+ }
+}

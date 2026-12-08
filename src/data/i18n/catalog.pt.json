@@ -1,0 +1,337 @@
+{
+ "c": {
+  "kitchen": {
+   "name": "Cozinha e utensílios",
+   "desc": "Utensílios, recipientes, preparação e arrumação da cozinha."
+  },
+  "bathroom": {
+   "name": "Banho",
+   "desc": "Acessórios, arrumação e básicos de casa de banho."
+  },
+  "cleaning": {
+   "name": "Limpeza",
+   "desc": "Acessórios reutilizáveis, utensílios e arrumação de limpeza."
+  },
+  "organization": {
+   "name": "Arrumação",
+   "desc": "Cestos, caixas, cabides e organizadores."
+  },
+  "stationery": {
+   "name": "Papelaria e estudo",
+   "desc": "Cadernos, escrita e acessórios de secretária."
+  },
+  "decoration_party": {
+   "name": "Decoração e época",
+   "desc": "Decoração, embrulhos e artigos de festa ou de época."
+  },
+  "diy": {
+   "name": "Bricolage e pequenas reparações",
+   "desc": "Consumíveis e pequenos acessórios de manutenção da casa."
+  },
+  "textiles": {
+   "name": "Têxteis para casa",
+   "desc": "Panos, toalhas e pequenos têxteis do dia a dia."
+  },
+  "garden": {
+   "name": "Jardim e exterior",
+   "desc": "Acessórios básicos para plantas, varanda e exterior."
+  }
+ },
+ "sub": {
+  "accesorios": "Acessórios",
+  "accesorios-de-bano": "Acessórios de banho",
+  "adhesivos": "Adesivos",
+  "adhesivos-y-manualidades": "Adesivos e trabalhos manuais",
+  "almacenaje-de-cocina": "Arrumação de cozinha",
+  "almacenaje-textil": "Arrumação têxtil",
+  "armario": "Roupeiro",
+  "botellas-y-vasos": "Garrafas e copos",
+  "cajas": "Caixas",
+  "cestas": "Cestos",
+  "conservacion": "Conservação",
+  "cuadernos": "Cadernos",
+  "decoracion": "Decoração",
+  "dibujo-y-color": "Desenho e cor",
+  "escritura": "Escrita",
+  "fiesta": "Festa",
+  "fregado": "Lavar a loiça",
+  "lavanderia": "Lavandaria",
+  "organizacion": "Organização",
+  "organizacion-de-bano": "Organização do banho",
+  "organizadores": "Organizadores",
+  "panos-y-bayetas": "Panos",
+  "preparacion": "Preparação",
+  "regalo-y-envoltorio": "Presente e embrulho",
+  "residuos": "Resíduos",
+  "textil-bano": "Têxtil de banho",
+  "textil-cocina": "Têxtil de cozinha",
+  "utensilios": "Utensílios",
+  "utiles-de-limpieza": "Utensílios de limpeza"
+ },
+ "p": {
+  "HP-KIT-001": {
+   "name": "Espátula de silicone",
+   "desc": "Espátula multiusos para cozinhar e misturar."
+  },
+  "HP-KIT-002": {
+   "name": "Jarro medidor 1 L",
+   "desc": "Jarro medidor leve para preparar receitas."
+  },
+  "HP-KIT-003": {
+   "name": "Conjunto de colheres medidoras (4 peças)",
+   "desc": "Conjunto básico para medir ingredientes."
+  },
+  "HP-KIT-004": {
+   "name": "Pinça de cozinha",
+   "desc": "Pinça multiusos para cozinhar e servir."
+  },
+  "HP-KIT-005": {
+   "name": "Marmita com fecho de clipe",
+   "desc": "Recipiente reutilizável para guardar ou levar comida."
+  },
+  "HP-KIT-006": {
+   "name": "Conjunto de utensílios de cozinha (3 peças)",
+   "desc": "Conjunto básico de utensílios de cozinha."
+  },
+  "HP-KIT-007": {
+   "name": "Tábua de cortar",
+   "desc": "Tábua compacta para preparar alimentos."
+  },
+  "HP-KIT-008": {
+   "name": "Conjunto de frascos para especiarias (2 peças)",
+   "desc": "Dois frascos pequenos para organizar especiarias."
+  },
+  "HP-KIT-009": {
+   "name": "Pincel de silicone",
+   "desc": "Pincel de silicone para cozinha e pastelaria."
+  },
+  "HP-KIT-010": {
+   "name": "Conjunto de recipientes de arrumação",
+   "desc": "Conjunto de recipientes para organizar alimentos."
+  },
+  "HP-KIT-011": {
+   "name": "Garrafa reutilizável 750 ml",
+   "desc": "Garrafa leve para o dia a dia."
+  },
+  "HP-KIT-012": {
+   "name": "Pano de cozinha",
+   "desc": "Pano multiusos para a cozinha."
+  },
+  "HP-BTH-001": {
+   "name": "Doseador de sabonete",
+   "desc": "Doseador de bancada para sabonete líquido."
+  },
+  "HP-BTH-002": {
+   "name": "Porta-escovas de dentes",
+   "desc": "Copo para organizar escovas de dentes."
+  },
+  "HP-BTH-003": {
+   "name": "Piaçaba com suporte",
+   "desc": "Escova básica com suporte."
+  },
+  "HP-BTH-004": {
+   "name": "Saboneteira",
+   "desc": "Saboneteira compacta para lavatório ou duche."
+  },
+  "HP-BTH-005": {
+   "name": "Frasco de arrumação para banho",
+   "desc": "Frasco para pequenos acessórios de banho."
+  },
+  "HP-BTH-006": {
+   "name": "Prateleira de duche",
+   "desc": "Prateleira compacta para os produtos de duche."
+  },
+  "HP-BTH-007": {
+   "name": "Cortina de duche",
+   "desc": "Cortina de duche de tamanho padrão; dimensões a confirmar."
+  },
+  "HP-BTH-008": {
+   "name": "Cesto de roupa compacto",
+   "desc": "Cesto de roupa de capacidade compacta; capacidade exata a confirmar."
+  },
+  "HP-CLE-001": {
+   "name": "Esponjas de limpeza (3 unidades)",
+   "desc": "Pack de esponjas multiusos."
+  },
+  "HP-CLE-002": {
+   "name": "Escova para a loiça",
+   "desc": "Escova manual para lavar a loiça."
+  },
+  "HP-CLE-003": {
+   "name": "Panos de microfibra (4 unidades)",
+   "desc": "Pack de quatro panos de microfibra para superfícies."
+  },
+  "HP-CLE-004": {
+   "name": "Sacos do lixo (rolo)",
+   "desc": "Rolo de sacos."
+  },
+  "HP-CLE-005": {
+   "name": "Balde de limpeza",
+   "desc": "Balde doméstico multiusos; capacidade a confirmar."
+  },
+  "HP-CLE-006": {
+   "name": "Recarga de esfregona",
+   "desc": "Recarga universal."
+  },
+  "HP-CLE-007": {
+   "name": "Conjunto básico de mopa",
+   "desc": "Conjunto básico para limpar o chão; peças incluídas a confirmar."
+  },
+  "HP-CLE-008": {
+   "name": "Caixote do lixo compacto",
+   "desc": "Caixote doméstico pequeno; capacidade e material a confirmar."
+  },
+  "HP-ORG-001": {
+   "name": "Cesto de arrumação pequeno",
+   "desc": "Cesto compacto para banho, roupeiro ou secretária."
+  },
+  "HP-ORG-002": {
+   "name": "Cesto de arrumação médio",
+   "desc": "Cesto multiusos para roupeiros e prateleiras."
+  },
+  "HP-ORG-003": {
+   "name": "Organizador de gaveta",
+   "desc": "Organizador compacto para arrumar gavetas."
+  },
+  "HP-ORG-004": {
+   "name": "Caixa de arrumação com tampa",
+   "desc": "Caixa empilhável com tampa."
+  },
+  "HP-ORG-005": {
+   "name": "Cabides (pack de 10)",
+   "desc": "Pack de dez cabides; material e acabamento a confirmar."
+  },
+  "HP-ORG-006": {
+   "name": "Organizador suspenso para roupeiro",
+   "desc": "Organizador têxtil suspenso; número de compartimentos a confirmar."
+  },
+  "HP-ORG-007": {
+   "name": "Saco de arrumação para debaixo da cama",
+   "desc": "Saco têxtil com fecho para guardar roupa ou objetos."
+  },
+  "HP-STU-001": {
+   "name": "Caderno A5",
+   "desc": "Caderno básico para apontamentos e listas."
+  },
+  "HP-STU-002": {
+   "name": "Esferográficas (pack de 6)",
+   "desc": "Pack de esferográficas para o dia a dia."
+  },
+  "HP-STU-003": {
+   "name": "Conjunto de lápis",
+   "desc": "Conjunto básico de lápis."
+  },
+  "HP-STU-004": {
+   "name": "Notas autoadesivas",
+   "desc": "Bloco de notas autoadesivas para lembretes."
+  },
+  "HP-STU-005": {
+   "name": "Marcadores (pack de 12)",
+   "desc": "Pack de marcadores de cores."
+  },
+  "HP-STU-006": {
+   "name": "Estojo de tecido",
+   "desc": "Estojo simples para material de escrita."
+  },
+  "HP-STU-007": {
+   "name": "Bloco de desenho A4",
+   "desc": "Bloco de desenho A4; número de folhas a confirmar."
+  },
+  "HP-STU-008": {
+   "name": "Tesoura multiusos pequena",
+   "desc": "Tesoura para escola ou casa; tamanho e segurança a confirmar."
+  },
+  "HP-DEC-001": {
+   "name": "Vela decorativa",
+   "desc": "Vela decorativa; tamanho, aroma e composição a confirmar."
+  },
+  "HP-DEC-002": {
+   "name": "Saco de presente",
+   "desc": "Saco para apresentar presentes; tamanho a confirmar."
+  },
+  "HP-DEC-003": {
+   "name": "Conjunto de balões de festa",
+   "desc": "Conjunto decorativo de balões; unidades e material a confirmar."
+  },
+  "HP-DIY-001": {
+   "name": "Fita-cola transparente (2 rolos)",
+   "desc": "Fita adesiva para uso doméstico."
+  },
+  "HP-DIY-003": {
+   "name": "Cola branca 250 ml",
+   "desc": "Cola escolar e para trabalhos manuais; fórmula e rotulagem a confirmar."
+  }
+ },
+ "b": {
+  "kitchen-small": {
+   "name": "Pack Cozinha · Pequeno",
+   "desc": "Uma seleção compacta de utensílios essenciais."
+  },
+  "kitchen-medium": {
+   "name": "Pack Cozinha · Médio",
+   "desc": "Mais utensílios e preparação para o dia a dia."
+  },
+  "kitchen-large": {
+   "name": "Pack Cozinha · Grande",
+   "desc": "Uma solução mais completa com arrumação e acessórios extra."
+  },
+  "bath-small": {
+   "name": "Pack Banho · Pequeno",
+   "desc": "Acessórios básicos para equipar a casa de banho."
+  },
+  "bath-medium": {
+   "name": "Pack Banho · Médio",
+   "desc": "Junta arrumação para manter a casa de banho em ordem."
+  },
+  "bath-large": {
+   "name": "Pack Banho · Grande",
+   "desc": "Uma seleção alargada com duche, roupa e organização."
+  },
+  "cleaning-small": {
+   "name": "Pack Limpeza · Pequeno",
+   "desc": "Básicos para começar a limpar a casa."
+  },
+  "cleaning-medium": {
+   "name": "Pack Limpeza · Médio",
+   "desc": "Mais utensílios para superfícies e chão."
+  },
+  "cleaning-large": {
+   "name": "Pack Limpeza · Grande",
+   "desc": "Uma seleção mais completa de utensílios de limpeza e lixo."
+  },
+  "study-small": {
+   "name": "Pack Estudo · Pequeno",
+   "desc": "O básico para tirar apontamentos e organizar tarefas."
+  },
+  "study-medium": {
+   "name": "Pack Estudo · Médio",
+   "desc": "Mais variedade de escrita e material de organização."
+  },
+  "study-large": {
+   "name": "Pack Estudo · Grande",
+   "desc": "Uma seleção alargada para estudar, desenhar e organizar a secretária."
+  }
+ },
+ "fam": {
+  "kitchen": {
+   "label": "Cozinha",
+   "intro": "Utensílios e acessórios para cozinhar desde o primeiro dia.",
+   "tagline": "Cozinha pronta. Sem complicações."
+  },
+  "bathroom": {
+   "label": "Banho",
+   "intro": "O prático para ter a casa de banho equipada e arrumada.",
+   "tagline": "Casa de banho pronta num clique."
+  },
+  "cleaning": {
+   "label": "Limpeza",
+   "intro": "Os básicos para limpar chão, superfícies e cozinha.",
+   "tagline": "Tudo para limpar. Nada que não use."
+  },
+  "stationery": {
+   "label": "Estudo",
+   "intro": "Material para estudar, organizar-se e trabalhar em casa.",
+   "tagline": "Secretária pronta para render."
+  }
+ }
+}

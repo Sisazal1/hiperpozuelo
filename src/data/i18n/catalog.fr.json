@@ -1,0 +1,337 @@
+{
+ "c": {
+  "kitchen": {
+   "name": "Cuisine et ustensiles",
+   "desc": "Ustensiles, récipients, préparation et rangement de cuisine."
+  },
+  "bathroom": {
+   "name": "Salle de bain",
+   "desc": "Accessoires, rangement et essentiels de salle de bain."
+  },
+  "cleaning": {
+   "name": "Ménage",
+   "desc": "Accessoires réutilisables, outils et rangement pour le ménage."
+  },
+  "organization": {
+   "name": "Rangement",
+   "desc": "Paniers, boîtes, cintres et organiseurs."
+  },
+  "stationery": {
+   "name": "Papeterie et bureau",
+   "desc": "Cahiers, écriture et accessoires de bureau."
+  },
+  "decoration_party": {
+   "name": "Déco et saisonnier",
+   "desc": "Décoration, emballage cadeau et articles de fête ou de saison."
+  },
+  "diy": {
+   "name": "Bricolage et petites réparations",
+   "desc": "Consommables et petits accessoires d'entretien de la maison."
+  },
+  "textiles": {
+   "name": "Linge de maison",
+   "desc": "Torchons, serviettes et petits textiles du quotidien."
+  },
+  "garden": {
+   "name": "Jardin et extérieur",
+   "desc": "Accessoires de base pour plantes, balcon et extérieur."
+  }
+ },
+ "sub": {
+  "accesorios": "Accessoires",
+  "accesorios-de-bano": "Accessoires de salle de bain",
+  "adhesivos": "Adhésifs",
+  "adhesivos-y-manualidades": "Adhésifs et loisirs créatifs",
+  "almacenaje-de-cocina": "Rangement cuisine",
+  "almacenaje-textil": "Rangement textile",
+  "armario": "Penderie",
+  "botellas-y-vasos": "Bouteilles et verres",
+  "cajas": "Boîtes",
+  "cestas": "Paniers",
+  "conservacion": "Conservation",
+  "cuadernos": "Cahiers",
+  "decoracion": "Décoration",
+  "dibujo-y-color": "Dessin et couleur",
+  "escritura": "Écriture",
+  "fiesta": "Fête",
+  "fregado": "Vaisselle",
+  "lavanderia": "Linge",
+  "organizacion": "Organisation",
+  "organizacion-de-bano": "Organisation salle de bain",
+  "organizadores": "Organiseurs",
+  "panos-y-bayetas": "Torchons et lavettes",
+  "preparacion": "Préparation",
+  "regalo-y-envoltorio": "Cadeau et emballage",
+  "residuos": "Déchets",
+  "textil-bano": "Textile salle de bain",
+  "textil-cocina": "Textile cuisine",
+  "utensilios": "Ustensiles",
+  "utiles-de-limpieza": "Outils de ménage"
+ },
+ "p": {
+  "HP-KIT-001": {
+   "name": "Spatule en silicone",
+   "desc": "Spatule polyvalente pour cuisiner et mélanger."
+  },
+  "HP-KIT-002": {
+   "name": "Verre doseur 1 L",
+   "desc": "Verre doseur léger pour suivre vos recettes."
+  },
+  "HP-KIT-003": {
+   "name": "Cuillères doseuses (4 pièces)",
+   "desc": "Jeu de base pour doser les ingrédients."
+  },
+  "HP-KIT-004": {
+   "name": "Pince de cuisine",
+   "desc": "Pince polyvalente pour cuisiner et servir."
+  },
+  "HP-KIT-005": {
+   "name": "Boîte repas à clips",
+   "desc": "Récipient réutilisable pour conserver ou emporter vos repas."
+  },
+  "HP-KIT-006": {
+   "name": "Set d'ustensiles de cuisine (3 pièces)",
+   "desc": "Ensemble de base d'ustensiles de cuisine."
+  },
+  "HP-KIT-007": {
+   "name": "Planche à découper",
+   "desc": "Planche compacte pour préparer les aliments."
+  },
+  "HP-KIT-008": {
+   "name": "Pots à épices (2 pièces)",
+   "desc": "Deux petits pots pour ranger les épices."
+  },
+  "HP-KIT-009": {
+   "name": "Pinceau en silicone",
+   "desc": "Pinceau en silicone pour la cuisine et la pâtisserie."
+  },
+  "HP-KIT-010": {
+   "name": "Set de boîtes de conservation",
+   "desc": "Ensemble de boîtes pour ranger les aliments."
+  },
+  "HP-KIT-011": {
+   "name": "Gourde réutilisable 750 ml",
+   "desc": "Gourde légère pour tous les jours."
+  },
+  "HP-KIT-012": {
+   "name": "Torchon",
+   "desc": "Torchon polyvalent pour la cuisine."
+  },
+  "HP-BTH-001": {
+   "name": "Distributeur de savon",
+   "desc": "Distributeur à poser pour savon liquide."
+  },
+  "HP-BTH-002": {
+   "name": "Porte-brosses à dents",
+   "desc": "Gobelet pour ranger les brosses à dents."
+  },
+  "HP-BTH-003": {
+   "name": "Brosse WC avec support",
+   "desc": "Brosse de base avec support."
+  },
+  "HP-BTH-004": {
+   "name": "Porte-savon",
+   "desc": "Porte-savon compact pour lavabo ou douche."
+  },
+  "HP-BTH-005": {
+   "name": "Pot de rangement salle de bain",
+   "desc": "Pot pour les petits accessoires de salle de bain."
+  },
+  "HP-BTH-006": {
+   "name": "Étagère de douche",
+   "desc": "Étagère compacte pour ranger les produits de douche."
+  },
+  "HP-BTH-007": {
+   "name": "Rideau de douche",
+   "desc": "Rideau de douche de taille standard ; dimensions à confirmer."
+  },
+  "HP-BTH-008": {
+   "name": "Panier à linge compact",
+   "desc": "Panier à linge compact ; capacité exacte à confirmer."
+  },
+  "HP-CLE-001": {
+   "name": "Éponges (lot de 3)",
+   "desc": "Lot d'éponges polyvalentes."
+  },
+  "HP-CLE-002": {
+   "name": "Brosse à vaisselle",
+   "desc": "Brosse manuelle pour laver la vaisselle."
+  },
+  "HP-CLE-003": {
+   "name": "Lavettes microfibre (lot de 4)",
+   "desc": "Lot de quatre lavettes microfibre pour les surfaces."
+  },
+  "HP-CLE-004": {
+   "name": "Sacs poubelle (rouleau)",
+   "desc": "Rouleau de sacs."
+  },
+  "HP-CLE-005": {
+   "name": "Seau de ménage",
+   "desc": "Seau ménager polyvalent ; capacité à confirmer."
+  },
+  "HP-CLE-006": {
+   "name": "Recharge de serpillière",
+   "desc": "Recharge universelle."
+  },
+  "HP-CLE-007": {
+   "name": "Kit balai à plat",
+   "desc": "Kit de base pour nettoyer les sols ; pièces incluses à confirmer."
+  },
+  "HP-CLE-008": {
+   "name": "Petite poubelle",
+   "desc": "Petite poubelle ménagère ; capacité et matière à confirmer."
+  },
+  "HP-ORG-001": {
+   "name": "Petit panier de rangement",
+   "desc": "Panier compact pour salle de bain, armoire ou bureau."
+  },
+  "HP-ORG-002": {
+   "name": "Panier de rangement moyen",
+   "desc": "Panier polyvalent pour armoires et étagères."
+  },
+  "HP-ORG-003": {
+   "name": "Organiseur de tiroir",
+   "desc": "Organiseur compact pour ranger les tiroirs."
+  },
+  "HP-ORG-004": {
+   "name": "Boîte de rangement avec couvercle",
+   "desc": "Boîte empilable avec couvercle."
+  },
+  "HP-ORG-005": {
+   "name": "Cintres (lot de 10)",
+   "desc": "Lot de dix cintres ; matière et finition à confirmer."
+  },
+  "HP-ORG-006": {
+   "name": "Organiseur suspendu de penderie",
+   "desc": "Organiseur textile suspendu ; nombre de compartiments à confirmer."
+  },
+  "HP-ORG-007": {
+   "name": "Housse de rangement sous le lit",
+   "desc": "Housse textile zippée pour ranger vêtements ou objets."
+  },
+  "HP-STU-001": {
+   "name": "Carnet A5",
+   "desc": "Carnet simple pour notes et listes."
+  },
+  "HP-STU-002": {
+   "name": "Stylos (lot de 6)",
+   "desc": "Lot de stylos pour tous les jours."
+  },
+  "HP-STU-003": {
+   "name": "Set de crayons",
+   "desc": "Set de crayons de base."
+  },
+  "HP-STU-004": {
+   "name": "Notes adhésives",
+   "desc": "Bloc de notes adhésives pour les rappels."
+  },
+  "HP-STU-005": {
+   "name": "Feutres (lot de 12)",
+   "desc": "Lot de feutres de couleur."
+  },
+  "HP-STU-006": {
+   "name": "Trousse en tissu",
+   "desc": "Trousse simple pour les fournitures d'écriture."
+  },
+  "HP-STU-007": {
+   "name": "Bloc à dessin A4",
+   "desc": "Bloc à dessin A4 ; nombre de feuilles à confirmer."
+  },
+  "HP-STU-008": {
+   "name": "Petits ciseaux polyvalents",
+   "desc": "Ciseaux pour l'école ou la maison ; taille et sécurité à confirmer."
+  },
+  "HP-DEC-001": {
+   "name": "Bougie décorative",
+   "desc": "Bougie décorative ; taille, parfum et composition à confirmer."
+  },
+  "HP-DEC-002": {
+   "name": "Sac cadeau",
+   "desc": "Sac pour présenter un cadeau ; taille à confirmer."
+  },
+  "HP-DEC-003": {
+   "name": "Set de ballons de fête",
+   "desc": "Set décoratif de ballons ; nombre et matière à confirmer."
+  },
+  "HP-DIY-001": {
+   "name": "Ruban adhésif transparent (2 rouleaux)",
+   "desc": "Ruban adhésif à usage domestique."
+  },
+  "HP-DIY-003": {
+   "name": "Colle blanche 250 ml",
+   "desc": "Colle scolaire et loisirs créatifs ; formule et étiquetage à confirmer."
+  }
+ },
+ "b": {
+  "kitchen-small": {
+   "name": "Pack Cuisine · Petit",
+   "desc": "Une sélection compacte d'ustensiles essentiels."
+  },
+  "kitchen-medium": {
+   "name": "Pack Cuisine · Moyen",
+   "desc": "Plus d'ustensiles et de préparation pour le quotidien."
+  },
+  "kitchen-large": {
+   "name": "Pack Cuisine · Grand",
+   "desc": "Une solution plus complète avec rangement et accessoires en plus."
+  },
+  "bath-small": {
+   "name": "Pack Salle de bain · Petit",
+   "desc": "Les accessoires de base pour équiper la salle de bain."
+  },
+  "bath-medium": {
+   "name": "Pack Salle de bain · Moyen",
+   "desc": "Ajoute du rangement pour garder la salle de bain en ordre."
+  },
+  "bath-large": {
+   "name": "Pack Salle de bain · Grand",
+   "desc": "Une sélection élargie avec douche, linge et rangement."
+  },
+  "cleaning-small": {
+   "name": "Pack Ménage · Petit",
+   "desc": "L'essentiel pour commencer le ménage."
+  },
+  "cleaning-medium": {
+   "name": "Pack Ménage · Moyen",
+   "desc": "Plus d'outils pour les surfaces et les sols."
+  },
+  "cleaning-large": {
+   "name": "Pack Ménage · Grand",
+   "desc": "Une sélection plus complète d'outils de ménage et de poubelles."
+  },
+  "study-small": {
+   "name": "Pack Bureau · Petit",
+   "desc": "L'essentiel pour prendre des notes et organiser vos tâches."
+  },
+  "study-medium": {
+   "name": "Pack Bureau · Moyen",
+   "desc": "Plus de choix pour écrire et s'organiser."
+  },
+  "study-large": {
+   "name": "Pack Bureau · Grand",
+   "desc": "Une sélection élargie pour étudier, dessiner et ranger le bureau."
+  }
+ },
+ "fam": {
+  "kitchen": {
+   "label": "Cuisine",
+   "intro": "Ustensiles et accessoires pour cuisiner dès le premier jour.",
+   "tagline": "Cuisine prête. Sans courir partout."
+  },
+  "bathroom": {
+   "label": "Salle de bain",
+   "intro": "Le pratique pour une salle de bain équipée et rangée.",
+   "tagline": "Salle de bain prête en un clic."
+  },
+  "cleaning": {
+   "label": "Ménage",
+   "intro": "Les essentiels pour nettoyer sols, surfaces et cuisine.",
+   "tagline": "Tout pour nettoyer. Rien d'inutile."
+  },
+  "stationery": {
+   "label": "Bureau",
+   "intro": "Le matériel pour étudier, vous organiser et travailler chez vous.",
+   "tagline": "Un bureau prêt à travailler."
+  }
+ }
+}

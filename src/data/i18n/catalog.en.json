@@ -1,0 +1,337 @@
+{
+ "c": {
+  "kitchen": {
+   "name": "Kitchen & cookware",
+   "desc": "Utensils, containers, food prep and kitchen storage."
+  },
+  "bathroom": {
+   "name": "Bathroom",
+   "desc": "Accessories, storage and bathroom basics."
+  },
+  "cleaning": {
+   "name": "Cleaning",
+   "desc": "Reusable accessories, tools and cleaning storage."
+  },
+  "organization": {
+   "name": "Storage & organising",
+   "desc": "Baskets, boxes, hangers and organisers."
+  },
+  "stationery": {
+   "name": "Stationery & study",
+   "desc": "Notebooks, writing and desk accessories."
+  },
+  "decoration_party": {
+   "name": "Decoration & seasonal",
+   "desc": "Decoration, gift wrap and party or seasonal items."
+  },
+  "diy": {
+   "name": "DIY & small repairs",
+   "desc": "Consumables and small accessories for home upkeep."
+  },
+  "textiles": {
+   "name": "Home textiles",
+   "desc": "Cloths, towels and small everyday textiles."
+  },
+  "garden": {
+   "name": "Garden & outdoor",
+   "desc": "Basic accessories for plants, balcony and outdoors."
+  }
+ },
+ "sub": {
+  "accesorios": "Accessories",
+  "accesorios-de-bano": "Bathroom accessories",
+  "adhesivos": "Adhesives",
+  "adhesivos-y-manualidades": "Adhesives & crafts",
+  "almacenaje-de-cocina": "Kitchen storage",
+  "almacenaje-textil": "Textile storage",
+  "armario": "Wardrobe",
+  "botellas-y-vasos": "Bottles & glasses",
+  "cajas": "Boxes",
+  "cestas": "Baskets",
+  "conservacion": "Food storage",
+  "cuadernos": "Notebooks",
+  "decoracion": "Decoration",
+  "dibujo-y-color": "Drawing & colour",
+  "escritura": "Writing",
+  "fiesta": "Party",
+  "fregado": "Washing up",
+  "lavanderia": "Laundry",
+  "organizacion": "Organising",
+  "organizacion-de-bano": "Bathroom organising",
+  "organizadores": "Organisers",
+  "panos-y-bayetas": "Cloths",
+  "preparacion": "Food prep",
+  "regalo-y-envoltorio": "Gifts & wrapping",
+  "residuos": "Waste",
+  "textil-bano": "Bath textiles",
+  "textil-cocina": "Kitchen textiles",
+  "utensilios": "Utensils",
+  "utiles-de-limpieza": "Cleaning tools"
+ },
+ "p": {
+  "HP-KIT-001": {
+   "name": "Silicone spatula",
+   "desc": "All-purpose spatula for cooking and mixing."
+  },
+  "HP-KIT-002": {
+   "name": "Measuring jug 1 L",
+   "desc": "Light measuring jug for following recipes."
+  },
+  "HP-KIT-003": {
+   "name": "Measuring spoon set (4 pieces)",
+   "desc": "Basic set for measuring ingredients."
+  },
+  "HP-KIT-004": {
+   "name": "Kitchen tongs",
+   "desc": "All-purpose tongs for cooking and serving."
+  },
+  "HP-KIT-005": {
+   "name": "Clip-lock lunch box",
+   "desc": "Reusable container for storing or carrying food."
+  },
+  "HP-KIT-006": {
+   "name": "Kitchen utensil set (3 pieces)",
+   "desc": "Basic set of kitchen utensils."
+  },
+  "HP-KIT-007": {
+   "name": "Chopping board",
+   "desc": "Compact board for preparing food."
+  },
+  "HP-KIT-008": {
+   "name": "Spice jar set (2 pieces)",
+   "desc": "Two small jars to organise spices."
+  },
+  "HP-KIT-009": {
+   "name": "Silicone brush",
+   "desc": "Silicone brush for cooking and baking."
+  },
+  "HP-KIT-010": {
+   "name": "Food storage container set",
+   "desc": "Set of containers to organise food."
+  },
+  "HP-KIT-011": {
+   "name": "Reusable bottle 750 ml",
+   "desc": "Light bottle for everyday use."
+  },
+  "HP-KIT-012": {
+   "name": "Tea towel",
+   "desc": "All-purpose kitchen cloth."
+  },
+  "HP-BTH-001": {
+   "name": "Soap dispenser",
+   "desc": "Countertop dispenser for liquid soap."
+  },
+  "HP-BTH-002": {
+   "name": "Toothbrush holder",
+   "desc": "Cup that keeps toothbrushes tidy."
+  },
+  "HP-BTH-003": {
+   "name": "Toilet brush with holder",
+   "desc": "Basic brush with holder."
+  },
+  "HP-BTH-004": {
+   "name": "Soap dish",
+   "desc": "Compact soap dish for basin or shower."
+  },
+  "HP-BTH-005": {
+   "name": "Bathroom storage jar",
+   "desc": "Jar for small bathroom bits."
+  },
+  "HP-BTH-006": {
+   "name": "Shower caddy",
+   "desc": "Compact shelf to organise shower products."
+  },
+  "HP-BTH-007": {
+   "name": "Shower curtain",
+   "desc": "Standard-size shower curtain; dimensions to be confirmed."
+  },
+  "HP-BTH-008": {
+   "name": "Compact laundry basket",
+   "desc": "Compact laundry basket; exact capacity to be confirmed."
+  },
+  "HP-CLE-001": {
+   "name": "Cleaning sponges (3 pack)",
+   "desc": "Pack of all-purpose sponges."
+  },
+  "HP-CLE-002": {
+   "name": "Washing-up brush",
+   "desc": "Hand brush for washing dishes."
+  },
+  "HP-CLE-003": {
+   "name": "Microfibre cloths (4 pack)",
+   "desc": "Pack of four microfibre cloths for surfaces."
+  },
+  "HP-CLE-004": {
+   "name": "Bin bags (roll)",
+   "desc": "Roll of bags."
+  },
+  "HP-CLE-005": {
+   "name": "Cleaning bucket",
+   "desc": "All-purpose household bucket; capacity to be confirmed."
+  },
+  "HP-CLE-006": {
+   "name": "Mop head refill",
+   "desc": "Universal refill."
+  },
+  "HP-CLE-007": {
+   "name": "Basic mop set",
+   "desc": "Basic floor-cleaning set; included pieces to be confirmed."
+  },
+  "HP-CLE-008": {
+   "name": "Compact bin",
+   "desc": "Small household bin; capacity and material to be confirmed."
+  },
+  "HP-ORG-001": {
+   "name": "Small storage basket",
+   "desc": "Compact basket for bathroom, wardrobe or desk."
+  },
+  "HP-ORG-002": {
+   "name": "Medium storage basket",
+   "desc": "All-purpose basket for wardrobes and shelves."
+  },
+  "HP-ORG-003": {
+   "name": "Drawer organiser",
+   "desc": "Compact organiser to tidy drawers."
+  },
+  "HP-ORG-004": {
+   "name": "Storage box with lid",
+   "desc": "Stackable box with lid."
+  },
+  "HP-ORG-005": {
+   "name": "Hangers (pack of 10)",
+   "desc": "Pack of ten hangers; material and finish to be confirmed."
+  },
+  "HP-ORG-006": {
+   "name": "Hanging wardrobe organiser",
+   "desc": "Hanging fabric organiser; number of compartments to be confirmed."
+  },
+  "HP-ORG-007": {
+   "name": "Under-bed storage bag",
+   "desc": "Zipped fabric bag for clothes or other things."
+  },
+  "HP-STU-001": {
+   "name": "A5 notebook",
+   "desc": "Basic notebook for notes and lists."
+  },
+  "HP-STU-002": {
+   "name": "Ballpoint pens (pack of 6)",
+   "desc": "Pack of pens for everyday use."
+  },
+  "HP-STU-003": {
+   "name": "Pencil set",
+   "desc": "Basic pencil set."
+  },
+  "HP-STU-004": {
+   "name": "Sticky notes",
+   "desc": "Pad of sticky notes for reminders."
+  },
+  "HP-STU-005": {
+   "name": "Felt-tip pens (pack of 12)",
+   "desc": "Pack of coloured felt-tip pens."
+  },
+  "HP-STU-006": {
+   "name": "Fabric pencil case",
+   "desc": "Simple case for writing supplies."
+  },
+  "HP-STU-007": {
+   "name": "A4 sketch pad",
+   "desc": "A4 sketch pad; number of sheets to be confirmed."
+  },
+  "HP-STU-008": {
+   "name": "Small all-purpose scissors",
+   "desc": "Scissors for school or home; size and safety to be confirmed."
+  },
+  "HP-DEC-001": {
+   "name": "Decorative candle",
+   "desc": "Decorative candle; size, scent and composition to be confirmed."
+  },
+  "HP-DEC-002": {
+   "name": "Gift bag",
+   "desc": "Bag for presenting gifts; size to be confirmed."
+  },
+  "HP-DEC-003": {
+   "name": "Party balloon set",
+   "desc": "Decorative balloon set; units and material to be confirmed."
+  },
+  "HP-DIY-001": {
+   "name": "Clear adhesive tape (2 rolls)",
+   "desc": "Household adhesive tape."
+  },
+  "HP-DIY-003": {
+   "name": "White glue 250 ml",
+   "desc": "School and craft glue; formula and labelling to be confirmed."
+  }
+ },
+ "b": {
+  "kitchen-small": {
+   "name": "Kitchen Pack · Small",
+   "desc": "A compact selection of essential utensils."
+  },
+  "kitchen-medium": {
+   "name": "Kitchen Pack · Medium",
+   "desc": "More utensils and prep tools for every day."
+  },
+  "kitchen-large": {
+   "name": "Kitchen Pack · Large",
+   "desc": "A fuller kit with storage and extra accessories."
+  },
+  "bath-small": {
+   "name": "Bathroom Pack · Small",
+   "desc": "Basic accessories to set up the bathroom."
+  },
+  "bath-medium": {
+   "name": "Bathroom Pack · Medium",
+   "desc": "Adds storage to keep the bathroom tidy."
+  },
+  "bath-large": {
+   "name": "Bathroom Pack · Large",
+   "desc": "A bigger selection with shower, laundry and organising."
+  },
+  "cleaning-small": {
+   "name": "Cleaning Pack · Small",
+   "desc": "Basics to start cleaning the home."
+  },
+  "cleaning-medium": {
+   "name": "Cleaning Pack · Medium",
+   "desc": "More tools for surfaces and floors."
+  },
+  "cleaning-large": {
+   "name": "Cleaning Pack · Large",
+   "desc": "A fuller selection of cleaning tools and waste bins."
+  },
+  "study-small": {
+   "name": "Study Pack · Small",
+   "desc": "The basics for taking notes and organising tasks."
+  },
+  "study-medium": {
+   "name": "Study Pack · Medium",
+   "desc": "More writing variety and organising supplies."
+  },
+  "study-large": {
+   "name": "Study Pack · Large",
+   "desc": "A bigger selection to study, draw and organise the desk."
+  }
+ },
+ "fam": {
+  "kitchen": {
+   "label": "Kitchen",
+   "intro": "Utensils and accessories to cook from day one.",
+   "tagline": "Kitchen sorted. No running around."
+  },
+  "bathroom": {
+   "label": "Bathroom",
+   "intro": "The practical things for a kitted-out, tidy bathroom.",
+   "tagline": "Bathroom ready in one click."
+  },
+  "cleaning": {
+   "label": "Cleaning",
+   "intro": "The basics for cleaning floors, surfaces and the kitchen.",
+   "tagline": "Everything to clean. Nothing you won't use."
+  },
+  "stationery": {
+   "label": "Study",
+   "intro": "Supplies to study, get organised and work from home.",
+   "tagline": "A desk ready to get things done."
+  }
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "c": {
+  "kitchen": {
+   "name": "Küche & Kochgeschirr",
+   "desc": "Utensilien, Behälter, Zubereitung und Ordnung in der Küche."
+  },
+  "bathroom": {
+   "name": "Bad",
+   "desc": "Zubehör, Aufbewahrung und Bad-Basics."
+  },
+  "cleaning": {
+   "name": "Putzen",
+   "desc": "Wiederverwendbares Zubehör, Putzhelfer und Ordnung."
+  },
+  "organization": {
+   "name": "Ordnung & Aufbewahrung",
+   "desc": "Körbe, Boxen, Kleiderbügel und Organizer."
+  },
+  "stationery": {
+   "name": "Schreibwaren & Lernen",
+   "desc": "Hefte, Schreibzeug und Schreibtischzubehör."
+  },
+  "decoration_party": {
+   "name": "Deko & Saison",
+   "desc": "Deko, Geschenkverpackung und Party- oder Saisonartikel."
+  },
+  "diy": {
+   "name": "Heimwerken & kleine Reparaturen",
+   "desc": "Verbrauchsmaterial und kleines Zubehör für den Haushalt."
+  },
+  "textiles": {
+   "name": "Heimtextilien",
+   "desc": "Tücher, Handtücher und kleine Alltagstextilien."
+  },
+  "garden": {
+   "name": "Garten & Balkon",
+   "desc": "Basiszubehör für Pflanzen, Balkon und draußen."
+  }
+ },
+ "sub": {
+  "accesorios": "Zubehör",
+  "accesorios-de-bano": "Badzubehör",
+  "adhesivos": "Klebstoffe",
+  "adhesivos-y-manualidades": "Klebstoffe & Basteln",
+  "almacenaje-de-cocina": "Küchenaufbewahrung",
+  "almacenaje-textil": "Textilaufbewahrung",
+  "armario": "Kleiderschrank",
+  "botellas-y-vasos": "Flaschen & Gläser",
+  "cajas": "Boxen",
+  "cestas": "Körbe",
+  "conservacion": "Frischhalten",
+  "cuadernos": "Hefte",
+  "decoracion": "Deko",
+  "dibujo-y-color": "Zeichnen & Malen",
+  "escritura": "Schreiben",
+  "fiesta": "Party",
+  "fregado": "Abwasch",
+  "lavanderia": "Wäsche",
+  "organizacion": "Ordnung",
+  "organizacion-de-bano": "Ordnung im Bad",
+  "organizadores": "Organizer",
+  "panos-y-bayetas": "Tücher & Lappen",
+  "preparacion": "Zubereitung",
+  "regalo-y-envoltorio": "Geschenk & Verpackung",
+  "residuos": "Abfall",
+  "textil-bano": "Badtextilien",
+  "textil-cocina": "Küchentextilien",
+  "utensilios": "Utensilien",
+  "utiles-de-limpieza": "Putzhelfer"
+ },
+ "p": {
+  "HP-KIT-001": {
+   "name": "Silikon-Spatel",
+   "desc": "Vielseitiger Spatel zum Kochen und Rühren."
+  },
+  "HP-KIT-002": {
+   "name": "Messbecher 1 L",
+   "desc": "Leichter Messbecher für Rezepte."
+  },
+  "HP-KIT-003": {
+   "name": "Messlöffel-Set (4-teilig)",
+   "desc": "Einfaches Set zum Abmessen von Zutaten."
+  },
+  "HP-KIT-004": {
+   "name": "Küchenzange",
+   "desc": "Vielseitige Zange zum Kochen und Servieren."
+  },
+  "HP-KIT-005": {
+   "name": "Brotdose mit Klickverschluss",
+   "desc": "Wiederverwendbarer Behälter zum Aufbewahren oder Mitnehmen."
+  },
+  "HP-KIT-006": {
+   "name": "Küchenhelfer-Set (3-teilig)",
+   "desc": "Einfaches Set mit Küchenhelfern."
+  },
+  "HP-KIT-007": {
+   "name": "Schneidebrett",
+   "desc": "Kompaktes Brett für die Zubereitung."
+  },
+  "HP-KIT-008": {
+   "name": "Gewürzgläser-Set (2-teilig)",
+   "desc": "Zwei kleine Gläser für Gewürze."
+  },
+  "HP-KIT-009": {
+   "name": "Silikon-Pinsel",
+   "desc": "Silikonpinsel zum Kochen und Backen."
+  },
+  "HP-KIT-010": {
+   "name": "Vorratsdosen-Set",
+   "desc": "Set aus Behältern für Lebensmittel."
+  },
+  "HP-KIT-011": {
+   "name": "Trinkflasche 750 ml",
+   "desc": "Leichte Flasche für jeden Tag."
+  },
+  "HP-KIT-012": {
+   "name": "Geschirrtuch",
+   "desc": "Vielseitiges Küchentuch."
+  },
+  "HP-BTH-001": {
+   "name": "Seifenspender",
+   "desc": "Seifenspender für Flüssigseife."
+  },
+  "HP-BTH-002": {
+   "name": "Zahnbürstenhalter",
+   "desc": "Becher für Zahnbürsten."
+  },
+  "HP-BTH-003": {
+   "name": "WC-Bürste mit Halter",
+   "desc": "Einfache Bürste mit Halter."
+  },
+  "HP-BTH-004": {
+   "name": "Seifenschale",
+   "desc": "Kompakte Seifenschale für Waschbecken oder Dusche."
+  },
+  "HP-BTH-005": {
+   "name": "Aufbewahrungsdose fürs Bad",
+   "desc": "Dose für kleines Badzubehör."
+  },
+  "HP-BTH-006": {
+   "name": "Duschablage",
+   "desc": "Kompakte Ablage für Duschprodukte."
+  },
+  "HP-BTH-007": {
+   "name": "Duschvorhang",
+   "desc": "Duschvorhang in Standardgröße; Maße noch offen."
+  },
+  "HP-BTH-008": {
+   "name": "Kompakter Wäschekorb",
+   "desc": "Wäschekorb mit kompaktem Volumen; genaues Volumen noch offen."
+  },
+  "HP-CLE-001": {
+   "name": "Putzschwämme (3 Stück)",
+   "desc": "Packung Allzweckschwämme."
+  },
+  "HP-CLE-002": {
+   "name": "Spülbürste",
+   "desc": "Handbürste zum Spülen."
+  },
+  "HP-CLE-003": {
+   "name": "Mikrofasertücher (4 Stück)",
+   "desc": "Vier Mikrofasertücher für Oberflächen."
+  },
+  "HP-CLE-004": {
+   "name": "Müllbeutel (Rolle)",
+   "desc": "Rolle mit Beuteln."
+  },
+  "HP-CLE-005": {
+   "name": "Putzeimer",
+   "desc": "Haushaltseimer für alles; Volumen noch offen."
+  },
+  "HP-CLE-006": {
+   "name": "Wischmopp-Ersatzkopf",
+   "desc": "Universeller Ersatzkopf."
+  },
+  "HP-CLE-007": {
+   "name": "Einfaches Wischmopp-Set",
+   "desc": "Einfaches Set zum Bodenwischen; enthaltene Teile noch offen."
+  },
+  "HP-CLE-008": {
+   "name": "Kleiner Mülleimer",
+   "desc": "Kleiner Haushaltseimer; Volumen und Material noch offen."
+  },
+  "HP-ORG-001": {
+   "name": "Kleiner Aufbewahrungskorb",
+   "desc": "Kompakter Korb für Bad, Schrank oder Schreibtisch."
+  },
+  "HP-ORG-002": {
+   "name": "Mittlerer Aufbewahrungskorb",
+   "desc": "Vielseitiger Korb für Schränke und Regale."
+  },
+  "HP-ORG-003": {
+   "name": "Schubladen-Organizer",
+   "desc": "Kompakter Organizer für Schubladen."
+  },
+  "HP-ORG-004": {
+   "name": "Aufbewahrungsbox mit Deckel",
+   "desc": "Stapelbare Box mit Deckel."
+  },
+  "HP-ORG-005": {
+   "name": "Kleiderbügel (10 Stück)",
+   "desc": "Zehn Kleiderbügel; Material und Finish noch offen."
+  },
+  "HP-ORG-006": {
+   "name": "Hängender Schrank-Organizer",
+   "desc": "Hängender Stoff-Organizer; Anzahl der Fächer noch offen."
+  },
+  "HP-ORG-007": {
+   "name": "Unterbett-Aufbewahrungstasche",
+   "desc": "Stofftasche mit Reißverschluss für Kleidung oder Sachen."
+  },
+  "HP-STU-001": {
+   "name": "Notizbuch A5",
+   "desc": "Einfaches Notizbuch für Notizen und Listen."
+  },
+  "HP-STU-002": {
+   "name": "Kugelschreiber (6 Stück)",
+   "desc": "Kugelschreiber für jeden Tag."
+  },
+  "HP-STU-003": {
+   "name": "Bleistift-Set",
+   "desc": "Einfaches Bleistift-Set."
+  },
+  "HP-STU-004": {
+   "name": "Haftnotizen",
+   "desc": "Block Haftnotizen für Erinnerungen."
+  },
+  "HP-STU-005": {
+   "name": "Filzstifte (12 Stück)",
+   "desc": "Bunte Filzstifte."
+  },
+  "HP-STU-006": {
+   "name": "Stoff-Federmäppchen",
+   "desc": "Einfaches Mäppchen für Schreibzeug."
+  },
+  "HP-STU-007": {
+   "name": "Zeichenblock A4",
+   "desc": "Zeichenblock A4; Blattzahl noch offen."
+  },
+  "HP-STU-008": {
+   "name": "Kleine Allzweckschere",
+   "desc": "Schere für Schule oder Haushalt; Größe und Sicherheit noch offen."
+  },
+  "HP-DEC-001": {
+   "name": "Dekokerze",
+   "desc": "Dekokerze; Größe, Duft und Zusammensetzung noch offen."
+  },
+  "HP-DEC-002": {
+   "name": "Geschenktüte",
+   "desc": "Tüte für Geschenke; Größe noch offen."
+  },
+  "HP-DEC-003": {
+   "name": "Party-Luftballon-Set",
+   "desc": "Deko-Set mit Luftballons; Stückzahl und Material noch offen."
+  },
+  "HP-DIY-001": {
+   "name": "Transparentes Klebeband (2 Rollen)",
+   "desc": "Klebeband für den Haushalt."
+  },
+  "HP-DIY-003": {
+   "name": "Weißleim 250 ml",
+   "desc": "Kleber für Schule und Basteln; Rezeptur und Kennzeichnung noch offen."
+  }
+ },
+ "b": {
+  "kitchen-small": {
+   "name": "Paket Küche · Klein",
+   "desc": "Eine kompakte Auswahl der wichtigsten Küchenhelfer."
+  },
+  "kitchen-medium": {
+   "name": "Paket Küche · Mittel",
+   "desc": "Mehr Helfer und Zubereitung für jeden Tag."
+  },
+  "kitchen-large": {
+   "name": "Paket Küche · Groß",
+   "desc": "Eine vollständigere Lösung mit Aufbewahrung und mehr Zubehör."
+  },
+  "bath-small": {
+   "name": "Paket Bad · Klein",
+   "desc": "Das Basiszubehör fürs Bad."
+  },
+  "bath-medium": {
+   "name": "Paket Bad · Mittel",
+   "desc": "Mit Aufbewahrung, damit das Bad ordentlich bleibt."
+  },
+  "bath-large": {
+   "name": "Paket Bad · Groß",
+   "desc": "Eine größere Auswahl mit Dusche, Wäsche und Ordnung."
+  },
+  "cleaning-small": {
+   "name": "Paket Putzen · Klein",
+   "desc": "Basics für den Start beim Putzen."
+  },
+  "cleaning-medium": {
+   "name": "Paket Putzen · Mittel",
+   "desc": "Mehr Helfer für Oberflächen und Böden."
+  },
+  "cleaning-large": {
+   "name": "Paket Putzen · Groß",
+   "desc": "Eine vollständigere Auswahl an Putzhelfern und Mülleimern."
+  },
+  "study-small": {
+   "name": "Paket Schreibtisch · Klein",
+   "desc": "Das Wichtigste für Notizen und Aufgaben."
+  },
+  "study-medium": {
+   "name": "Paket Schreibtisch · Mittel",
+   "desc": "Mehr Schreibzeug und Material zum Ordnen."
+  },
+  "study-large": {
+   "name": "Paket Schreibtisch · Groß",
+   "desc": "Eine größere Auswahl zum Lernen, Zeichnen und Ordnen."
+  }
+ },
+ "fam": {
+  "kitchen": {
+   "label": "Küche",
+   "intro": "Utensilien und Zubehör, um vom ersten Tag an zu kochen.",
+   "tagline": "Küche startklar. Ohne Lauferei."
+  },
+  "bathroom": {
+   "label": "Bad",
+   "intro": "Das Praktische für ein ausgestattetes, ordentliches Bad.",
+   "tagline": "Bad startklar mit einem Klick."
+  },
+  "cleaning": {
+   "label": "Putzen",
+   "intro": "Die Basics für Böden, Oberflächen und Küche.",
+   "tagline": "Alles zum Putzen. Nichts, was du nicht brauchst."
+  },
+  "stationery": {
+   "label": "Schreibtisch",
+   "intro": "Material zum Lernen, Organisieren und Arbeiten zu Hause.",
+   "tagline": "Schreibtisch bereit zum Loslegen."
+  }
+ }
+}
