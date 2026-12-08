@@ -3,16 +3,18 @@ import PointsNote from "@/components/points/PointsNote";
 import Reviews, { RatingLink } from "@/components/reviews/Reviews";
 import type { ReviewData } from "@/config/reviews";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "@/i18n/routing";
+import { useRouter } from "@/i18n/routing";
 import { useMemo, useRef, useState } from "react";
 import { Check, Plus, RefreshCw, RotateCcw, ShoppingBag } from "lucide-react";
 import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
 import PdpChoice, { MIN_ID, type Mode } from "@/components/subscription/PdpChoice";
 import { saveDraft } from "@/lib/subscription-draft";
-import { getAllBundles, TIER_LABEL } from "@/lib/catalog/bundles";
+import { getAllBundles } from "@/lib/catalog/bundles";
+import { useTranslations } from "next-intl";
+import { useCatalogT } from "@/i18n/catalog";
+import { usePrice, useTierLabel } from "@/i18n/format";
 import { getProductById, photoFor } from "@/lib/catalog/products";
-import { formatEuroPrice } from "@/lib/catalog/pricing";
 import { families } from "@/lib/catalog/families";
 import { lineUnitPrice } from "@/lib/cart/totals";
 import { useStore } from "@/state/store";
@@ -31,6 +33,11 @@ const tiers: BundleTier[] = ["small", "medium", "large"];
 
 export default function PackDetail({ familyId, bundle, reviews }: { familyId: string; bundle: Bundle; reviews: ReviewData }) {
   const { addBundle, addCustomBundle } = useStore();
+  const t = useTranslations("pack");
+  const tp = useTranslations("pdp");
+  const ct = useCatalogT();
+  const tierLabel = useTierLabel();
+  const formatEuroPrice = usePrice();
   const family = families.find((f) => f.id === familyId)!;
   const siblings = getAllBundles().filter((b) => b.category_id === familyId);
   const products = useMemo(() => bundle.product_ids.map(getProductById).filter(Boolean) as Product[], [bundle]);
@@ -51,7 +58,7 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
   const subs = subscriptions && mode === "subs";
   const shown = subs ? quote.goods / 100 : total;
   const price = useTweenedNumber(shown);
-  const every = `cada ${weeks} semanas`;
+  const every = tp("every", { weeks });
   const count = chosen.reduce((n, p) => n + qty(p.id), 0);
   const [added, flash] = useAddedFeedback(1800);
   const panel = useRef<HTMLDivElement>(null);
@@ -70,26 +77,28 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
     else addCustomBundle(chosen.map((p) => p.id), quantities, familyId);
     flash();
   };
-  const reason = count === 0 ? "Elige al menos un artículo" : "";
+  const reason = count === 0 ? t("pickOne") : "";
   const short = subs && quote.missing > 0; // falta para el mínimo: botón desactivado, motivo en el aviso de arriba
-  const barNote = subs ? (short ? `${every} · te faltan ${formatEuroPrice(quote.missing / 100)}` : every) : undefined;
+  const barNote = subs ? (short ? `${every} · ${tp("missing", { amount: formatEuroPrice(quote.missing / 100) })}` : every) : undefined;
+  const name = ct.bundle(bundle);
+  const famLabel = ct.fam(family);
 
   return (
     <div className="product-page">
-      <nav className="breadcrumbs" aria-label="Migas de pan">
+      <nav className="breadcrumbs" aria-label={tp("breadcrumbs")}>
         <ol>
           <li>
-            <Link href="/packs">Packs</Link>
+            <Link href="/packs">{t("packs")}</Link>
           </li>
-          <li aria-current="page">{bundle.name_es}</li>
+          <li aria-current="page">{name}</li>
         </ol>
       </nav>
       <div className="pdp">
         <div className="pdp-col" ref={stickyColumn}>
           <Gallery
             images={[bundle.image, photoFor(`pack-${bundle.id}-plano`), family.image].filter((s): s is string => !!s)}
-            alt={`${bundle.name_es}: la caja abierta con lo que incluye`}
-            alts={[`${bundle.name_es}: la caja abierta con lo que incluye`, `Los ${products.length} artículos del pack, uno al lado de otro`, `Caja cerrada de ${family.label.toLowerCase()}`]}
+            alt={t("altOpen", { name })}
+            alts={[t("altOpen", { name }), t("altFlat", { count: products.length }), t("altClosed", { family: famLabel })]}
             tile={null}
           />
         </div>
@@ -98,38 +107,36 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
             <RatingLink data={reviews} />
             <div className="pdp-head">
               <div>
-                <h1>{bundle.name_es}</h1>
-                <p className="pdp-sub">{family.tagline}</p>
+                <h1>{name}</h1>
+                <p className="pdp-sub">{ct.fam(family, "tagline")}</p>
               </div>
             </div>
             <ul className="pdp-chips">
               <li className="is-price pack-summary-price" aria-live="polite">
                 {formatEuroPrice(total)}
               </li>
-              <li>
-                {count} {count === 1 ? "artículo" : "artículos"}
-              </li>
+              <li>{tp("items", { count })}</li>
             </ul>
             <p className="pdp-desc">
-              {bundle.description_es} El precio es la suma de lo que incluye. <a href="#detalles">Ver detalles</a>
+              {ct.bundleDesc(bundle)} {t("priceIsSum")} <a href="#detalles">{tp("seeDetails")}</a>
             </p>
-            <div className="pack-segmented" role="radiogroup" aria-label="Tamaño del pack" style={{ ["--tier-index" as string]: tiers.indexOf(bundle.tier) }}>
+            <div className="pack-segmented" role="radiogroup" aria-label={t("size")} style={{ ["--tier-index" as string]: tiers.indexOf(bundle.tier) }}>
               <span className="pack-segmented-pill" aria-hidden="true" />
-              {tiers.map((t) => {
-                const b = siblings.find((x) => x.tier === t);
+              {tiers.map((tier) => {
+                const b = siblings.find((x) => x.tier === tier);
                 return (
-                  <Link key={t} href={`/packs/${familyId}/${t}`} scroll={false} replace role="radio" aria-checked={bundle.tier === t} className={bundle.tier === t ? "selected" : ""}>
-                    {TIER_LABEL[t]}
-                    <small>{b?.product_ids.length ?? 0} artículos</small>
+                  <Link key={tier} href={`/packs/${familyId}/${tier}`} scroll={false} replace role="radio" aria-checked={bundle.tier === tier} className={bundle.tier === tier ? "selected" : ""}>
+                    {tierLabel(tier)}
+                    <small>{tp("items", { count: b?.product_ids.length ?? 0 })}</small>
                   </Link>
                 );
               })}
             </div>
             <div className="pdp-contents-head">
-              <h2>Elige qué lleva</h2>
+              <h2>{t("choose")}</h2>
               {Object.keys(edits).length > 0 && (
                 <button type="button" onClick={() => setEdits({})}>
-                  <RotateCcw size={16} aria-hidden="true" /> Pack original
+                  <RotateCcw size={16} aria-hidden="true" /> {t("original")}
                 </button>
               )}
             </div>
@@ -141,17 +148,17 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
                   <li key={p.id} data-off={n === 0 || undefined}>
                     <ProductVisual categoryId={p.category_id} subcategory={p.subcategory} image={p.image} size="sm" />
                     <span>
-                      <Link href={`/product/${p.slug}`}>{p.name_es}</Link>
+                      <Link href={`/product/${p.slug}`}>{ct.name(p)}</Link>
                       <small>{formatEuroPrice(p.proposed_price_eur)}</small>
                     </span>
                     {out ? (
-                      <em>Agotado</em>
+                      <em>{tp("soldOut")}</em>
                     ) : n === 0 ? (
-                      <button type="button" className="pdp-plus" aria-label={`Añadir ${p.name_es}`} onClick={() => setEdits({ ...edits, [p.id]: 1 })}>
+                      <button type="button" className="pdp-plus" aria-label={tp("addNamed", { name: ct.name(p) })} onClick={() => setEdits({ ...edits, [p.id]: 1 })}>
                         <Plus size={18} />
                       </button>
                     ) : (
-                      <Stepper value={n} min={0} label={p.name_es} onChange={(v) => setEdits({ ...edits, [p.id]: v })} />
+                      <Stepper value={n} min={0} label={ct.name(p)} onChange={(v) => setEdits({ ...edits, [p.id]: v })} />
                     )}
                   </li>
                 );
@@ -163,7 +170,7 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
                 <>
                   <span className="add-main-label">
                     {subs ? <RefreshCw size={18} /> : added ? <Check size={18} /> : <ShoppingBag size={18} />}
-                    {subs ? "Suscribirme" : added ? "Añadido" : untouched ? "Añadir pack" : "Añadir mi pack"}
+                    {subs ? tp("subscribe") : added ? tp("added") : untouched ? t("addPack") : t("addMine")}
                   </span>
                   <span className="add-main-price">
                     {formatEuroPrice(price)}
@@ -176,17 +183,17 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
             {!subs && <ShippingBox />}
             {!subs && <PointsNote goodsCents={Math.round(total * 100)} />}
             <div className="pdp-acc">
-              <Accordion title="Qué incluye" id="detalles" open>
+              <Accordion title={tp("included")} id="detalles" open>
                 {chosen.length ? (
                   <ul>
                     {chosen.map((p) => (
                       <li key={p.id}>
-                        {qty(p.id)} × {p.name_es}
+                        {qty(p.id)} × {ct.name(p)}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p>Todavía no has elegido ningún artículo.</p>
+                  <p>{t("noneYet")}</p>
                 )}
               </Accordion>
               <ReturnsAccordion />
@@ -195,12 +202,12 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
         </div>
       </div>
       <Unboxing
-        items={products.map((p) => ({ id: p.id, name: p.name_es, price: formatEuroPrice(p.proposed_price_eur), img: `/products/cutout/${p.slug}.webp`, big: BIG.has(p.id) }))}
+        items={products.map((p) => ({ id: p.id, name: ct.name(p), price: formatEuroPrice(p.proposed_price_eur), img: `/products/cutout/${p.slug}.webp`, big: BIG.has(p.id) }))}
         floors={tiers.indexOf(bundle.tier) + 1}
         word={family.label.toUpperCase()}
-        title="Ábrelo y mira qué lleva"
+        title={t("unboxTitle")}
         total={formatEuroPrice(lineUnitPrice({ type: "bundle", bundleId: bundle.id }) ?? 0)}
-        tagline={family.tagline}
+        tagline={ct.fam(family, "tagline")}
         photo={photoFor(`pack-${bundle.id}-caja`) ? `/products/caja/pack-${bundle.id}-1600.webp` : null}
         onAdd={() => {
           addBundle(bundle.id, bundle.tier);
@@ -212,9 +219,9 @@ export default function PackDetail({ familyId, bundle, reviews }: { familyId: st
       <FamilyTiles />
       <FactsBand />
       <PdpFaq />
-      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={bundle.image ?? family.image} alt="" width={48} height={48} />} name={bundle.name_es} price={shown} note={barNote}>
+      <BuyBar show={showBar} visual={<Image className="pdp-bar-img" src={bundle.image ?? family.image} alt="" width={48} height={48} />} name={name} price={shown} note={barNote}>
         <button className={`btn btn-primary ${added ? "is-added" : ""}`} onClick={add} disabled={!!reason || short}>
-          {subs ? <RefreshCw size={17} /> : added ? <Check size={17} /> : <ShoppingBag size={17} />} {subs ? "Suscribirme" : added ? "Añadido" : "Añadir"}
+          {subs ? <RefreshCw size={17} /> : added ? <Check size={17} /> : <ShoppingBag size={17} />} {subs ? tp("subscribe") : added ? tp("added") : tp("add")}
         </button>
       </BuyBar>
     </div>

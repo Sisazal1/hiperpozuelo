@@ -1,21 +1,25 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { formatEuroPrice } from "@/lib/catalog/pricing";
+import { useTranslations } from "next-intl";
+import { useDate, usePrice } from "@/i18n/format";
 import { readLocalOrders, type LocalOrder } from "@/lib/orders";
 
 /** Pedidos hechos como invitado desde este navegador. */
 export default function LocalOrders() {
   const [orders, setOrders] = useState<LocalOrder[] | null>(null);
+  const t = useTranslations("local");
+  const date = useDate();
+  const price = usePrice();
   useEffect(() => setOrders(readLocalOrders()), []);
   if (orders === null) return <div className="skeleton-block" style={{ height: 96 }} aria-hidden="true" />;
   if (!orders.length)
     return (
       <p className="account-empty">
-        Aún no has hecho pedidos desde este dispositivo.{" "}
+        {t("empty")}{" "}
         <Link href="/packs">
-          Empieza por un pack <ArrowRight size={14} />
+          {t("start")} <ArrowRight size={14} className="flip-rtl" />
         </Link>
       </p>
     );
@@ -24,15 +28,15 @@ export default function LocalOrders() {
       {orders.map((o) => (
         <li key={o.id}>
           <span>
-            <strong>{new Date(o.createdAt).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}</strong>
+            <strong>{date(o.createdAt)}</strong>
             <small>
-              {o.items} {o.items === 1 ? "artículo" : "artículos"} · {o.delivery === "collect" ? "Recogida" : "Envío"} · {o.code ?? `ref. ${o.id.slice(-8)}`}
+              {t("items", { n: o.items })} · {o.delivery === "collect" ? t("collect") : t("ship")} · {o.code ?? `ref. ${o.id.slice(-8)}`}
             </small>
           </span>
-          <b>{formatEuroPrice(o.amount)}</b>
+          <b>{price(o.amount)}</b>
           {o.token && (
             <Link href={`/pedido/${o.token}`} className="btn btn-secondary">
-              Ver estado
+              {t("status")}
             </Link>
           )}
         </li>

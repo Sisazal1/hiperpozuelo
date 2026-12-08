@@ -4,6 +4,7 @@ import { useFocusTrap } from "@/components/motion/hooks";
 import { Check, Copy, Gift, Sparkles, X } from "lucide-react";
 import { commerceConfig } from "@/config/commerce";
 import { useStore } from "@/state/store";
+import { useTranslations } from "next-intl";
 
 const CLOSED_KEY = "hp-welcome-closed-at";
 const REDEEMED_KEY = "hp-welcome-redeemed";
@@ -11,6 +12,7 @@ const HIDE_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 const REVEAL_AT = 0.42; // proporción rascada que descubre el premio
 
 export default function WelcomeScratch() {
+  const t = useTranslations("welcome");
   const { applyDiscountCode, discountCode } = useStore();
   const [open, setOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -110,11 +112,12 @@ export default function WelcomeScratch() {
       ctx.globalAlpha = 1;
       ctx.fillStyle = "#6b5a42";
       ctx.textAlign = "center";
-      ctx.font = "700 13px Inter, ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText("RASCA AQUÍ", rect.width / 2, rect.height / 2 - 4);
-      ctx.font = "400 11px Inter, ui-sans-serif, system-ui, sans-serif";
+      const family = getComputedStyle(document.body).fontFamily;
+      ctx.font = `700 13px ${family}`;
+      ctx.fillText(t("foilTop"), rect.width / 2, rect.height / 2 - 4);
+      ctx.font = `400 11px ${family}`;
       ctx.globalAlpha = 0.75;
-      ctx.fillText("y descubre tu regalo", rect.width / 2, rect.height / 2 + 14);
+      ctx.fillText(t("foilBottom"), rect.width / 2, rect.height / 2 + 14);
       ctx.globalAlpha = 1;
     };
     paint();
@@ -192,24 +195,24 @@ export default function WelcomeScratch() {
         aria-labelledby="welcome-title"
         aria-describedby="welcome-desc"
       >
-        <button ref={closeRef} className="welcome-close" onClick={dismiss} aria-label="Cerrar">
+        <button ref={closeRef} className="welcome-close" onClick={dismiss} aria-label={t("close")}>
           <X size={18} aria-hidden="true" />
         </button>
         <div className="welcome-head">
           <span className="welcome-icon" aria-hidden="true">
             <Gift size={20} />
           </span>
-          <p className="welcome-eyebrow">Regalo de bienvenida</p>
+          <p className="welcome-eyebrow">{t("eyebrow")}</p>
         </div>
-        <h2 id="welcome-title">Rasca y descubre tu 10%</h2>
+        <h2 id="welcome-title">{t("title")}</h2>
         <p id="welcome-desc">
-          Un descuento real en tu primera compra, sobre los productos y no sobre el envío.
+          {t("text")}
         </p>
 
         <div className="scratch-stage" ref={cardRef}>
           <div className="scratch-prize" aria-hidden={!revealed}>
             <Sparkles size={18} aria-hidden="true" />
-            <strong>10% de descuento</strong>
+            <strong>{t("prize")}</strong>
             <span>{commerceConfig.welcomeDiscountCode}</span>
           </div>
           {!revealed && (
@@ -218,7 +221,7 @@ export default function WelcomeScratch() {
               <div
                 className="scratch-foil"
                 role="img"
-                aria-label="Zona para rascar y descubrir el descuento"
+                aria-label={t("foilLabel")}
                 style={foil ? { backgroundImage: `url(${foil})` } : undefined}
                 onPointerDown={(e) => {
                   scratching.current = true;
@@ -243,32 +246,32 @@ export default function WelcomeScratch() {
               <span style={{ width: `${Math.round(progress * 100)}%` }} />
             </div>
             <button type="button" className="welcome-secondary" onClick={() => setRevealed(true)}>
-              Revelar sin rascar
+              {t("reveal")}
             </button>
           </div>
         ) : (
           <>
             <div className="welcome-actions">
               <button type="button" className="welcome-primary" onClick={apply}>
-                Aplicar a mi cesta
+                {t("apply")}
               </button>
               <button
                 type="button"
                 className="welcome-secondary"
                 onClick={copy}
-                aria-label="Copiar el código de descuento"
+                aria-label={t("copyLabel")}
               >
                 {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-                {copied ? "Copiado" : "Copiar"}
+                {copied ? t("copied") : t("copy")}
               </button>
             </div>
             <button type="button" className="welcome-dismiss-link" onClick={dismiss}>
-              Ahora no, gracias
+              {t("notNow")}
             </button>
           </>
         )}
         <small className="welcome-note">
-          Válido en tu primera compra. No acumulable con otras promociones.
+          {t("note")}
         </small>
       </section>
     </div>

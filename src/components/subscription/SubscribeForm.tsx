@@ -1,12 +1,15 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
 import { Check, ShieldCheck, Store, Truck } from "lucide-react";
 import { zoneFor, type DeliveryMethod } from "@/config/commerce";
-import { pricedItems, subscriptionConfig, subscriptionQuote, weeksLabel } from "@/config/subscription";
+import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
+import { useTranslations } from "next-intl";
+import { useCents, useDate } from "@/i18n/format";
+import { useCatalogT } from "@/i18n/catalog";
 import { hasAccountFlag } from "@/lib/account-client";
 import { readDraft, saveDraft, type Draft } from "@/lib/subscription-draft";
-import { WeeksPicker, cents, subscriptionPost } from "./parts";
+import { WeeksPicker, subscriptionPost, useSubError } from "./parts";
 
 const EMPTY = { name: "", phone: "", email: "", postalCode: "", line: "", note: "" };
 type Form = typeof EMPTY;
@@ -19,9 +22,16 @@ export default function SubscribeForm() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const t = useTranslations("subForm");
+  const tc = useTranslations("checkout");
+  const ts = useTranslations("subs");
+  const cents = useCents();
+  const date = useDate();
+  const ct = useCatalogT();
+  const se = useSubError();
   useEffect(() => {
     setDraft(readDraft());
-    if (new URLSearchParams(location.search).has("cancelada")) setError("Pago cancelado: no se ha cobrado nada ni se ha creado la suscripción.");
+    if (new URLSearchParams(location.search).has("cancelada")) setError("cancelled");
     if (!hasAccountFlag()) return;
     fetch("/api/account/me")
       .then((r) => r.json())
@@ -38,14 +48,14 @@ export default function SubscribeForm() {
   if (!priced.length || quote.missing)
     return (
       <div className="refill-empty">
-        <p>{priced.length ? `El mínimo por ciclo es ${cents(subscriptionConfig.minAfterDiscount * 100)}.` : "Todavía no has elegido qué quieres recibir."}</p>
+        <p>{priced.length ? t("minCycle", { min: cents(subscriptionConfig.minAfterDiscount * 100) }) : t("nothing")}</p>
         <Link className="btn btn-secondary" href="/reposicion">
-          Elegir artículos
+          {t("choose")}
         </Link>
       </div>
     );
   const zone = zoneFor(form.postalCode);
-  const next = new Date(Date.now() + draft.weeks * 7 * 86400_000).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "long", year: "numeric" });
+  const next = date(new Date(Date.now() + draft.weeks * 7 * 86400_000));
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = k === "postalCode" ? e.target.value.replace(/\D/g, "").slice(0, 5) : e.target.value;
     setForm((f) => ({ ...f, [k]: v }));
@@ -83,61 +93,61 @@ export default function SubscribeForm() {
     }
     setBusy(false);
     if (r.fields) {
-      setErrors(r.fields);
+      setErrors(Object.fromEntries(Object.entries(r.fields).map(([k, v]) => [k, se.field(k, v)])));
       document.getElementById(`su-${Object.keys(r.fields)[0]}`)?.focus();
-    } else setError(r.error ?? "No hemos podido iniciar el pago.");
+    } else setError(se.error(r.error));
   };
   return (
     <form className="checkout-single" onSubmit={submit} noValidate ref={formRef}>
       <section className="checkout-order-review co-form">
-        <h1>Tu suscripción</h1>
+        <h1>{t("title")}</h1>
         <fieldset className="co-block">
-          <legend>1. Tus datos</legend>
+          <legend>{tc("legendYou")}</legend>
           <div className="co-grid">
-            {field("name", "Nombre y apellidos", { autoComplete: "name", required: true })}
-            {field("phone", "Teléfono", { type: "tel", inputMode: "tel", autoComplete: "tel", required: true })}
-            {field("email", "Email", { type: "email", inputMode: "email", autoComplete: "email", required: true })}
+            {field("name", tc("name"), { autoComplete: "name", required: true })}
+            {field("phone", tc("phone"), { type: "tel", inputMode: "tel", autoComplete: "tel", required: true })}
+            {field("email", tc("email"), { type: "email", inputMode: "email", autoComplete: "email", required: true })}
           </div>
         </fieldset>
         <fieldset className="co-block">
-          <legend>2. Entrega de cada ciclo</legend>
+          <legend>{t("legendDelivery")}</legend>
           <div className="co-options">
             <label className="co-option">
               <input type="radio" name="delivery" value="collect" checked={delivery === "collect"} onChange={() => setDelivery("collect")} />
               <span className="co-option-body">
                 <strong>
-                  <Store size={17} aria-hidden="true" /> Recogida en tienda
+                  <Store size={17} aria-hidden="true" /> {tc("pickup")}
                 </strong>
-                <small>Pozuelo de Alarcón, con tu código QR</small>
+                <small>{tc("pickupWhereQr")}</small>
               </span>
-              <b>Gratis</b>
+              <b>{tc("free")}</b>
             </label>
             {subscriptionConfig.deliveryMethods.includes("delivery") && (
             <label className="co-option">
               <input type="radio" name="delivery" value="delivery" checked={delivery === "delivery"} onChange={() => setDelivery("delivery")} />
               <span className="co-option-body">
                 <strong>
-                  <Truck size={17} aria-hidden="true" /> Envío a domicilio
+                  <Truck size={17} aria-hidden="true" /> {tc("delivery")}
                 </strong>
-                <small>Pozuelo de Alarcón y Aravaca</small>
+                <small>{tc("deliveryWhere")}</small>
               </span>
-              <b>{cents(subscriptionQuote(priced, "delivery").shipping).replace(/^0,00 €$/, "Gratis")}</b>
+              <b>{subscriptionQuote(priced, "delivery").shipping ? cents(subscriptionQuote(priced, "delivery").shipping) : tc("free")}</b>
             </label>
             )}
           </div>
           {delivery === "delivery" && (
             <div className="co-grid co-address">
-              {field("postalCode", "Código postal", { inputMode: "numeric", autoComplete: "postal-code", required: true })}
-              {field("line", "Calle, número y piso", { autoComplete: "street-address", required: true })}
-              {field("note", "Indicaciones para el reparto (opcional)")}
+              {field("postalCode", tc("postalCode"), { inputMode: "numeric", autoComplete: "postal-code", required: true })}
+              {field("line", tc("line"), { autoComplete: "street-address", required: true })}
+              {field("note", tc("note"))}
               {form.postalCode.length === 5 && !errors.postalCode && (
                 <p className={`co-zone ${zone ? "is-ok" : "is-out"}`} role="status">
                   {zone ? (
                     <>
-                      <Check size={15} aria-hidden="true" /> Repartimos en {zone}
+                      <Check size={15} aria-hidden="true" /> {tc("zoneOk", { zone })}
                     </>
                   ) : (
-                    "Aún no repartimos en ese código postal. Puedes recogerlo gratis en tienda."
+                    tc("zoneOut")
                   )}
                 </p>
               )}
@@ -146,7 +156,7 @@ export default function SubscribeForm() {
         </fieldset>
         <div className="co-block">
           <WeeksPicker
-            legend="3. Cada cuánto"
+            legend={t("legendWeeks")}
             value={draft.weeks}
             onChange={(weeks) => {
               setDraft({ ...draft, weeks });
@@ -155,13 +165,13 @@ export default function SubscribeForm() {
           />
         </div>
       </section>
-      <aside className="checkout-sidebar" aria-label="Resumen de la suscripción">
-        <h2 className="co-summary-title">Antes de pagar</h2>
+      <aside className="checkout-sidebar" aria-label={t("summary")}>
+        <h2 className="co-summary-title">{t("beforePay")}</h2>
         <ul className="refill-lines">
           {priced.map((i) => (
             <li key={i.id}>
               <span>
-                {i.n} × {i.name}
+                {i.n} × {ct.name({ id: i.id, name_es: i.name })}
               </span>
               <b>{cents(i.unit * i.n)}</b>
             </li>
@@ -169,36 +179,36 @@ export default function SubscribeForm() {
         </ul>
         <div className="checkout-breakdown">
           <div>
-            <span>Descuento de suscripción</span>
+            <span>{t("discount")}</span>
             <strong>-{cents(quote.discount)}</strong>
           </div>
           <div>
-            <span>{delivery === "collect" ? "Recogida" : "Envío"}</span>
-            <strong>{quote.shipping ? cents(quote.shipping) : "Gratis"}</strong>
+            <span>{delivery === "collect" ? tc("pickupShort") : tc("shipping")}</span>
+            <strong>{quote.shipping ? cents(quote.shipping) : tc("free")}</strong>
           </div>
           <div className="checkout-total" aria-live="polite">
-            <span>Hoy y en cada ciclo, IVA incluido</span>
+            <span>{t("todayEach")}</span>
             <strong>{cents(quote.total)}</strong>
           </div>
         </div>
         <dl className="refill-terms">
           <div>
-            <dt>Frecuencia</dt>
-            <dd>{weeksLabel(draft.weeks)}</dd>
+            <dt>{ts("frequency")}</dt>
+            <dd>{ts("weeksN", { weeks: draft.weeks })}</dd>
           </div>
           <div>
-            <dt>Próximo cobro</dt>
+            <dt>{t("nextCharge")}</dt>
             <dd>{next}</dd>
           </div>
           <div>
-            <dt>Cómo cancelar</dt>
-            <dd>En tu enlace de gestión, en dos clics y sin coste. Te lo damos al terminar el pago.</dd>
+            <dt>{t("howCancel")}</dt>
+            <dd>{t("howCancelText")}</dd>
           </div>
         </dl>
         <label className="acc-check">
           <input type="checkbox" name="consent" id="su-consent" aria-describedby={errors.consent ? "su-consent-err" : undefined} />
           <span>
-            Autorizo a Hiper Pozuelo a cobrarme {cents(quote.total)} {weeksLabel(draft.weeks).toLowerCase()} en mi tarjeta hasta que cancele.
+            {t("consent", { amount: cents(quote.total), weeks: draft.weeks })}
           </span>
         </label>
         {errors.consent && (
@@ -208,18 +218,18 @@ export default function SubscribeForm() {
         )}
         {error && (
           <div className="checkout-error" role="alert">
-            {error}
+            {error === "cancelled" ? t("cancelled") : error}
           </div>
         )}
         <button type="submit" className={`summary-cta checkout-pay ${busy ? "is-loading" : ""}`} disabled={busy} aria-busy={busy}>
-          {busy ? "Abriendo el pago…" : `Suscribirme y pagar ${cents(quote.total)}`}
+          {busy ? tc("opening") : t("pay", { total: cents(quote.total) })}
         </button>
         <p className="checkout-trust">
           <ShieldCheck size={15} aria-hidden="true" />
-          <span>Pagas con tarjeta en la página cifrada de Stripe.</span>
+          <span>{t("trust")}</span>
         </p>
         <p className="co-legal">
-          Al continuar aceptas las <Link href="/condiciones#suscripcion">condiciones de la suscripción</Link> y la <Link href="/privacidad">privacidad</Link>. Tienes 14 días para <Link href="/envios-y-devoluciones">desistir</Link> de cada pedido.
+          {t.rich("legal", { terms: (c) => <Link href="/condiciones#suscripcion">{c}</Link>, privacy: (c) => <Link href="/privacidad">{c}</Link>, returns: (c) => <Link href="/envios-y-devoluciones">{c}</Link> })}
         </p>
       </aside>
     </form>

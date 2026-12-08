@@ -4,7 +4,10 @@
 // se pinta por debajo (no retrasa LCP).
 const decide = `(function(){var d=document.documentElement;d.classList.add('js');try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r||sessionStorage.getItem('hp-intro')==='1'||navigator.webdriver&&!location.search.includes('intro=1')){d.dataset.intro='skip'}else{sessionStorage.setItem('hp-intro','1');d.dataset.intro='play';setTimeout(function(){d.dataset.intro='done'},1700)}}catch(e){d.dataset.intro='skip'}})();`;
 
+import { useTranslations } from "next-intl";
+
 export default function IntroSplash() {
+  const t = useTranslations("common");
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: decide }} />
@@ -25,7 +28,7 @@ export default function IntroSplash() {
             ))}
           </span>
         </div>
-        <span className="intro-tagline">Tu casa lista en un pack</span>
+        <span className="intro-tagline">{t("tagline")}</span>
         <span className="intro-bar" />
       </div>
     </>

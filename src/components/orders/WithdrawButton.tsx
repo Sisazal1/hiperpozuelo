@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 
 // Función de desistimiento en dos pasos (art. 11 bis Directiva 2011/83/UE): botón + confirmación.
 export default function WithdrawButton({ token, code }: { token: string; code: string }) {
@@ -8,13 +9,15 @@ export default function WithdrawButton({ token, code }: { token: string; code: s
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const t = useTranslations("withdraw");
+  const locale = useLocale();
   useEffect(() => {
     if (open) input.current?.focus();
   }, [open]);
   if (!open)
     return (
       <button type="button" className="btn btn-secondary" onClick={() => setOpen(true)}>
-        Desistir de la compra aquí
+        {t("open")}
       </button>
     );
   return (
@@ -31,19 +34,19 @@ export default function WithdrawButton({ token, code }: { token: string; code: s
             body: JSON.stringify({ contact }),
           });
           const d = await r.json();
-          if (!r.ok) setError(d.error || "No se ha podido registrar.");
+          if (!r.ok) setError(locale === "es" && d.error ? d.error : t("failed"));
           else location.reload();
         } catch {
-          setError("No hay conexión con la tienda.");
+          setError(t("offline"));
         } finally {
           setBusy(false);
         }
       }}
     >
       <p>
-        Vas a desistir del pedido <strong>{code}</strong> completo. Confirma con el email o teléfono de la compra.
+        {t.rich("text", { code, b: (c) => <strong>{c}</strong> })}
       </p>
-      <label htmlFor="withdraw-contact">Email o teléfono</label>
+      <label htmlFor="withdraw-contact">{t("contact")}</label>
       <input ref={input} id="withdraw-contact" value={contact} onChange={(e) => setContact(e.target.value)} required autoComplete="email" aria-invalid={Boolean(error)} />
       {error && (
         <p className="field-error" role="alert">
@@ -52,10 +55,10 @@ export default function WithdrawButton({ token, code }: { token: string; code: s
       )}
       <div className="withdraw-actions">
         <button className="btn btn-primary" disabled={busy}>
-          Confirmar desistimiento
+          {t("confirm")}
         </button>
         <button type="button" className="btn btn-secondary" onClick={() => setOpen(false)}>
-          Conservar el pedido
+          {t("keep")}
         </button>
       </div>
     </form>

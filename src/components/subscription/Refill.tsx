@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, ShoppingBag } from "lucide-react";
 import { pricedItems, subscriptionConfig, subscriptionQuote } from "@/config/subscription";
@@ -7,7 +7,9 @@ import { useStore } from "@/state/store";
 import { readDraft, saveDraft } from "@/lib/subscription-draft";
 import { PayRow, ShippingBox, stickyColumn, useAvailability } from "@/components/pdp/parts";
 import { useAddedFeedback } from "@/components/motion/hooks";
-import { RefillList, WeeksPicker, cents, toItems, toQty } from "./parts";
+import { RefillList, WeeksPicker, toItems, toQty } from "./parts";
+import { useTranslations } from "next-intl";
+import { useCents } from "@/i18n/format";
 
 export default function Refill() {
   const router = useRouter();
@@ -17,6 +19,9 @@ export default function Refill() {
   const [subs, setSubs] = useState(false);
   const [weeks, setWeeks] = useState<number>(subscriptionConfig.defaultWeeks);
   const [added, flash] = useAddedFeedback();
+  const t = useTranslations("refill");
+  const tp = useTranslations("pdp");
+  const cents = useCents();
   useEffect(() => {
     const d = readDraft();
     const p = new URLSearchParams(location.search);
@@ -35,7 +40,7 @@ export default function Refill() {
   const quote = subscriptionQuote(pricedItems(items), "collect");
   const on = subs && subscriptions;
   const total = on ? quote.goods : quote.subtotal;
-  const reason = !items.length ? "Elige al menos un artículo" : on && quote.missing ? `Añade ${cents(quote.missing)} para llegar al mínimo de ${cents(subscriptionConfig.minAfterDiscount * 100)}` : "";
+  const reason = !items.length ? t("pickOne") : on && quote.missing ? t("addMore", { amount: cents(quote.missing), min: cents(subscriptionConfig.minAfterDiscount * 100) }) : "";
   const go = () => {
     if (on) {
       saveDraft({ items, weeks });
@@ -50,8 +55,8 @@ export default function Refill() {
       <div className="pdp-col">
         <div className="pdp-head">
           <div>
-            <h1>Reposición</h1>
-            <p className="pdp-sub">Lo que se gasta en casa, elegido por ti. Una vez o cada pocas semanas.</p>
+            <h1>{t("title")}</h1>
+            <p className="pdp-sub">{t("sub")}</p>
           </div>
         </div>
         <RefillList qty={qty} onChange={setQty} subs={on} soldOut={soldOut} />
@@ -59,11 +64,11 @@ export default function Refill() {
       <div className="pdp-col pdp-panel">
         <div className="pdp-inner" ref={stickyColumn}>
           <fieldset className="refill-mode">
-            <legend>Cómo lo quieres</legend>
+            <legend>{t("how")}</legend>
             <label>
               <input type="radio" name="modo" checked={!on} onChange={() => setSubs(false)} />
               <span>
-                <strong>Compra única</strong>
+                <strong>{t("once")}</strong>
               </span>
               <b>{cents(quote.subtotal)}</b>
             </label>
@@ -71,7 +76,7 @@ export default function Refill() {
               <label>
                 <input type="radio" name="modo" checked={on} onChange={() => setSubs(true)} />
                 <span>
-                  <strong>Suscríbete y ahorra un {subscriptionConfig.discountRate * 100} %</strong>
+                  <strong>{t("subs", { pct: subscriptionConfig.discountRate * 100 })}</strong>
                 </span>
                 <b>{cents(quote.goods)}</b>
               </label>
@@ -80,13 +85,13 @@ export default function Refill() {
               <div className="refill-more">
                 <ul>
                   <li>
-                    <Check size={18} aria-hidden="true" /> Recógelo gratis en la tienda
+                    <Check size={18} aria-hidden="true" /> {t("perk1")}
                   </li>
                   <li>
-                    <Check size={18} aria-hidden="true" /> Salta, pausa o cambia lo que lleva cuando quieras
+                    <Check size={18} aria-hidden="true" /> {t("perk2")}
                   </li>
                   <li>
-                    <Check size={18} aria-hidden="true" /> Sin permanencia: cancelas en dos clics
+                    <Check size={18} aria-hidden="true" /> {t("perk3")}
                   </li>
                 </ul>
                 <WeeksPicker value={weeks} onChange={setWeeks} />
@@ -94,7 +99,7 @@ export default function Refill() {
             )}
           </fieldset>
           <p className="refill-total" aria-live="polite">
-            <span>{on ? "Total por ciclo, IVA incluido" : "Total, IVA incluido"}</span>
+            <span>{on ? t("totalCycle") : t("total")}</span>
             <strong>{cents(total)}</strong>
           </p>
           <button type="button" className={`btn btn-primary btn-lg btn-block add-main ${added ? "is-added" : ""}`} onClick={go} disabled={Boolean(reason)}>
@@ -102,8 +107,8 @@ export default function Refill() {
               <>
                 <span className="add-main-label">
                   {on ? null : added ? <Check size={18} /> : <ShoppingBag size={18} />}
-                  {on ? "Continuar" : added ? "Añadido a la cesta" : "Añadir a la cesta"}
-                  {on && <ArrowRight size={18} />}
+                  {on ? t("continue") : added ? t("added") : t("add")}
+                  {on && <ArrowRight size={18} className="flip-rtl" />}
                 </span>
                 <span className="add-main-price">{cents(total)}</span>
               </>

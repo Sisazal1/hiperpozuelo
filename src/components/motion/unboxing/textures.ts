@@ -54,7 +54,7 @@ export function contactShadow() {
 const PX = 256; // píxeles por unidad de escena
 
 function fontFamily() {
-  return getComputedStyle(document.body).getPropertyValue("--font-display").trim() || "sans-serif";
+  return getComputedStyle(document.body).getPropertyValue("--font-bricolage").trim() || "sans-serif";
 }
 
 /** Cara frontal de la tapa: banda roja con el logo real, la estancia y los pisos en un círculo, y la curva naranja. */

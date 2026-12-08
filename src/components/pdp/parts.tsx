@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, ChevronDown, Check, Minus, Plus, ShoppingBag, Store, Truck } from "lucide-react";
@@ -11,7 +11,10 @@ import { formatEuroPrice } from "@/lib/catalog/pricing";
 import { getAllBundles, calculateBundleTotal } from "@/lib/catalog/bundles";
 import { getAllProducts } from "@/lib/catalog/products";
 import { families } from "@/lib/catalog/families";
-import { FAQ } from "@/lib/faq";
+import { useFaq } from "@/lib/faq";
+import { useTranslations } from "next-intl";
+import { useCatalogT } from "@/i18n/catalog";
+import { usePrice } from "@/i18n/format";
 import PaymentMarks, { methodNames, usePaymentMethods } from "@/components/orders/PaymentMarks";
 import ProductVisual from "@/components/catalog/ProductVisual";
 import { useAddedFeedback } from "@/components/motion/hooks";
@@ -43,15 +46,16 @@ export function stickyColumn(el: HTMLElement | null) {
 }
 
 export function Stepper({ value, onChange, label, min = 1, disabled }: { value: number; onChange: (n: number) => void; label: string; min?: number; disabled?: boolean }) {
+  const t = useTranslations("pdp");
   return (
-    <div className="quantity-control" role="group" aria-label={`Cantidad de ${label}`}>
-      <button type="button" aria-label={`Quitar uno: ${label}`} disabled={disabled || value <= min} onClick={() => onChange(Math.max(min, value - 1))}>
+    <div className="quantity-control" role="group" aria-label={t("qty", { name: label })}>
+      <button type="button" aria-label={t("qtyDown", { name: label })} disabled={disabled || value <= min} onClick={() => onChange(Math.max(min, value - 1))}>
         <Minus size={16} />
       </button>
       <span className="qty-value" aria-live="polite">
         {value}
       </span>
-      <button type="button" aria-label={`Añadir uno: ${label}`} disabled={disabled || value >= paymentRules.maxLineQuantity} onClick={() => onChange(Math.min(paymentRules.maxLineQuantity, value + 1))}>
+      <button type="button" aria-label={t("qtyUp", { name: label })} disabled={disabled || value >= paymentRules.maxLineQuantity} onClick={() => onChange(Math.min(paymentRules.maxLineQuantity, value + 1))}>
         <Plus size={16} />
       </button>
     </div>
@@ -67,6 +71,8 @@ export function PayRow({ total, recurring = false }: { total: number; recurring?
 }
 
 export function ShippingBox() {
+  const t = useTranslations("pdp");
+  const formatEuroPrice = usePrice();
   const { cart, discountCode, hydrated } = useStore();
   const s = cartSummary(cart, discountCode);
   return (
@@ -74,26 +80,26 @@ export function ShippingBox() {
       <p>
         <Truck size={20} aria-hidden="true" />
         <span>
-          <strong>Envío {formatEuroPrice(commerceConfig.standardShippingFee)}</strong>, gratis desde {formatEuroPrice(commerceConfig.freeShippingThreshold)}
+          {t.rich("shipFee", { fee: formatEuroPrice(commerceConfig.standardShippingFee), free: formatEuroPrice(commerceConfig.freeShippingThreshold), b: (c) => <strong>{c}</strong> })}
         </span>
       </p>
       <p>
         <Store size={20} aria-hidden="true" />
         <span>
-          <strong>Recogida gratis</strong> en tienda, Pozuelo de Alarcón
+          {t.rich("pickup", { b: (c) => <strong>{c}</strong> })}
         </span>
       </p>
       {hydrated && cart.length > 0 && (
         <div className="pdp-ship-progress" role="status">
           <span>
-            {s.freeShippingReached ? "Tu cesta ya tiene el envío gratis." : `A tu cesta le faltan ${formatEuroPrice(s.remainingForFreeShipping)} para el envío gratis.`}
+            {s.freeShippingReached ? t("cartFree") : t("cartMissing", { amount: formatEuroPrice(s.remainingForFreeShipping) })}
           </span>
           <i aria-hidden="true">
             <b style={{ transform: `scaleX(${s.freeShippingProgress / 100})` }} />
           </i>
         </div>
       )}
-      <Link href="/envios-y-devoluciones">Zonas, costes y devoluciones</Link>
+      <Link href="/envios-y-devoluciones">{t("zonesLink")}</Link>
     </div>
   );
 }
@@ -111,13 +117,13 @@ export function Accordion({ title, children, open, id }: { title: string; childr
 }
 
 export function ReturnsAccordion() {
+  const t = useTranslations("pdp");
+  const formatEuroPrice = usePrice();
   return (
-    <Accordion title="Envíos y devoluciones">
+    <Accordion title={t("returnsTitle")}>
+      <p>{t("returnsShip", { fee: formatEuroPrice(commerceConfig.standardShippingFee), free: formatEuroPrice(commerceConfig.freeShippingThreshold) })}</p>
       <p>
-        Enviamos a Pozuelo de Alarcón y Aravaca por {formatEuroPrice(commerceConfig.standardShippingFee)}, gratis desde {formatEuroPrice(commerceConfig.freeShippingThreshold)}. Recoger en tienda es gratis.
-      </p>
-      <p>
-        Tienes 14 días naturales para desistir de la compra, con las excepciones que marca la ley. <Link href="/envios-y-devoluciones">Ver las condiciones</Link>
+        {t("returnsText")} <Link href="/envios-y-devoluciones">{t("returnsLink")}</Link>
       </p>
     </Accordion>
   );
@@ -130,6 +136,7 @@ export function ReturnsAccordion() {
  */
 export function BuyBar({ show, visual, name, price, note, children }: { show: boolean; visual: React.ReactNode; name: string; price: number; note?: string; children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
+  const formatEuroPrice = usePrice();
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
   return createPortal(
@@ -152,6 +159,8 @@ export function BuyBar({ show, visual, name, price, note, children }: { show: bo
 
 function RailCard({ href, name, meta, price, visual, onAdd, soldOut }: { href: string; name: string; meta: string; price: number; visual: React.ReactNode; onAdd: () => void; soldOut?: boolean }) {
   const [added, flash] = useAddedFeedback();
+  const t = useTranslations("pdp");
+  const formatEuroPrice = usePrice();
   return (
     <li className="pdp-rail-card">
       <Link href={href} className="pdp-rail-media" tabIndex={-1} aria-hidden="true">
@@ -166,13 +175,13 @@ function RailCard({ href, name, meta, price, visual, onAdd, soldOut }: { href: s
         type="button"
         className={`btn btn-secondary btn-sm ${added ? "is-added" : ""}`}
         disabled={soldOut}
-        aria-label={soldOut ? `${name}: agotado` : `Añadir ${name}`}
+        aria-label={soldOut ? t("soldOutNamed", { name }) : t("addNamed", { name })}
         onClick={() => {
           onAdd();
           flash();
         }}
       >
-        {added ? <Check size={16} /> : <ShoppingBag size={16} />} {soldOut ? "Agotado" : added ? "Añadido" : "Añadir"}
+        {added ? <Check size={16} /> : <ShoppingBag size={16} />} {soldOut ? t("soldOut") : added ? t("added") : t("add")}
       </button>
     </li>
   );
@@ -180,17 +189,19 @@ function RailCard({ href, name, meta, price, visual, onAdd, soldOut }: { href: s
 
 export function CompleteProducts({ products, soldOut }: { products: Product[]; soldOut: string[] }) {
   const { addProduct } = useStore();
+  const t = useTranslations("pdp");
+  const ct = useCatalogT();
   if (!products.length) return null;
   return (
     <section className="pdp-section" aria-labelledby="completa">
-      <h2 id="completa">Completa tu pack</h2>
+      <h2 id="completa">{t("complete")}</h2>
       <ul className="pdp-rail" data-n={Math.min(4, products.length)}>
         {products.slice(0, 4).map((p) => (
           <RailCard
             key={p.id}
             href={`/product/${p.slug}`}
-            name={p.name_es}
-            meta={p.subcategory}
+            name={ct.name(p)}
+            meta={ct.sub(p.subcategory)}
             price={p.proposed_price_eur}
             visual={<ProductVisual categoryId={p.category_id} subcategory={p.subcategory} image={p.image} />}
             onAdd={() => addProduct(p.id)}
@@ -204,20 +215,22 @@ export function CompleteProducts({ products, soldOut }: { products: Product[]; s
 
 export function CompletePacks({ familyId, soldOut }: { familyId: string; soldOut: string[] }) {
   const { addBundle } = useStore();
+  const t = useTranslations("pdp");
+  const ct = useCatalogT();
   const others = families.flatMap((f) => {
     const b = f.id !== familyId ? getAllBundles().find((x) => x.category_id === f.id && x.tier === "small") : undefined;
     return b ? [{ f, b }] : [];
   });
   return (
     <section className="pdp-section" aria-labelledby="completa">
-      <h2 id="completa">Completa tu pack</h2>
+      <h2 id="completa">{t("complete")}</h2>
       <ul className="pdp-rail" data-n={Math.min(4, others.length)}>
         {others.slice(0, 4).map(({ f, b }) => (
           <RailCard
             key={b.id}
             href={`/packs/${f.id}/small`}
-            name={b.name_es}
-            meta={`${b.product_ids.length} artículos`}
+            name={ct.bundle(b)}
+            meta={t("items", { count: b.product_ids.length })}
             price={calculateBundleTotal(b)}
             visual={<Image src={f.image} alt="" fill sizes="(max-width: 700px) 60vw, 25vw" />}
             onAdd={() => addBundle(b.id, b.tier)}
@@ -230,16 +243,18 @@ export function CompletePacks({ familyId, soldOut }: { familyId: string; soldOut
 }
 
 export function FamilyTiles() {
+  const t = useTranslations("pdp");
+  const ct = useCatalogT();
   return (
     <section className="pdp-section" aria-labelledby="familias">
-      <h2 id="familias">Empieza por otra estancia</h2>
+      <h2 id="familias">{t("otherRoom")}</h2>
       <ul className="pdp-families">
         {families.map((f) => (
           <li key={f.id}>
             <Link href={`/packs/${f.id}/medium`}>
               <Image src={f.image} alt="" fill sizes="(max-width: 700px) 50vw, 25vw" />
               <span>
-                Pack {f.label} <ArrowRight size={18} aria-hidden="true" />
+                {t("familyPack", { family: ct.fam(f) })} <ArrowRight size={18} aria-hidden="true" className="flip-rtl" />
               </span>
             </Link>
           </li>
@@ -250,17 +265,19 @@ export function FamilyTiles() {
 }
 
 export function FactsBand() {
+  const t = useTranslations("pdp.facts");
+  const formatEuroPrice = usePrice();
   const facts: [string, string][] = [
-    [String(getAllProducts().length), "artículos para casa"],
-    [String(getAllBundles().length), "packs en tres tamaños"],
-    [formatEuroPrice(commerceConfig.freeShippingThreshold), "y el envío es gratis"],
-    ["0 €", "por recoger en tienda"],
-    ["14 días", "para desistir de la compra"],
+    [String(getAllProducts().length), t("items")],
+    [String(getAllBundles().length), t("packs")],
+    [formatEuroPrice(commerceConfig.freeShippingThreshold), t("free")],
+    [formatEuroPrice(0), t("pickup")],
+    [t("daysN"), t("days")],
   ];
   return (
     <section className="pdp-facts" aria-labelledby="datos">
       <div>
-        <h2 id="datos">Precio claro, cero sorpresas.</h2>
+        <h2 id="datos">{t("title")}</h2>
         <dl>
           {facts.map(([n, t]) => (
             <div key={t}>
@@ -275,16 +292,18 @@ export function FactsBand() {
 }
 
 export function PdpFaq() {
+  const t = useTranslations("pdp");
+  const faq = useFaq();
   return (
     <section className="pdp-section pdp-faq" aria-labelledby="dudas">
       <div>
-        <h2 id="dudas">¿Dudas? Las de siempre, resueltas.</h2>
+        <h2 id="dudas">{t("faqTitle")}</h2>
         <Link className="text-link" href="/faq">
-          Todas las preguntas <ArrowRight size={16} aria-hidden="true" />
+          {t("faqAll")} <ArrowRight size={16} aria-hidden="true" className="flip-rtl" />
         </Link>
       </div>
       <div className="hp-home-faq">
-        {FAQ.filter((f) => f.home).map((f) => (
+        {faq.filter((f) => f.home).map((f) => (
           <Accordion key={f.q} title={f.q}>
             <p>{f.a}</p>
           </Accordion>

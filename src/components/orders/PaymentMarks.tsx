@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { MARK_PATHS } from "./marks";
 
 export type Methods = { online: string[]; wallets: string[]; later: boolean };
@@ -29,7 +30,6 @@ const NAMES: Record<string, string> = {
   paypal: "PayPal",
   klarna: "Klarna",
   link: "Link",
-  cash: "Efectivo",
 };
 
 export function methodNames(m: Methods) {
@@ -40,7 +40,9 @@ export function methodNames(m: Methods) {
   ];
 }
 
-export default function PaymentMarks({ keys, label = "Métodos de pago aceptados" }: { keys: string[]; label?: string }) {
+export default function PaymentMarks({ keys, label }: { keys: string[]; label?: string }) {
+  const t = useTranslations("pay");
+  label ??= t("accepted");
   if (!keys.length) return null;
   return (
     <ul className="pay-marks" aria-label={label}>
@@ -57,7 +59,7 @@ export default function PaymentMarks({ keys, label = "Métodos de pago aceptados
               <path d={MARK_PATHS[k].d} fill={MARK_PATHS[k].fill} />
             </svg>
           ) : (
-            (NAMES[k] ?? k)
+            (k === "cash" ? t("cash") : (NAMES[k] ?? k))
           )}
         </li>
       ))}

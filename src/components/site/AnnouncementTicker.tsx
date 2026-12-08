@@ -2,18 +2,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { commerceConfig } from "@/config/commerce";
+import { useTranslations } from "next-intl";
+import { usePrice } from "@/i18n/format";
 export default function AnnouncementTicker() {
+  const t = useTranslations("ticker");
+  const price = usePrice();
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [index, setIndex] = useState(0);
   const messages = useMemo(
     () => [
-      `Envío gratis desde ${commerceConfig.freeShippingThreshold} €`,
-      `Recogida en tienda gratis`,
-      `Compra sin cuenta`,
-      ...(commerceConfig.welcomeDiscountRate > 0 ? ["−10% en tu primera compra"] : []),
+      t("free", { free: price(commerceConfig.freeShippingThreshold) }),
+      t("pickup"),
+      t("noAccount"),
+      ...(commerceConfig.welcomeDiscountRate > 0 ? [t("welcome")] : []),
     ],
-    [],
+    [t, price],
   );
   useEffect(() => {
     const m = matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,7 +40,7 @@ export default function AnnouncementTicker() {
   return (
     <section
       className={`announcement-ticker ${paused ? "is-paused" : ""} ${reduced ? "is-reduced" : ""}`}
-      aria-label="Anuncios de Hiper Pozuelo"
+      aria-label={t("label")}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -61,7 +65,7 @@ export default function AnnouncementTicker() {
         aria-pressed={paused}
       >
         {paused ? <Play size={14} /> : <Pause size={14} />}
-        <span>{paused ? "Reanudar" : "Pausar"}</span>
+        <span>{paused ? t("resume") : t("pause")}</span>
       </button>
     </section>
   );

@@ -1,23 +1,25 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 export default function CookieBanner() {
+  const t = useTranslations("cookies");
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     setVisible(localStorage.getItem("hp-cookies-ack") !== "1");
   }, []);
   if (!visible) return null;
   return (
-    <aside className="cookie-banner" role="region" aria-label="Información de almacenamiento">
-      <p>Solo guardamos en tu navegador lo necesario para la cesta, los favoritos y tus pedidos. Sin rastreo.</p>
-      <Link href="/cookies">Más información</Link>
+    <aside className="cookie-banner" role="region" aria-label={t("label")}>
+      <p>{t("text")}</p>
+      <Link href="/cookies">{t("more")}</Link>
       <button
         onClick={() => {
           localStorage.setItem("hp-cookies-ack", "1");
           setVisible(false);
         }}
       >
-        Entendido
+        {t("ok")}
       </button>
     </aside>
   );

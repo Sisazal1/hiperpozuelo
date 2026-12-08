@@ -1,7 +1,12 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState, type ReactNode } from "react";
-import { pointsLabel } from "@/config/points";
+import { useTranslations } from "next-intl";
+import { localizePath, type Locale } from "@/i18n/locales";
+import { useLocale } from "next-intl";
+
+/** Los errores del servidor llegan en español: se traducen por su texto exacto. */
+const ERR: Record<string, string> = {"La contraseña debe tener al menos 10 caracteres.": "pwLen", "Usa una contraseña distinta de tu email.": "pwEmail", "Demasiados intentos. Espera 15 minutos.": "tooMany", "Entra en tu cuenta para continuar.": "signInFirst", "Revisa el email.": "email", "Acepta las condiciones para crear la cuenta.": "terms", "No hemos podido crear la cuenta con esos datos. Si ya tienes una, entra con tu contraseña.": "noCreate", "Este pedido no se puede vincular.": "noLink", "Email o contraseña incorrectos.": "badLogin", "La contraseña actual no es correcta.": "badCurrent", "Ya hay una cuenta con ese email. Entra con tu contraseña.": "exists", "No encontramos ese pedido. Revisa el código y el email o teléfono con el que compraste.": "notFound", "Este pedido no se puede añadir a tu cuenta.": "noAdd", "Escribe un teléfono español de 9 cifras.": "phone", "Escribe calle, número y piso.": "line", "De momento repartimos en Pozuelo de Alarcón y Aravaca.": "area", "Puedes guardar hasta 5 direcciones.": "max5", "La contraseña no es correcta.": "badPw", "Las cuentas no están disponibles ahora mismo.": "down", "Petición no válida.": "generic", "No existe.": "generic", "No se ha podido completar. Vuelve a intentarlo.": "generic", "No hay conexión. Vuelve a intentarlo.": "offline"};
 import { accountPost, afterLogin, hasAccountFlag, setAccountFlag } from "@/lib/account-client";
 
 /** Formulario de cuenta: un solo envío a la vez, error junto al botón y recarga al guardar. */
@@ -24,6 +29,7 @@ export function AccForm({
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const t = useTranslations("acc");
   return (
     <form
       className="acc-form"
@@ -38,7 +44,7 @@ export function AccForm({
         setError("");
         const r = await accountPost(action, body);
         if (r.error) {
-          setError(r.error);
+          setError(ERR[r.error] ? t(`err.${ERR[r.error]}` as "err.generic") : t("err.generic"));
           setBusy(false);
           return;
         }
@@ -52,10 +58,17 @@ export function AccForm({
         </p>
       )}
       <button className={`btn btn-${tone}`} disabled={busy} aria-busy={busy}>
-        {busy ? "Un momento…" : submit}
+        {busy ? t("busy") : submit}
       </button>
     </form>
   );
+}
+
+function useAcc() {
+  const t = useTranslations("acc");
+  const locale = useLocale() as Locale;
+  const go = (p: string) => location.assign(localizePath(p, locale));
+  return { t, go, pw: { ...PASSWORD, hint: t("pwHint") } };
 }
 
 export function Field({ name, label, hint, ...props }: { name: string; label: string; hint?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
@@ -69,41 +82,42 @@ export function Field({ name, label, hint, ...props }: { name: string; label: st
   );
 }
 
-const PASSWORD = { type: "password", minLength: 10, maxLength: 128, required: true, autoComplete: "new-password", hint: "Al menos 10 caracteres." } as const;
+const PASSWORD = { type: "password", minLength: 10, maxLength: 128, required: true, autoComplete: "new-password" } as const;
 
 export function Consents({ prefix = "" }: { prefix?: string }) {
+  const t = useTranslations("acc");
   return (
     <>
       <label className="acc-check">
         <input type="checkbox" name="terms" required id={`${prefix}terms`} />
-        <span>Acepto las condiciones y he leído la política de privacidad.</span>
+        <span>{t("terms")}</span>
       </label>
       <p className="acc-legal">
-        <Link href="/condiciones">Condiciones</Link> · <Link href="/privacidad">Privacidad</Link>
+        <Link href="/condiciones">{t("conditions")}</Link> · <Link href="/privacidad">{t("privacy")}</Link>
       </p>
       <label className="acc-check">
         <input type="checkbox" name="marketing" id={`${prefix}marketing`} />
-        <span>Quiero recibir ofertas y novedades. Opcional.</span>
+        <span>{t("marketingOpt")}</span>
       </label>
     </>
   );
 }
 
-const enter = async () => {
-  await afterLogin();
-  location.assign("/account");
-};
-
 export function SignIn({ google }: { google: boolean }) {
+  const { t, go } = useAcc();
+  const enter = async () => {
+    await afterLogin();
+    go("/account");
+  };
   return (
     <>
-      <AccForm action="login" submit="Entrar" tone="ink" onDone={enter}>
-        <Field name="email" label="Email" type="email" autoComplete="username" required />
-        <Field name="password" label="Contraseña" type="password" autoComplete="current-password" required maxLength={128} />
+      <AccForm action="login" submit={t("signIn")} tone="ink" onDone={enter}>
+        <Field name="email" label={t("email")} type="email" autoComplete="username" required />
+        <Field name="password" label={t("password")} type="password" autoComplete="current-password" required maxLength={128} />
       </AccForm>
       {google && (
         <a className="btn btn-secondary" href="/api/google/start">
-          Continuar con Google
+          {t("google")}
         </a>
       )}
     </>
@@ -111,10 +125,15 @@ export function SignIn({ google }: { google: boolean }) {
 }
 
 export function SignUp() {
+  const { t, go, pw } = useAcc();
+  const enter = async () => {
+    await afterLogin();
+    go("/account");
+  };
   return (
-    <AccForm action="register" submit="Crear cuenta" tone="secondary" onDone={enter}>
-      <Field name="email" id="alta-email" label="Email" type="email" autoComplete="email" required />
-      <Field name="password" id="alta-password" label="Contraseña" {...PASSWORD} />
+    <AccForm action="register" submit={t("signUp")} tone="secondary" onDone={enter}>
+      <Field name="email" id="alta-email" label={t("email")} type="email" autoComplete="email" required />
+      <Field name="password" id="alta-password" label={t("password")} {...pw} />
       <Consents prefix="alta-" />
     </AccForm>
   );
@@ -122,19 +141,24 @@ export function SignUp() {
 
 /** Después de comprar como invitado: solo pide contraseña y vincula ese pedido. */
 export function ClaimOrder({ token, email, points = 0 }: { token: string; email?: string | null; points?: number }) {
+  const { t, go, pw } = useAcc();
+  const enter = async () => {
+    await afterLogin();
+    go("/account");
+  };
   return (
     <section className="acc-claim" aria-labelledby="claim-t">
       <div>
-        <h2 id="claim-t">Crea tu cuenta con este email</h2>
+        <h2 id="claim-t">{t("claimTitle")}</h2>
         <p>
-          {email ? `${email}. ` : ""}Opcional: sigue tu pedido sin buscar el código{points ? <> y suma <strong>{pointsLabel(points)}</strong></> : null}.
+          {email ? `${email}. ` : ""}{points ? t.rich("claimTextPts", { n: points, b: (c) => <strong>{c}</strong> }) : t("claimText")}
         </p>
         <p>
-          ¿Ya tienes cuenta? <Link href={`/account?pedido=${token}`}>Entra y añade este pedido</Link>.
+          {t("haveAccount")} <Link href={`/account?pedido=${token}`}>{t("signInAdd")}</Link>
         </p>
       </div>
-      <AccForm action="claim" submit="Crear cuenta" tone="secondary" extra={{ token }} onDone={enter}>
-        <Field name="password" id="claim-password" label="Contraseña" {...PASSWORD} />
+      <AccForm action="claim" submit={t("signUp")} tone="secondary" extra={{ token }} onDone={enter}>
+        <Field name="password" id="claim-password" label={t("password")} {...pw} />
         <Consents prefix="claim-" />
       </AccForm>
     </section>
@@ -142,94 +166,103 @@ export function ClaimOrder({ token, email, points = 0 }: { token: string; email?
 }
 
 export function LinkToken({ token }: { token: string }) {
+  const t = useTranslations("acc");
   return (
-    <AccForm action="link-token" submit="Añadir a mi cuenta" tone="secondary" extra={{ token }} />
+    <AccForm action="link-token" submit={t("addToAccount")} tone="secondary" extra={{ token }} />
   );
 }
 
 export function LinkOrder() {
+  const t = useTranslations("acc");
   return (
-    <AccForm action="link" submit="Añadir pedido" tone="secondary">
-      <Field name="code" label="Código de pedido" placeholder="HP-XXXXXX" autoComplete="off" required />
-      <Field name="contact" label="Email o teléfono de la compra" autoComplete="off" required />
+    <AccForm action="link" submit={t("addOrder")} tone="secondary">
+      <Field name="code" label={t("orderCode")} placeholder="HP-XXXXXX" autoComplete="off" required />
+      <Field name="contact" label={t("orderContact")} autoComplete="off" required />
     </AccForm>
   );
 }
 
-const leave = async () => {
-  setAccountFlag(false);
-  location.assign("/account");
-};
+function useLeave() {
+  const { t, go } = useAcc();
+  return { t, leave: async () => { setAccountFlag(false); go("/account"); } };
+}
 export function SignOut() {
-  return <AccForm action="logout" submit="Cerrar sesión" tone="secondary" onDone={leave} />;
+  const { t, leave } = useLeave();
+  return <AccForm action="logout" submit={t("signOut")} tone="secondary" onDone={leave} />;
 }
 export function SignOutAll() {
-  return <AccForm action="logout-all" submit="Cerrar sesión en todos los dispositivos" tone="secondary" onDone={leave} />;
+  const { t, leave } = useLeave();
+  return <AccForm action="logout-all" submit={t("signOutAll")} tone="secondary" onDone={leave} />;
 }
 
 export function Profile({ name, phone, marketing }: { name: string | null; phone: string | null; marketing: boolean }) {
+  const t = useTranslations("acc");
   return (
-    <AccForm action="profile" submit="Guardar datos" tone="secondary">
-      <Field name="name" label="Nombre" defaultValue={name ?? ""} autoComplete="name" maxLength={80} />
-      <Field name="phone" label="Teléfono" defaultValue={phone ?? ""} type="tel" inputMode="tel" autoComplete="tel" />
+    <AccForm action="profile" submit={t("saveData")} tone="secondary">
+      <Field name="name" label={t("name")} defaultValue={name ?? ""} autoComplete="name" maxLength={80} />
+      <Field name="phone" label={t("phone")} defaultValue={phone ?? ""} type="tel" inputMode="tel" autoComplete="tel" />
       <label className="acc-check">
         <input type="checkbox" name="marketing" defaultChecked={marketing} />
-        <span>Quiero recibir ofertas y novedades.</span>
+        <span>{t("marketing")}</span>
       </label>
     </AccForm>
   );
 }
 
 export function Password({ has }: { has: boolean }) {
+  const { t, pw } = useAcc();
   return (
-    <AccForm action="password" submit="Cambiar contraseña" tone="secondary">
-      {has && <Field name="current" label="Contraseña actual" type="password" autoComplete="current-password" required maxLength={128} />}
-      <Field name="next" label="Contraseña nueva" {...PASSWORD} hint="Al menos 10 caracteres. Cierra la sesión en los demás dispositivos." />
+    <AccForm action="password" submit={t("changePw")} tone="secondary">
+      {has && <Field name="current" label={t("currentPw")} type="password" autoComplete="current-password" required maxLength={128} />}
+      <Field name="next" label={t("newPw")} {...pw} hint={t("newPwHint")} />
     </AccForm>
   );
 }
 
 export function NewAddress() {
+  const t = useTranslations("acc");
   return (
-    <AccForm action="address-add" submit="Guardar dirección" tone="secondary">
-      <Field name="postalCode" label="Código postal" inputMode="numeric" autoComplete="postal-code" required maxLength={5} />
-      <Field name="line" label="Calle, número y piso" autoComplete="street-address" required />
-      <Field name="note" label="Indicaciones (opcional)" />
+    <AccForm action="address-add" submit={t("saveAddress")} tone="secondary">
+      <Field name="postalCode" label={t("postalCode")} inputMode="numeric" autoComplete="postal-code" required maxLength={5} />
+      <Field name="line" label={t("line")} autoComplete="street-address" required />
+      <Field name="note" label={t("note")} />
     </AccForm>
   );
 }
 export function RemoveAddress({ id, label }: { id: number; label: string }) {
   const [busy, setBusy] = useState(false);
+  const t = useTranslations("acc");
   return (
     <button
       type="button"
       className="acc-link"
       disabled={busy}
-      aria-label={`Eliminar ${label}`}
+      aria-label={t("removeLabel", { label })}
       onClick={async () => {
         setBusy(true);
         await accountPost("address-remove", { id });
         location.reload();
       }}
     >
-      Eliminar
+      {t("remove")}
     </button>
   );
 }
 
 export function DeleteAccount({ has }: { has: boolean }) {
+  const { t, go } = useAcc();
   return (
     <AccForm
       action="delete"
-      submit="Eliminar mi cuenta"
+      submit={t("deleteMine")}
       tone="secondary"
-      confirm="Vas a eliminar tu cuenta. No se puede deshacer. ¿Continuar?"
+      confirm={t("deleteConfirm")}
       onDone={async () => {
         setAccountFlag(false);
-        location.assign("/account?eliminada=1");
+        go("/account?eliminada=1");
       }}
     >
-      {has && <Field name="password" id="del-password" label="Tu contraseña" type="password" autoComplete="current-password" required maxLength={128} />}
+      {has && <Field name="password" id="del-password" label={t("yourPw")} type="password" autoComplete="current-password" required maxLength={128} />}
     </AccForm>
   );
 }

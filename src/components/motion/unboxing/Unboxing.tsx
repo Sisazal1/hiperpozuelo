@@ -7,6 +7,7 @@ import { useMotionValueEvent } from "motion/react";
 import type { UnboxItem } from "./UnboxingScene";
 import { useCanAnimate, useNear, useScrollProgress } from "./useScrollProgress";
 import { PHASE } from "./easing";
+import { useTranslations } from "next-intl";
 import "./unboxing.css";
 
 // three.js solo se descarga aquí, en diferido y a un viewport de distancia.
@@ -29,6 +30,7 @@ type Props = {
  * La lista de productos existe siempre en el HTML; el canvas es decorativo (aria-hidden).
  */
 export default function Unboxing({ items, floors, word, title, total, tagline, photo, onAdd }: Props) {
+  const t = useTranslations("unbox");
   const section = useRef<HTMLElement>(null);
   const labels = useRef<(HTMLLIElement | null)[]>([]);
   const progress = useScrollProgress(section);
@@ -61,11 +63,11 @@ export default function Unboxing({ items, floors, word, title, total, tagline, p
         </ul>
         <div className="unbox-end" data-show={showEnd || undefined} inert={!showEnd}>
           <p className="unbox-total">
-            <span>Total del pack</span> <b>{total}</b>
+            <span>{t("total")}</span> <b>{total}</b>
           </p>
           <p className="unbox-tagline">{tagline}</p>
           <button type="button" className="btn btn-primary btn-lg" onClick={onAdd}>
-            <ShoppingBag size={18} aria-hidden="true" /> Añadir pack · {total}
+            <ShoppingBag size={18} aria-hidden="true" /> {t("add", { total })}
           </button>
         </div>
       </div>
