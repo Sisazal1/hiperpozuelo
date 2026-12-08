@@ -81,7 +81,7 @@
   font-variant-numeric: tabular-nums;
 }
 .rv-dist li > span:last-child {
-  text-align: right;
+  text-align: end;
 }
 .rv-dist i {
   display: block;
@@ -94,7 +94,7 @@
   display: block;
   height: 100%;
   background: var(--hp-ink);
-  transform-origin: left;
+  transform-origin: var(--start);
 }
 .rv .rv-how {
   padding-top: 16px;

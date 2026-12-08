@@ -154,8 +154,8 @@
 .room-section {
   max-width: none;
   background: #fff;
-  padding-left: max(24px, calc((100vw - 1200px) / 2));
-  padding-right: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-start: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-end: max(24px, calc((100vw - 1200px) / 2));
 }
 .room-grid {
   display: grid;
@@ -233,8 +233,8 @@
 .comparison-section {
   max-width: none;
   background: var(--color-bg);
-  padding-left: max(24px, calc((100vw - 1200px) / 2));
-  padding-right: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-start: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-end: max(24px, calc((100vw - 1200px) / 2));
 }
 .comparison-table-wrap {
   overflow-x: auto;
@@ -251,7 +251,7 @@
 .comparison-table th,
 .comparison-table td {
   padding: 18px 16px;
-  text-align: left;
+  text-align: start;
   border-bottom: 1px solid var(--color-line);
   font-size: 15px;
 }
@@ -311,7 +311,7 @@
   line-height: 1.45;
 }
 .bento-card > svg {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--color-red);
 }
 .bento-icon {
@@ -340,8 +340,8 @@
 .product-selection {
   max-width: none;
   background: #fff;
-  padding-left: max(24px, calc((100vw - 1200px) / 2));
-  padding-right: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-start: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-end: max(24px, calc((100vw - 1200px) / 2));
 }
 .text-link {
   display: flex;
@@ -381,7 +381,7 @@
 }
 .home-favorite {
   position: absolute;
-  right: 18px;
+  inset-inline-end: 18px;
   top: 18px;
   display: grid;
   place-items: center;
@@ -432,8 +432,8 @@
 .how-section {
   max-width: none;
   background: #f5eadf;
-  padding-left: max(24px, calc((100vw - 1200px) / 2));
-  padding-right: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-start: max(24px, calc((100vw - 1200px) / 2));
+  padding-inline-end: max(24px, calc((100vw - 1200px) / 2));
 }
 .how-grid {
   display: grid;
@@ -585,8 +585,8 @@
   .comparison-section,
   .product-selection,
   .how-section {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline-start: 16px;
+    padding-inline-end: 16px;
   }
   .room-grid {
     display: flex;

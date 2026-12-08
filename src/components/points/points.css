@@ -50,7 +50,7 @@
   display: block;
   height: 100%;
   background: var(--hp-ink);
-  transform-origin: left;
+  transform-origin: var(--start);
 }
 .pts-history {
   width: 100%;
@@ -61,7 +61,7 @@
 .pts-history td {
   padding: 12px 12px 12px 0;
   border-bottom: 1px solid var(--hp-line);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 .pts-history th {
@@ -69,8 +69,8 @@
 }
 .pts-history td:last-child,
 .pts-history th:last-child {
-  padding-right: 0;
-  text-align: right;
+  padding-inline-end: 0;
+  text-align: end;
   white-space: nowrap;
 }
 .pts-history small {

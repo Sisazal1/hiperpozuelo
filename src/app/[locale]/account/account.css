@@ -194,7 +194,7 @@
   padding: 24px;
   border-radius: 16px;
   background: var(--hp-sage);
-  text-align: left;
+  text-align: start;
 }
 .acc-claim p {
   margin: 0 0 12px;
@@ -236,7 +236,7 @@
 .acc-legal,
 .acc-claim .acc-legal {
   margin: -8px 0 0;
-  padding-left: 34px;
+  padding-inline-start: 34px;
 }
 .acc-legal a {
   display: inline-flex;

@@ -18,7 +18,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: 0 24px 60px rgba(23, 23, 23, 0.22);
-  text-align: left;
+  text-align: start;
   animation: welcome-rise 0.26s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 .welcome-card h2 {
@@ -38,7 +38,7 @@
 .welcome-close {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
   display: grid;
   place-items: center;
   width: 36px;

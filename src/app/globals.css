@@ -31,6 +31,23 @@
   --duration-base: 200ms;
   --duration-slow: 250ms;
 }
+/* Fuentes por idioma (src/app/fonts.ts): Bricolage solo cubre el alfabeto latino. */
+body {
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-inter);
+}
+html[lang="ru"] body {
+  --font-display: var(--font-intertight-cyr), var(--font-inter);
+  --font-sans: var(--font-inter), var(--font-inter-cyr);
+}
+html[lang="ar"] body {
+  --font-display: var(--font-kufi), var(--font-inter);
+  --font-sans: var(--font-noto-ar), var(--font-inter);
+}
+html[lang="zh"] body {
+  --font-display: var(--font-inter), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-sans: var(--font-inter), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
 body {
   background: var(--color-bg);
   color: var(--color-ink);
@@ -285,7 +302,7 @@ h3,
 .sg-media .sg-icon {
   position: absolute;
   top: var(--space-3);
-  right: var(--space-3);
+  inset-inline-end: var(--space-3);
 }
 .sg-card-body {
   display: grid;
@@ -384,11 +401,11 @@ h3,
 .sg-modal-close {
   position: absolute;
   top: var(--space-3);
-  right: var(--space-3);
+  inset-inline-end: var(--space-3);
 }
 .sg-toast {
   position: fixed;
-  right: var(--space-4);
+  inset-inline-end: var(--space-4);
   bottom: var(--space-4);
   z-index: 90;
   display: flex;
@@ -466,8 +483,8 @@ h3,
     flex: 1;
   }
   .sg-toast {
-    left: var(--space-4);
-    right: var(--space-4);
+    inset-inline-start: var(--space-4);
+    inset-inline-end: var(--space-4);
     justify-content: center;
   }
 }
@@ -494,7 +511,7 @@ h3,
 }
 .cookie-banner {
   position: fixed;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: 16px;
   z-index: 120;
   display: grid;
@@ -876,7 +893,7 @@ small {
   padding: 0 30px;
 }
 .announcement a span {
-  margin-left: 60px;
+  margin-inline-start: 60px;
   opacity: 0.7;
 }
 .announcement:hover .announcement-track {
@@ -974,7 +991,7 @@ small {
 .cart-action b {
   position: absolute;
   top: -8px;
-  right: -8px;
+  inset-inline-end: -8px;
   display: grid;
   place-items: center;
   width: 17px;
@@ -1013,8 +1030,8 @@ small {
 }
 .mega-menu {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   top: 130px;
   background: #fff;
   border-bottom: 1px solid var(--line);
@@ -1050,11 +1067,11 @@ small {
 }
 .mega-grid a:hover {
   color: var(--brand-red);
-  padding-left: 16px;
+  padding-inline-start: 16px;
 }
 .popover {
   position: absolute;
-  right: 28px;
+  inset-inline-end: 28px;
   top: 70px;
   background: #fff;
   border: 1px solid var(--line);
@@ -1070,7 +1087,7 @@ small {
   display: block;
   width: 100%;
   padding: 10px 0;
-  text-align: left;
+  text-align: start;
   border: 0;
   background: none;
   cursor: pointer;
@@ -1136,7 +1153,7 @@ small {
   background: none;
   font: inherit;
   font-weight: 700;
-  text-align: left;
+  text-align: start;
 }
 .drawer-categories {
   display: grid;
@@ -1206,8 +1223,8 @@ small {
     display: flex;
     position: absolute;
     top: 68px;
-    left: 18px;
-    right: 18px;
+    inset-inline-start: 18px;
+    inset-inline-end: 18px;
     background: #fff;
     z-index: 3;
   }
@@ -1218,7 +1235,7 @@ small {
     padding: 0 18px;
   }
   .announcement a span {
-    margin-left: 36px;
+    margin-inline-start: 36px;
   }
 }
 .logo-wrap {
@@ -1288,7 +1305,7 @@ small {
 .nav-count {
   position: absolute;
   top: -8px;
-  right: -9px;
+  inset-inline-end: -9px;
   display: grid;
   place-items: center;
   width: 17px;
@@ -1304,8 +1321,8 @@ small {
 .search-results {
   position: absolute;
   top: 50px;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   background: white;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
@@ -1534,16 +1551,16 @@ small {
   align-items: center;
   padding: 15px 14px;
   border: 0;
-  border-left: 2px solid transparent;
+  border-inline-start: 2px solid transparent;
   background: transparent;
   color: #666;
-  text-align: left;
+  text-align: start;
   font: inherit;
   cursor: pointer;
 }
 .pack-selector button:hover,
 .pack-selector button.selected {
-  border-left-color: var(--brand-red);
+  border-inline-start-color: var(--brand-red);
   background: #fff;
   color: var(--ink);
   font-weight: 700;
@@ -1605,7 +1622,7 @@ small {
 }
 .pack-featured-label {
   position: absolute;
-  right: 16px;
+  inset-inline-end: 16px;
   top: 16px;
   color: var(--brand-red);
   font-size: 0.68rem;
@@ -1634,7 +1651,7 @@ small {
   border: 0;
   background: none;
   padding: 18px 0 0;
-  text-align: left;
+  text-align: start;
   color: var(--brand-red);
   font: inherit;
   font-weight: 700;
@@ -1645,7 +1662,7 @@ small {
   transition: transform 0.2s;
 }
 .tier-link:hover span {
-  transform: translateX(4px);
+  transform: translateX(calc(4px * var(--dir)));
 }
 .pack-cta {
   grid-column: 2;
@@ -1695,7 +1712,7 @@ small {
   }
   .pack-selector button {
     flex: 0 0 auto;
-    border-left: 0;
+    border-inline-start: 0;
     border-bottom: 2px solid transparent;
     padding: 12px 13px;
     font-size: 0.88rem;
@@ -1778,7 +1795,7 @@ small {
 }
 .favorite-button {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 12px;
   width: 36px;
   height: 36px;
@@ -1845,8 +1862,8 @@ small {
 .complementary-section {
   background: var(--neutral-50);
   max-width: none;
-  padding-left: max(32px, calc((100vw - 1216px) / 2));
-  padding-right: max(32px, calc((100vw - 1216px) / 2));
+  padding-inline-start: max(32px, calc((100vw - 1216px) / 2));
+  padding-inline-end: max(32px, calc((100vw - 1216px) / 2));
 }
 .complementary-section .product-grid {
   max-width: 1280px;
@@ -1856,7 +1873,7 @@ small {
   max-width: 1280px;
   margin: 0 auto 22px;
   padding: 14px 16px;
-  border-left: 3px solid var(--brand-red);
+  border-inline-start: 3px solid var(--brand-red);
   background: #fff;
   display: flex;
   gap: 12px;
@@ -1918,7 +1935,7 @@ small {
   .favorite-button {
     width: 32px;
     height: 32px;
-    right: 8px;
+    inset-inline-end: 8px;
     top: 8px;
   }
   .recommendation-note {
@@ -1930,8 +1947,8 @@ small {
     margin-top: 5px;
   }
   .complementary-section {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline-start: 20px;
+    padding-inline-end: 20px;
   }
   .complementary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2118,8 +2135,8 @@ small {
   content: "";
   position: absolute;
   top: 16px;
-  left: 10%;
-  right: 10%;
+  inset-inline-start: 10%;
+  inset-inline-end: 10%;
   height: 2px;
   background: var(--line);
   z-index: 0;
@@ -2194,7 +2211,7 @@ small {
 .payment-option {
   border: 1px solid var(--line);
   background: #fff;
-  text-align: left;
+  text-align: start;
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -2251,7 +2268,7 @@ small {
   gap: 12px;
 }
 .payment-option svg {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--brand-red);
 }
 .payment-mark {
@@ -2314,7 +2331,7 @@ small {
 .confirmation-card {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  text-align: left;
+  text-align: start;
   background: #fff;
   border: 1px solid var(--line);
   margin: 35px 0;
@@ -2373,8 +2390,8 @@ small {
     margin: 24px 14px 18px;
   }
   .checkout-stepper:before {
-    left: 7%;
-    right: 7%;
+    inset-inline-start: 7%;
+    inset-inline-end: 7%;
     top: 15px;
   }
   .checkout-step span {
@@ -2448,7 +2465,7 @@ small {
 .account-welcome {
   padding: 30px;
   background: var(--neutral-50);
-  border-left: 3px solid var(--brand-red);
+  border-inline-start: 3px solid var(--brand-red);
 }
 .account-welcome h1 {
   font-size: clamp(2rem, 4vw, 3.8rem);
@@ -2560,7 +2577,7 @@ small {
 .auth-page > .commerce-logo {
   position: absolute;
   top: 30px;
-  left: 30px;
+  inset-inline-start: 30px;
 }
 .auth-card {
   width: min(470px, 100%);
@@ -2666,7 +2683,7 @@ small {
   }
   .auth-page > .commerce-logo {
     top: 24px;
-    left: 20px;
+    inset-inline-start: 20px;
   }
   .auth-card {
     padding: 24px;
@@ -2693,7 +2710,7 @@ small {
   margin: 26px 0;
   padding: 13px 15px;
   background: #fff3f4;
-  border-left: 3px solid var(--brand-red);
+  border-inline-start: 3px solid var(--brand-red);
   color: var(--brand-red);
   font-size: 0.78rem;
 }
@@ -2998,7 +3015,7 @@ small {
 .dev-notice {
   margin: 18px 0 22px;
   padding: 12px 14px;
-  border-left: 3px solid var(--brand-red);
+  border-inline-start: 3px solid var(--brand-red);
   background: var(--neutral-50);
   font-size: 0.8rem;
 }
@@ -3310,7 +3327,7 @@ small {
   max-width: 620px;
 }
 .pack-total {
-  text-align: right;
+  text-align: end;
   color: var(--brand-red);
   font-size: 1.5rem;
   white-space: nowrap;
@@ -3328,7 +3345,7 @@ small {
 }
 .pack-size-tabs button {
   padding: 15px;
-  text-align: left;
+  text-align: start;
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink);
@@ -3416,7 +3433,7 @@ small {
     display: block;
   }
   .pack-total {
-    text-align: left;
+    text-align: start;
     margin-top: 24px;
   }
   .pack-size-tabs {
@@ -3469,7 +3486,7 @@ small {
 .selection-summary {
   margin-top: 24px;
   padding: 14px;
-  border-left: 3px solid var(--brand-red);
+  border-inline-start: 3px solid var(--brand-red);
   background: var(--neutral-50);
   font-size: 0.78rem;
 }
@@ -3502,7 +3519,7 @@ small {
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
-  text-align: left;
+  text-align: start;
 }
 .cart-line-price span {
   color: var(--muted);
@@ -3524,7 +3541,7 @@ small {
     min-height: 44px;
   }
   .remove-button {
-    margin-right: 6px;
+    margin-inline-end: 6px;
   }
 }
 .pack-add-button {
@@ -3636,8 +3653,8 @@ small {
   .nav-search-wrap.mobile-search-open {
     position: absolute;
     top: 68px;
-    left: 18px;
-    right: 18px;
+    inset-inline-start: 18px;
+    inset-inline-end: 18px;
     background: #fff;
     z-index: 3;
   }
@@ -3739,7 +3756,7 @@ small {
 .pack-family-card {
   display: grid;
   gap: 8px;
-  text-align: left;
+  text-align: start;
   border: 1px solid var(--line);
   background: #fff;
   padding: 0 0 14px;
@@ -3868,7 +3885,7 @@ small {
   min-height: 62px;
   border: 1px solid var(--line);
   background: #fff;
-  text-align: left;
+  text-align: start;
   padding: 10px;
   font: inherit;
   font-weight: 700;
@@ -4032,7 +4049,7 @@ small {
 }
 .skip-link {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: -48px;
   z-index: 100;
   background: var(--ink);
@@ -4047,8 +4064,8 @@ small {
   position: absolute;
   z-index: 30;
   top: 130px;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   background: #fff;
   border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
@@ -4148,7 +4165,7 @@ small {
 }
 .checkout-line ul {
   margin: 8px 0 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   color: var(--muted);
   font-size: 0.78rem;
 }
@@ -4165,7 +4182,7 @@ small {
 }
 .confirmation-items {
   margin: 30px 0;
-  text-align: left;
+  text-align: start;
   border-top: 1px solid var(--line);
 }
 .confirmation-items h2 {
@@ -4175,7 +4192,7 @@ small {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 10px;
-  text-align: left;
+  text-align: start;
   border-top: 1px solid var(--line);
   padding: 22px 0;
   margin-bottom: 26px;
@@ -4253,7 +4270,7 @@ small {
 .catalog-card .favorite-button {
   position: absolute;
   top: 12px;
-  right: 12px;
+  inset-inline-end: 12px;
 }
 .catalog-image {
   position: relative;
@@ -4327,7 +4344,7 @@ small {
   text-decoration: none;
 }
 .hero-featured-grid a:nth-child(odd) {
-  border-right: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
 }
 .hero-featured-grid a:hover {
   color: var(--brand-red);
@@ -4346,7 +4363,7 @@ small {
 .guest-banner {
   margin-bottom: 20px;
   padding: 14px 16px;
-  border-left: 3px solid var(--brand-red);
+  border-inline-start: 3px solid var(--brand-red);
   background: #fff5f6;
   font-size: 0.82rem;
   font-weight: 700;
@@ -4382,7 +4399,7 @@ small {
   accent-color: var(--brand-red);
 }
 .payment-option svg {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--brand-red);
 }
 .payment-mark {
@@ -4439,7 +4456,7 @@ small {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 .commerce-page .summary-cta {
   min-height: 44px;
@@ -4465,7 +4482,7 @@ small {
     grid-template-columns: 1fr;
   }
   .hero-featured-grid a:nth-child(odd) {
-    border-right: 0;
+    border-inline-end: 0;
   }
   .payment-list {
     grid-template-columns: 1fr;
@@ -4479,8 +4496,8 @@ small {
   .product-page .detail-actions {
     position: fixed;
     bottom: 0;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     z-index: 40;
     display: flex;
     gap: 10px;
@@ -4650,14 +4667,14 @@ small {
 }
 .category-mega a:hover span,
 .category-mega a:focus span {
-  transform: translateX(4px);
+  transform: translateX(calc(4px * var(--dir)));
 }
 .pack-tier-selector a {
   flex: 1;
   min-height: 62px;
   border: 1px solid var(--line);
   background: #fff;
-  text-align: left;
+  text-align: start;
   padding: 10px;
   font: inherit;
   font-weight: 700;
@@ -4703,7 +4720,7 @@ small {
 }
 .packs-family-overview-card .btn {
   white-space: normal;
-  text-align: left;
+  text-align: start;
 }
 @media (max-width: 800px) {
   .packs-overview-hero {
@@ -5036,7 +5053,7 @@ small {
 }
 @keyframes cartDrawerIn {
   from {
-    transform: translateX(100%);
+    transform: translateX(calc(100% * var(--dir)));
   }
   to {
     transform: translateX(0);
@@ -5047,7 +5064,7 @@ small {
     transform: translateX(0);
   }
   to {
-    transform: translateX(100%);
+    transform: translateX(calc(100% * var(--dir)));
   }
 }
 @keyframes cartLineIn {
@@ -5074,16 +5091,16 @@ small {
     animation-name: cartSheetOut;
   }
   .cart-drawer-scroll {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline-start: 20px;
+    padding-inline-end: 20px;
   }
   .cart-drawer-header {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline-start: 20px;
+    padding-inline-end: 20px;
   }
   .cart-drawer-footer {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline-start: 20px;
+    padding-inline-end: 20px;
   }
   @keyframes cartSheetIn {
     from {
@@ -5152,7 +5169,7 @@ small {
   align-items: center;
   gap: 6px;
   height: 30px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   padding: 0 10px;
   border: 1px solid #777;
   border-radius: 999px;
@@ -5195,7 +5212,7 @@ small {
     padding: 0 18px;
   }
   .announcement-pause {
-    margin-right: 6px;
+    margin-inline-end: 6px;
     padding: 0 8px;
   }
   .announcement-pause span {
@@ -5269,7 +5286,7 @@ small {
   padding: 14px;
   border: 1px solid var(--line);
   background: #fff;
-  text-align: left;
+  text-align: start;
   font: inherit;
   cursor: pointer;
 }
@@ -5382,7 +5399,7 @@ small {
 .pack-ambient-cover > img {
   position: absolute !important;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: min(32vw, 420px) !important;
   height: 280px !important;
   object-fit: cover;
@@ -5412,4 +5429,20 @@ small {
   background-image: url("/ai/pack-estudio.webp");
   background-size: cover;
   background-position: center;
+}
+
+/* Dirección del texto (árabe = RTL). Los desplazamientos y orígenes de las animaciones se leen de aquí. */
+:root {
+  --dir: 1;
+  --start: left;
+  --end: right;
+}
+[dir="rtl"] {
+  --dir: -1;
+  --start: right;
+  --end: left;
+}
+/* Flechas y chevrons direccionales: se giran en RTL. */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
 }

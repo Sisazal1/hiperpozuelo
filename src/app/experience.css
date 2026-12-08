@@ -65,7 +65,7 @@ body {
 }
 .skip-link {
   position: fixed;
-  left: 16px;
+  inset-inline-start: 16px;
   top: 12px;
   z-index: 1000;
   transform: translateY(-160%);
@@ -168,7 +168,7 @@ small {
   inset: 0;
   z-index: -1;
   background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
-  transform: translateX(-120%);
+  transform: translateX(calc(-120% * var(--dir)));
 }
 @media (hover: hover) {
   .btn-primary:hover,
@@ -178,7 +178,7 @@ small {
   }
   .btn-primary:hover::after,
   .summary-cta:hover::after {
-    transform: translateX(120%);
+    transform: translateX(calc(120% * var(--dir)));
     transition: transform 0.75s var(--ease-out-quart);
   }
 }
@@ -250,8 +250,8 @@ small {
 }
 .add-main-price {
   font-variant-numeric: tabular-nums;
-  padding-left: 14px;
-  border-left: 1px solid rgb(255 255 255 / 0.35);
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid rgb(255 255 255 / 0.35);
 }
 .text-link {
   display: inline-flex;
@@ -268,7 +268,7 @@ small {
   transition: transform var(--t-base) var(--ease-out-expo);
 }
 .text-link:hover svg {
-  transform: translateX(4px);
+  transform: translateX(calc(4px * var(--dir)));
 }
 .price,
 .detail-price {
@@ -375,7 +375,7 @@ html[data-intro="play"] .intro-splash {
   border-radius: 3px;
   background: var(--hp-red);
   transform: scaleX(0);
-  transform-origin: left;
+  transform-origin: var(--start);
   animation: intro-bar 0.8s var(--ease-out-expo) 0.3s forwards;
 }
 @keyframes intro-letter {
@@ -402,7 +402,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
   height: 3px;
   z-index: 1500;
   background: linear-gradient(90deg, var(--hp-red), #ff4d6a);
-  transform-origin: left;
+  transform-origin: var(--start);
   transform: scaleX(0);
   opacity: 0;
   pointer-events: none;
@@ -443,7 +443,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
   transform: scale(0.96);
 }
 .js [data-reveal="left"]:not([data-revealed]) {
-  transform: translateX(-24px);
+  transform: translateX(calc(-24px * var(--dir)));
 }
 .js [data-reveal] {
   transition:
@@ -469,12 +469,12 @@ html[data-intro="play"] .hp-hero-eyebrow {
   content: "";
   position: absolute;
   inset: 0;
-  transform: translateX(-100%);
+  transform: translateX(calc(-100% * var(--dir)));
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
   animation: shimmer 1.3s infinite;
 }
 @keyframes shimmer {
-  to { transform: translateX(100%); }
+  to { transform: translateX(calc(100% * var(--dir))); }
 }
 .route-skeleton {
   max-width: var(--page-max);
@@ -684,20 +684,20 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .category-nav > button::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 6px;
   height: 2px;
   background: var(--hp-red);
   transform: scaleX(0);
-  transform-origin: right;
+  transform-origin: var(--end);
   transition: transform 0.35s var(--ease-out-expo);
 }
 .category-nav > a:hover::after,
 .category-nav > a[aria-current="page"]::after,
 .category-nav > button[aria-expanded="true"]::after {
   transform: scaleX(1);
-  transform-origin: left;
+  transform-origin: var(--start);
 }
 .category-nav .chev {
   transition: transform var(--t-base) var(--ease-out-expo);
@@ -708,9 +708,9 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .category-mega {
   position: absolute;
   top: 100%;
-  left: 50%;
+  inset-inline-start: 50%;
   width: min(760px, 92vw);
-  margin-left: calc(min(760px, 92vw) / -2);
+  margin-inline-start: calc(min(760px, 92vw) / -2);
   padding: 14px;
   background: #fff;
   border: 1px solid var(--hp-line);
@@ -881,14 +881,14 @@ html[data-intro="play"] .hp-hero-eyebrow {
   text-decoration: none;
 }
 @keyframes drawer-left-in {
-  from { transform: translateX(-100%); }
+  from { transform: translateX(calc(-100% * var(--dir))); }
   to { transform: none; }
 }
 @keyframes drawer-left-out {
-  to { transform: translateX(-100%); }
+  to { transform: translateX(calc(-100% * var(--dir))); }
 }
 @keyframes drawer-item {
-  from { opacity: 0; transform: translateX(-16px); }
+  from { opacity: 0; transform: translateX(calc(-16px * var(--dir))); }
   to { opacity: 1; transform: none; }
 }
 @keyframes overlay-in {
@@ -952,7 +952,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
 }
 .hp-hero-word {
   display: inline-block;
-  margin-right: 0.2em;
+  margin-inline-end: 0.2em;
   overflow: hidden;
   vertical-align: top;
   padding-bottom: 0.06em;
@@ -998,13 +998,13 @@ html[data-intro="play"] .hp-hero-eyebrow {
 }
 .hp-hero-scroll {
   position: absolute;
-  left: 50%;
+  inset-inline-start: 50%;
   bottom: 18px;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-left: -22px;
+  margin-inline-start: -22px;
   border-radius: 50%;
   border: 1.5px solid rgb(255 255 255 / 0.6);
   color: #fff;
@@ -1086,8 +1086,8 @@ html[data-intro="play"] .hp-hero-eyebrow {
 }
 .hp-room-copy {
   position: absolute;
-  left: 20px;
-  right: 20px;
+  inset-inline-start: 20px;
+  inset-inline-end: 20px;
   bottom: 18px;
   display: grid;
   gap: 2px;
@@ -1105,7 +1105,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .hp-room-arrow {
   position: absolute;
   top: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   display: grid;
   place-items: center;
   width: 44px;
@@ -1158,7 +1158,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
   animation: marquee 32s linear infinite;
 }
 .hp-value-marquee-track span {
-  padding-right: 24px;
+  padding-inline-end: 24px;
   font-family: var(--font-display), sans-serif;
   font-size: clamp(1.6rem, 3.4vw, 2.6rem);
   font-weight: 800;
@@ -1193,7 +1193,8 @@ html[data-intro="play"] .hp-hero-eyebrow {
   --idx: 0;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--n), 1fr);
+  /* minmax(0, …): con palabras largas (NL «Schoonmaak») la píldora no desborda a 390 px. */
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   padding: 4px;
   border-radius: 999px;
   background: var(--hp-sand);
@@ -1222,7 +1223,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
   z-index: -1;
   top: 4px;
   bottom: 4px;
-  left: 4px;
+  inset-inline-start: 4px;
   width: calc((100% - 8px) / var(--n));
   border-radius: 999px;
   background: var(--hp-ink);
@@ -1346,7 +1347,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
     transform: rotate(-8deg) scale(1.08);
   }
   .hp-category-card:hover .hp-category-arrow {
-    transform: translateX(4px);
+    transform: translateX(calc(4px * var(--dir)));
   }
 }
 
@@ -1392,10 +1393,10 @@ html[data-intro="play"] .hp-hero-eyebrow {
   transform: scale(0.92);
 }
 .rail-prev {
-  left: -18px;
+  inset-inline-start: -18px;
 }
 .rail-next {
-  right: -18px;
+  inset-inline-end: -18px;
 }
 @media (max-width: 760px) {
   .rail-arrow {
@@ -1619,7 +1620,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .favorite-button {
   position: absolute;
   top: 10px;
-  right: 10px;
+  inset-inline-end: 10px;
   z-index: 2;
   display: grid;
   place-items: center;
@@ -1687,7 +1688,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
 }
 .breadcrumbs li + li::before {
   content: "/";
-  margin-right: 6px;
+  margin-inline-end: 6px;
   opacity: 0.6;
 }
 .breadcrumbs a {
@@ -1820,8 +1821,8 @@ html[data-intro="play"] .hp-hero-eyebrow {
 /* Barra de compra fija (ficha + pack) */
 .sticky-buy {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   z-index: 80;
   padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
@@ -1924,7 +1925,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
 }
 .pack-family-from {
   position: absolute;
-  left: 14px;
+  inset-inline-start: 14px;
   bottom: 14px;
   padding: 8px 12px;
   border-radius: 999px;
@@ -1988,7 +1989,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
     transform: scale(1.07);
   }
   .pack-size-row:hover svg {
-    transform: translateX(4px);
+    transform: translateX(calc(4px * var(--dir)));
   }
   .pack-size-row:hover {
     color: var(--hp-red);
@@ -2059,7 +2060,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
   transition: transform var(--t-base) var(--ease-out-expo);
 }
 .back-link:hover svg {
-  transform: translateX(-4px);
+  transform: translateX(calc(-4px * var(--dir)));
 }
 .pack-segmented {
   --tier-index: 0;
@@ -2102,7 +2103,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
   z-index: -1;
   top: 5px;
   bottom: 5px;
-  left: 5px;
+  inset-inline-start: 5px;
   width: calc((100% - 10px) / 3);
   border-radius: 16px;
   background: var(--hp-red);
@@ -2230,11 +2231,11 @@ html[data-intro="play"] .hp-hero-eyebrow {
   animation: overlay-out 0.28s ease forwards;
 }
 @keyframes drawer-right-in {
-  from { transform: translateX(100%); }
+  from { transform: translateX(calc(100% * var(--dir))); }
   to { transform: none; }
 }
 @keyframes drawer-right-out {
-  to { transform: translateX(100%); }
+  to { transform: translateX(calc(100% * var(--dir))); }
 }
 .cart-drawer-lines {
   list-style: none;
@@ -2270,10 +2271,10 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .cart-drawer-line.is-removing,
 .cart-item.is-removing {
   opacity: 0;
-  transform: translateX(24px);
+  transform: translateX(calc(24px * var(--dir)));
 }
 @keyframes line-in {
-  from { opacity: 0; transform: translateX(24px); }
+  from { opacity: 0; transform: translateX(calc(24px * var(--dir))); }
   to { opacity: 1; transform: none; }
 }
 .cart-line-meta {
@@ -2414,7 +2415,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
   height: 100%;
   border-radius: inherit;
   background: var(--hp-red);
-  transform-origin: left;
+  transform-origin: var(--start);
   transition: transform 0.7s var(--ease-out-expo), background 0.4s;
 }
 .ship-meter.is-complete {
@@ -2545,13 +2546,13 @@ html[data-intro="play"] .hp-hero-eyebrow {
   font-size: 0.875rem;
 }
 @keyframes shake {
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
+  25% { transform: translateX(calc(-4px * var(--dir))); }
+  75% { transform: translateX(calc(4px * var(--dir))); }
 }
 .delivery-choice button {
   position: relative;
   min-height: 64px;
-  text-align: left;
+  text-align: start;
   transition: border-color var(--t-base), box-shadow var(--t-base), transform var(--t-fast);
 }
 .delivery-choice button:active {
@@ -2560,7 +2561,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .radio-dot {
   position: absolute;
   top: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -2616,7 +2617,7 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .favorite-remove {
   position: absolute;
   top: 10px;
-  right: 10px;
+  inset-inline-end: 10px;
   display: grid;
   place-items: center;
   width: 44px;
@@ -2766,12 +2767,12 @@ html[data-intro="play"] .hp-hero-eyebrow {
 .delivery-rows li {
   border: 0 !important;
   padding: 0 !important;
-  text-align: left !important;
+  text-align: start !important;
   justify-content: flex-start !important;
 }
 .delivery-rows li span {
   display: block !important;
-  text-align: left !important;
+  text-align: start !important;
   color: var(--hp-ink);
 }
 .delivery-rows li strong {
@@ -2845,8 +2846,8 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
 @media (max-width: 380px) {
   .main-nav {
     gap: 4px !important;
-    padding-left: 8px !important;
-    padding-right: 8px !important;
+    padding-inline-start: 8px !important;
+    padding-inline-end: 8px !important;
   }
   .logo-wrap img {
     width: 132px !important;
@@ -2856,8 +2857,9 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
     gap: 0 !important;
   }
   .seg button {
-    padding: 0 6px;
-    font-size: 0.875rem;
+    padding: 0 3px;
+    font-size: 0.8125rem;
+    min-width: 0;
   }
   .seg-wide {
     flex-basis: 100%;
@@ -2905,7 +2907,7 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
   width: 20px;
   height: 1px;
   background: currentColor;
-  margin-right: 8px;
+  margin-inline-end: 8px;
 }
 .co-steps [data-state="current"] {
   color: var(--hp-ink);
@@ -3177,7 +3179,7 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
   justify-content: space-between;
   gap: 16px;
   padding: 10px 0;
-  text-align: left;
+  text-align: start;
 }
 
 .order-lookup .commerce-container,
@@ -3264,14 +3266,14 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
   display: grid;
   gap: 10px;
   color: var(--hp-muted);
-  padding-right: 8px;
+  padding-inline-end: 8px;
 }
 .order-track li::before {
   content: "";
   position: absolute;
   top: 13px;
-  left: 28px;
-  right: 0;
+  inset-inline-start: 28px;
+  inset-inline-end: 0;
   height: 2px;
   background: var(--hp-line);
 }
@@ -3391,7 +3393,7 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
   letter-spacing: -0.01em;
 }
 .info-page :is(ul:not(.pay-marks), ol) {
-  padding-left: 22px;
+  padding-inline-start: 22px;
   display: grid;
   gap: 6px;
 }
@@ -3404,7 +3406,7 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
   border-collapse: collapse;
 }
 .info-table :is(th, td) {
-  text-align: left;
+  text-align: start;
   vertical-align: top;
   padding: 12px 16px 12px 0;
   border-bottom: 1px solid var(--hp-line);
@@ -3444,7 +3446,7 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
   }
   .co-steps li + li::before {
     width: 10px;
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
   .co-address .co-zone {
     grid-column: 1;
@@ -3471,8 +3473,8 @@ body:has(.sticky-buy.is-visible) footer:last-of-type {
   .order-track li::before {
     top: 28px;
     bottom: -18px;
-    left: 13px;
-    right: auto;
+    inset-inline-start: 13px;
+    inset-inline-end: auto;
     width: 2px;
     height: auto;
   }

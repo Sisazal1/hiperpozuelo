@@ -83,10 +83,10 @@
   transition: transform var(--t-fast) var(--ease-out-quart), opacity var(--t-base) ease;
 }
 .pdp-arrow.is-prev {
-  left: 12px;
+  inset-inline-start: 12px;
 }
 .pdp-arrow.is-next {
-  right: 12px;
+  inset-inline-end: 12px;
 }
 .pdp-arrow:active {
   transform: scale(0.94);
@@ -345,7 +345,7 @@
   height: 100%;
   border-radius: 999px;
   background: var(--hp-ink);
-  transform-origin: left;
+  transform-origin: var(--start);
   transition: transform var(--t-slow) var(--ease-out-expo);
 }
 .pdp-acc {
@@ -356,7 +356,7 @@
 }
 .pdp-acc .faq-answer ul {
   margin: 0 0 20px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   color: var(--hp-muted);
   line-height: 1.7;
 }
@@ -686,7 +686,7 @@
   font-weight: 400;
 }
 .pdp-choice-price {
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 .pdp-choice-price b {
@@ -742,6 +742,6 @@
   }
   .pdp-choice-price {
     grid-column: 2;
-    text-align: left;
+    text-align: start;
   }
 }

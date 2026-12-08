@@ -42,7 +42,7 @@
 .unbox[data-mode="anim"] .unbox-list li {
   position: absolute;
   top: 0;
-  left: 0;
+  left: 0; /* la escena 3D no se refleja en RTL: la etiqueta se proyecta desde la izquierda */
   z-index: 1;
   width: max-content;
   max-width: min(24vw, 150px);
@@ -95,7 +95,7 @@
 .unbox-total span {
   font: 500 15px / 1 var(--font-sans), sans-serif;
   color: var(--hp-muted);
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 .unbox-tagline {
   color: var(--hp-muted);
@@ -112,8 +112,8 @@
   padding: 0 var(--gutter) clamp(32px, 6vw, 64px);
 }
 .unbox[data-mode="static"] .unbox-title {
-  padding-left: 0;
-  padding-right: 0;
+  padding-inline-start: 0;
+  padding-inline-end: 0;
   margin-bottom: 20px;
 }
 .unbox-photo {
