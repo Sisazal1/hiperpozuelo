@@ -7,6 +7,8 @@ import type { Product } from "@/types/catalog";
 import { paymentRules } from "@/config/commerce";
 import { track } from "@/lib/track";
 import { accountPost, hasAccountFlag } from "@/lib/account-client";
+import { useTranslations } from "next-intl";
+import { useCatalogT } from "@/i18n/catalog";
 
 const MAX = paymentRules.maxLineQuantity;
 
@@ -93,6 +95,8 @@ const normalize = (raw: unknown): CartLine[] =>
       )
     : [];
 export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("toast");
+  const ct = useCatalogT();
   const [favorites, setFavorites] = useState<string[]>([]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [discountCode, setDiscountCode] = useState("");
@@ -139,8 +143,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const saved = favorites.includes(id);
         setFavorites((x) => (x.includes(id) ? x.filter((i) => i !== id) : [...x, id]));
         if (hasAccountFlag()) void accountPost("favorite", { id, on: !saved });
-        const name = getProductById(id)?.name_es ?? "Producto";
-        toast(saved ? `${name} ya no está en favoritos` : `${name} guardado en favoritos`, saved ? "unheart" : "heart");
+        const p = getProductById(id);
+        const name = p ? ct.name(p) : t("product");
+        toast(t(saved ? "unfavorited" : "favorited", { name }), saved ? "unheart" : "heart");
       },
       addProduct: (id) => {
         if (!cart.length) track("add_to_cart");

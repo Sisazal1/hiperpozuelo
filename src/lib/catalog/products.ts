@@ -40,11 +40,14 @@ const INDEX = ALL.map((p) => ({
   text: normalizeSearch(`${p.name_es} ${p.name_en} ${p.subcategory} ${p.description_es}`),
   name: normalizeSearch(p.name_es),
 }));
-export const searchProducts = (query: string) => {
+/** `nameOf`: nombre en el idioma activo; se busca también por él (además del español y el inglés). */
+export const searchProducts = (query: string, nameOf?: (p: Product) => string) => {
   const q = normalizeSearch(query);
   if (!q) return ALL;
   const terms = [q, ...(searchSynonyms[q] || []).map(normalizeSearch)];
-  return INDEX.filter(({ text }) => terms.some((t) => text.includes(t)))
-    .sort((a, b) => Number(b.name.startsWith(q)) - Number(a.name.startsWith(q)) || Number(b.name.includes(q)) - Number(a.name.includes(q)))
+  const index = nameOf ? INDEX.map((e) => ({ ...e, local: normalizeSearch(nameOf(e.p)) })) : INDEX.map((e) => ({ ...e, local: e.name }));
+  return index
+    .filter(({ text, local }) => terms.some((t) => text.includes(t) || local.includes(t)))
+    .sort((a, b) => Number(b.local.startsWith(q)) - Number(a.local.startsWith(q)) || Number(b.local.includes(q)) - Number(a.local.includes(q)))
     .map(({ p }) => p);
 };

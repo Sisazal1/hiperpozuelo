@@ -1,3 +1,4 @@
+import { isLocale, localizePath } from "@/i18n/locales";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { normalizePostalCode, paymentRules, zoneFor } from "@/config/commerce";
@@ -61,6 +62,7 @@ export async function POST(req: Request) {
 
   const db = dbAvailable();
   const requestKey = text(body.requestKey, 64) || null;
+  const locale = isLocale(String(body.locale)) ? String(body.locale) : "es";
   // Comprar nunca exige cuenta; si hay sesión, el pedido queda en ella.
   const customerId = (await currentCustomer().catch(() => null))?.id ?? null;
   const redeem = body.usePoints === true;
@@ -103,7 +105,7 @@ export async function POST(req: Request) {
       const order = await createOrder({
         channel: "web", mode, delivery, lines, totals, customer,
         address: delivery === "delivery" ? address : undefined,
-        requestKey, customerId, redeem, actor: "Cliente", test: stripeIsTest(),
+        requestKey, customerId, redeem, actor: "Cliente", test: stripeIsTest(), locale,
       });
       return NextResponse.json({ order: order.token });
     }
@@ -115,7 +117,7 @@ export async function POST(req: Request) {
       ? await createOrder({
           channel: "web", mode, delivery, lines, totals, customer,
           address: delivery === "delivery" ? address : undefined,
-          requestKey: null, customerId, redeem, actor: "Cliente", test: stripeIsTest(),
+          requestKey: null, customerId, redeem, actor: "Cliente", test: stripeIsTest(), locale,
         })
       : null;
     opened = order?.id ?? null;
@@ -132,7 +134,8 @@ export async function POST(req: Request) {
     const session = await stripe.checkout.sessions.create(
       {
         mode: "payment",
-        locale: "es",
+        // Stripe Checkout no tiene árabe: ahí decide el navegador.
+        locale: (locale === "ar" ? "auto" : locale === "en" ? "en-GB" : locale) as Stripe.Checkout.SessionCreateParams.Locale,
         customer_email: customer.email,
         payment_method_types: methods as Stripe.Checkout.SessionCreateParams.PaymentMethodType[],
         payment_method_options: {
@@ -172,8 +175,8 @@ export async function POST(req: Request) {
         custom_text: { submit: { message: "Al pagar aceptas las condiciones de compra de Hiper Pozuelo." } },
         // El enlace caduca a los 45 min: así una cesta abandonada se contabiliza el mismo día.
         expires_at: Math.floor(Date.now() / 1000) + 45 * 60,
-        success_url: `${origin}/checkout?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/checkout?canceled=1`,
+        success_url: `${origin}${localizePath("/checkout", locale)}?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${origin}${localizePath("/checkout", locale)}?canceled=1`,
         metadata: meta,
       },
       requestKey ? { idempotencyKey: `hp-${requestKey}-${totals.total}-${order?.id ?? ""}` } : undefined,

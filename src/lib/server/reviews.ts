@@ -58,8 +58,8 @@ const CONTAINS = `exists (select 1 from order_items i where i.order_id=o.id and 
     or ($2='product' and ((i.kind='product' and i.ref=$3) or exists (select 1 from jsonb_array_elements(i.components) c where c->>'id'=$3 and (c->>'n')::int > 0)))))`;
 const NOT_YET = "not exists (select 1 from reviews r where r.order_id=o.id and r.subject_type=$2 and r.subject_id=$3)";
 
-const until = (deliveredAt: string) =>
-  new Date(new Date(deliveredAt).getTime() + reviewConfig.days * 86400_000).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "long" });
+/** Último día para opinar, en ISO: cada página lo formatea en su idioma. */
+const until = (deliveredAt: string) => new Date(new Date(deliveredAt).getTime() + reviewConfig.days * 86400_000).toISOString();
 export const defaultName = (c: Customer) => {
   const [first, second] = (c.name ?? "").split(" ").filter(Boolean);
   return first ? `${first}${second ? ` ${second[0].toUpperCase()}.` : ""}`.slice(0, 40) : "";

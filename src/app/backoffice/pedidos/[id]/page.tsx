@@ -10,6 +10,8 @@ import {
   COURIERS, DELIVERY_LABEL, MODE_LABEL, PAYMENT_LABEL, STATUS_LABEL, TENDERS, courierById, euros, nextStatuses,
   type Delivery, type OrderStatus, type PaymentMode, type PaymentStatus, type Tender,
 } from "@/lib/orders/status";
+// Nombre del idioma en español, para el personal de la tienda.
+const LOCALE_ES: Record<string, string> = { es: "español", en: "inglés", fr: "francés", de: "alemán", nl: "neerlandés", pt: "portugués", ru: "ruso", zh: "chino", ar: "árabe" };
 import { chargeAction, noteAction, refundAction, rejectAction, reviewAction, shippingAction, statusAction, verifyAction } from "../../actions";
 
 const when = (iso: string) => new Date(iso).toLocaleString("es-ES", { timeZone: "Europe/Madrid", dateStyle: "short", timeStyle: "short" });
@@ -204,6 +206,12 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                 {o.customer_name}<br />
                 <a href={`tel:+34${o.phone}`}>{o.phone}</a><br />
                 <a href={`mailto:${o.email}`}>{o.email}</a>
+                {o.locale && (
+                  <>
+                    <br />
+                    Idioma de la compra: <strong>{LOCALE_ES[o.locale as string] ?? o.locale}</strong>
+                  </>
+                )}
               </p>
               <p className="bo-inline">
                 <Link className="bo-btn is-plain" href={`/pedido/${o.token}`} target="_blank">Ver como cliente</Link>

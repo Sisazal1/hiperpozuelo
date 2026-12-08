@@ -1,30 +1,40 @@
+import { useLocale, useTranslations } from "next-intl";
 import { commerceConfig, ordersEnabled, paymentRules } from "@/config/commerce";
 import { subscriptionConfig } from "@/config/subscription";
-import { pointsConfig, pointsLabel } from "@/config/points";
+import { pointsConfig } from "@/config/points";
 import { siteConfig } from "@/config/site";
 import { formatEuroPrice } from "@/lib/catalog/pricing";
+import { intlLocale, type Locale } from "@/i18n/locales";
 
-const free = formatEuroPrice(commerceConfig.freeShippingThreshold);
-
-// Fuente única de preguntas frecuentes (home y /faq). Solo datos confirmados en config.
-export const FAQ: { q: string; a: string; home?: boolean }[] = [
-  { q: "¿Cuándo es gratis el envío?", a: `En pedidos desde ${free}, después de aplicar descuentos. Si no, el envío a domicilio cuesta ${formatEuroPrice(commerceConfig.standardShippingFee)}.`, home: true },
-  { q: "¿Puedo recoger mi compra?", a: "Sí. La recogida en tienda es gratis; la eliges al finalizar la compra.", home: true },
-  { q: "¿Dónde repartís?", a: "En Pozuelo de Alarcón (28223 y 28224) y Aravaca (28023). Si vives fuera, puedes recogerlo gratis en tienda." },
-  ...(ordersEnabled
-    ? [{ q: "¿Puedo pagar al recibirlo?", a: `Sí: al recoger en tienda, o contra reembolso en pedidos a domicilio de hasta ${formatEuroPrice(paymentRules.codMax)}${paymentRules.codSurcharge > 0 ? `, con un recargo de ${formatEuroPrice(paymentRules.codSurcharge)}` : ""}.` }]
-    : []),
-  { q: "¿Qué lleva cada pack?", a: "Lo ves producto a producto antes de comprar. El precio del pack es la suma de lo que incluye: sin letra pequeña.", home: true },
-  { q: "¿Cómo se paga?", a: `Online con tarjeta y los demás métodos que ves al pagar, a través de Stripe${ordersEnabled ? "; al recoger en tienda; o contra reembolso al recibirlo" : ""}. Sin necesidad de cuenta.`, home: true },
-  { q: "¿Puedo devolver un producto?", a: "Tienes 14 días naturales para desistir de la compra, con las excepciones que marca la ley.", home: true },
-  ...(siteConfig.deliveryTime || ordersEnabled
-    ? [{ q: "¿Cuándo recibiré mi pedido?", a: siteConfig.deliveryTime ?? "Puedes ver en qué punto está en «Seguir mi pedido», con tu código y el email o teléfono de la compra." }]
-    : []),
-  ...(ordersEnabled
-    ? [{ q: "¿Cómo funciona la suscripción?", a: `Eliges artículos de reposición y cada cuánto los quieres: ${subscriptionConfig.weeksText} semanas, con un ${subscriptionConfig.discountRate * 100} % de descuento y un mínimo de ${formatEuroPrice(subscriptionConfig.minAfterDiscount)} por envío. La recoges gratis en la tienda. Pagas con tarjeta en cada ciclo y la saltas, la pausas o la cancelas cuando quieras, sin cuenta.` }]
-    : []),
-  ...(ordersEnabled
-    ? [{ q: "¿Cómo funcionan los puntos?", a: `Con cuenta sumas ${pointsLabel(pointsConfig.perEuro)} por cada euro en productos. Con ${pointsConfig.reward.points} tienes ${formatEuroPrice(pointsConfig.reward.euros)} de descuento, en pedidos desde ${formatEuroPrice(pointsConfig.minSubtotal)}. Los ciclos de suscripción no suman puntos.` }]
-    : []),
-  { q: "¿Necesito una cuenta?", a: ordersEnabled ? "No. Compras como invitado y sigues el pedido con su código. Si creas una cuenta, tienes tus pedidos, direcciones y favoritos en cualquier dispositivo." : "No. Compras como invitado. Tu cesta y favoritos se guardan en este navegador." },
-];
+// Fuente única de preguntas frecuentes (home, ficha y /faq). Solo datos confirmados en config; los textos
+// viven en messages/<idioma>.json (faq.items) y las cifras salen de config, formateadas por idioma.
+export function useFaq() {
+  const t = useTranslations("faq.items");
+  const locale = useLocale();
+  const eur = (n: number) => formatEuroPrice(n, locale);
+  const weeks = new Intl.ListFormat(intlLocale[locale as Locale] ?? locale, { type: "disjunction" }).format(subscriptionConfig.weeks.map(String));
+  const item = (k: string, values: Record<string, string | number> = {}, home = false) => ({
+    q: t(`${k}.q` as "free.q"),
+    a: t(`${k}.a` as "free.a", values),
+    home,
+  });
+  return [
+    item("free", { free: eur(commerceConfig.freeShippingThreshold), fee: eur(commerceConfig.standardShippingFee) }, true),
+    item("pickup", {}, true),
+    item("zones"),
+    ...(ordersEnabled
+      ? [paymentRules.codSurcharge > 0 ? item("cod", { max: eur(paymentRules.codMax), fee: eur(paymentRules.codSurcharge) }) : item("codNoFee", { max: eur(paymentRules.codMax) })]
+      : []),
+    item("packs", {}, true),
+    item(ordersEnabled ? "payOrders" : "pay", {}, true),
+    item("returns", {}, true),
+    ...(siteConfig.deliveryTime ? [{ q: t("when.q"), a: siteConfig.deliveryTime, home: false }] : ordersEnabled ? [item("when")] : []),
+    ...(ordersEnabled
+      ? [
+          item("subscription", { weeks, rate: subscriptionConfig.discountRate * 100, min: eur(subscriptionConfig.minAfterDiscount) }),
+          item("points", { per: pointsConfig.perEuro, points: pointsConfig.reward.points, euros: eur(pointsConfig.reward.euros), min: eur(pointsConfig.minSubtotal) }),
+        ]
+      : []),
+    item(ordersEnabled ? "accountOrders" : "account"),
+  ];
+}

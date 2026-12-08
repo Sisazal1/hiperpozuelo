@@ -97,6 +97,8 @@ create table if not exists customer_favorites (
 );
 alter table orders add column if not exists customer_id text references customers(id) on delete set null;
 alter table orders add column if not exists linked_at timestamptz;
+-- Idioma en el que compró el cliente (web): la tienda sabe en qué idioma atender en la recogida.
+alter table orders add column if not exists locale text;
 create index if not exists orders_customer on orders (customer_id);
 create table if not exists subscriptions (
   id text primary key, token text unique not null,

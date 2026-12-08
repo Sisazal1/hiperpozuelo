@@ -6,5 +6,6 @@ export function unitsOf(product: Product): { count: number; word: string } | nul
   if (!m || Number(m[1]) < 2) return null;
   return { count: Number(m[1]), word: m[2]?.toLowerCase() ?? "unidades" };
 }
-const SINGULAR: Record<string, string> = { unidades: "unidad", piezas: "pieza", rollos: "rollo" };
-export const singular = (word: string) => SINGULAR[word] ?? "unidad";
+const KEY: Record<string, "unit" | "piece" | "roll"> = { unidades: "unit", piezas: "piece", rollos: "roll" };
+/** Clave de mensaje del tipo de unidad (pdp.units.* / pdp.per.*). */
+export const unitKey = (word: string) => KEY[word] ?? "unit";
