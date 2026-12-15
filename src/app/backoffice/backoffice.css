@@ -1,15 +1,34 @@
-/* Backoffice: herramienta de trabajo. Densa, plana, sin animación decorativa. */
+/* Backoffice: herramienta de trabajo. Densa y legible; movimiento solo como feedback.
+   Tokens propios: este layout no carga experience.css (la tienda vive en /[locale]). */
 .bo {
-  --bo-line: #ddd8cf;
-  --bo-bg: #f6f4f0;
+  --hp-red: #c8102e;
+  --hp-red-600: #a90d27;
+  --hp-ink: #17171a;
+  --hp-muted: #55585e;
+  --hp-sand: #f1ebe2;
+  --bo-bg: #e9e5de;
+  --bo-surface: #ffffff;
+  --bo-line: #d3ccc1;
+  --bo-line-soft: #e8e3db;
+  --bo-field: #7d776d;
+  --bo-shadow: 0 1px 2px rgb(23 23 26 / 0.06), 0 6px 18px -10px rgb(23 23 26 / 0.22);
+  --bo-shadow-lift: 0 2px 4px rgb(23 23 26 / 0.06), 0 14px 30px -14px rgb(23 23 26 / 0.32);
+  --bo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bo-press: cubic-bezier(0.25, 1, 0.5, 1);
   min-height: 100dvh;
   background: var(--bo-bg);
   color: var(--hp-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.bo :focus-visible {
+  outline: 2px solid var(--hp-ink);
+  outline-offset: 2px;
 }
 .bo :is(h1, h2, h3) {
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   letter-spacing: -0.01em;
   font-weight: 600;
   margin: 0;
@@ -743,4 +762,318 @@
   min-height: 0;
   margin: 0;
   accent-color: var(--hp-ink);
+}
+
+/* ======================================================================
+   ACABADO 2026-12 — contraste por capas (fondo arena / superficies blancas
+   con borde y sombra corta), títulos en Bricolage, feedback al pulsar y
+   una entrada de 420 ms al cargar. Solo transform/opacity.
+   ====================================================================== */
+.bo-head h1,
+.bo-login h1,
+.bo-kpis strong,
+.pos-total strong {
+  font-family: var(--font-bricolage), var(--font-inter), sans-serif;
+  letter-spacing: -0.02em;
+}
+.bo-head h1 {
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+}
+/* Navegación: tinta con indicador rojo en la sección actual */
+.bo-nav {
+  padding: 22px 14px;
+  gap: 4px;
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06);
+}
+.bo-nav .bo-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.bo-nav .bo-brand::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--hp-red);
+  flex: none;
+}
+.bo-nav a:not(.bo-brand) {
+  position: relative;
+  color: #c9c5bd;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.bo-nav a:not(.bo-brand):hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+.bo-nav a[aria-current] {
+  background: #fff;
+  color: var(--hp-ink);
+  font-weight: 600;
+}
+.bo-nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--hp-red);
+}
+.bo-out {
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  padding-top: 14px;
+}
+.bo-out span {
+  color: #fff;
+  font-weight: 600;
+}
+.bo-out button:hover {
+  color: #fff;
+}
+.bo-main {
+  padding-top: 32px;
+}
+.bo-head {
+  margin-bottom: 22px;
+}
+/* Superficies */
+.bo-card,
+.bo-kpis,
+.bo-scroll,
+.pos-ticket,
+.bo-todo a,
+.pos-grid button {
+  background: var(--bo-surface);
+  border: 1px solid var(--bo-line);
+  box-shadow: var(--bo-shadow);
+}
+.bo-card,
+.bo-kpis,
+.bo-scroll,
+.pos-ticket {
+  border-radius: 12px;
+}
+.bo-card {
+  padding: 20px 22px;
+}
+.bo-card h2,
+.pos-ticket h2 {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--bo-line-soft);
+}
+.bo-kpis {
+  gap: 0;
+  margin-bottom: 20px;
+}
+.bo-kpis > div {
+  padding: 18px 20px;
+  box-shadow: 1px 0 0 var(--bo-line-soft), 0 1px 0 var(--bo-line-soft);
+}
+.bo-kpis span {
+  font-weight: 600;
+  color: var(--hp-muted);
+}
+.bo-kpis strong {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 2px 0;
+}
+.bo-orders {
+  border: 0;
+}
+.bo-table th {
+  background: #f7f5f1;
+  color: #4a4d52;
+  text-transform: none;
+}
+.bo-table td {
+  border-bottom-color: var(--bo-line-soft);
+}
+.bo-table tbody tr {
+  transition: background-color 160ms ease;
+}
+.bo-table tbody tr:hover {
+  background: #faf8f5;
+}
+.bo-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: #ece8e1;
+}
+.bo-bar i {
+  border-radius: 999px;
+  transform-origin: left center;
+}
+.bo-pill {
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+/* Campos */
+.bo :is(input, select, textarea) {
+  border-color: var(--bo-field);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.bo :is(input, select, textarea):hover {
+  border-color: var(--hp-ink);
+}
+.bo :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--hp-ink);
+  box-shadow: 0 0 0 3px rgb(23 23 26 / 0.14);
+}
+/* Botones: hover que cambia de tono, press que hunde */
+.bo-btn,
+.bo-todo a,
+.pos-grid button,
+.bo-seg :is(a, button),
+.bo-tabs a {
+  transition: transform 160ms var(--bo-press), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+.bo-btn:not(:disabled):active,
+.bo-todo a:active,
+.pos-grid button:active {
+  transform: scale(0.97);
+}
+.bo-btn.is-primary {
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.12), 0 6px 14px -8px rgb(200 16 46 / 0.7);
+}
+.bo-btn.is-plain {
+  border-color: var(--bo-field);
+}
+.bo-btn.is-plain:hover {
+  border-color: var(--hp-ink);
+  background: #f7f5f1;
+}
+.bo-btn.is-danger:hover {
+  background: #fdf0f1;
+}
+.bo-tabs a:hover {
+  background: rgb(23 23 26 / 0.06);
+}
+.bo-tabs a[aria-current]:hover {
+  background: var(--hp-ink);
+}
+.bo-seg {
+  border-color: var(--bo-field);
+}
+.bo-todo a:hover,
+.pos-grid button:hover {
+  border-color: var(--hp-ink);
+  box-shadow: var(--bo-shadow-lift);
+}
+.bo-todo a[data-hot] {
+  background: #fff5f6;
+  border-color: var(--hp-red);
+  font-weight: 600;
+}
+.bo-alert {
+  border-radius: 12px;
+}
+/* Entrada */
+.bo-login {
+  max-width: 420px;
+  padding-top: 12vh;
+}
+.bo-login > h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2.25rem;
+}
+.bo-login > h1::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--hp-red);
+}
+.bo-login .bo-form {
+  background: var(--bo-surface);
+  border: 1px solid var(--bo-line);
+  border-radius: 14px;
+  box-shadow: var(--bo-shadow);
+  padding: 24px;
+  gap: 14px;
+}
+.bo-login .bo-btn {
+  width: 100%;
+  min-height: 48px;
+}
+/* Movimiento: una entrada corta al cargar; nada en bucle */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bo-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes bo-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .bo-main > *,
+  .bo-login > * {
+    animation: bo-in 420ms var(--bo-ease) both;
+  }
+  .bo-main > :nth-child(2),
+  .bo-login > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .bo-main > :nth-child(3),
+  .bo-login > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .bo-main > :nth-child(n + 4) {
+    animation-delay: 150ms;
+  }
+  .bo-bar i {
+    animation: bo-grow 700ms var(--bo-ease) 200ms both;
+  }
+}
+@media (max-width: 980px) {
+  .bo-nav {
+    padding: 8px;
+    gap: 2px;
+  }
+  .bo-nav .bo-brand {
+    display: none;
+  }
+  .bo-nav a[aria-current]::before {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 4px;
+    width: auto;
+    height: 3px;
+    border-radius: 3px;
+  }
+  .bo-out {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .bo-main {
+    padding-top: 20px;
+  }
+  .bo-kpis strong {
+    font-size: 1.5rem;
+  }
+}
+@media print {
+  .bo-card,
+  .bo-kpis,
+  .bo-scroll {
+    box-shadow: none;
+  }
 }

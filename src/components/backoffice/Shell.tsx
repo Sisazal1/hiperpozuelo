@@ -32,14 +32,14 @@ export default function Shell({ staff, current, title, aside, children }: { staf
           </button>
         </form>
       </nav>
-      <div className="bo-main">
+      <main className="bo-main">
         <header className="bo-head">
           <h1>{title}</h1>
           {aside}
         </header>
         <Flash />
         {children}
-      </div>
+      </main>
     </div>
   );
 }
